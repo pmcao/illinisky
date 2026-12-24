@@ -38,6 +38,8 @@ Motivated by the fresh Nancy Grace Roman Space Telescope commissioning release, 
 
 IlliniSky pairs unbrokered multi-archive pixel vetting with an append-only public correction trail across five decoupled layers:
 
+[![Five-layer isometric 3D verification heterostructure of the IlliniSky harness](assets/illinisky_3d_layers.svg)](assets/illinisky_3d_layers.svg)
+
 | Layer | Role | December 11, 2026 Evidence |
 |---|---|---|
 | **1. Data Sources** | Ingests Roman WFI commissioning imaging/time series (`Source 1`), Kepler & TESS photometry (`Source 2`), and external alert/catalog cross-check feeds (`Source 3`). | `19/21` Roman WFI, `2/21` Kepler/TESS, `20/21` cross-check overlay |
@@ -161,6 +163,7 @@ illini-sky/
 ├── website/                                # Standalone Illinois-style technical blog page (index.html)
 ├── assets/                                 # Rendered PNG figures and logo for GitHub
 │   ├── logo.png
+│   ├── illinisky_3d_layers.svg
 │   ├── fig1_overview.png
 │   ├── fig2_dec11_timeline.png
 │   ├── fig3_vetting_controls.png

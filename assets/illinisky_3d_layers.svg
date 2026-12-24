@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 620" width="880" height="620" role="img" aria-label="Isometric 3D five-layer physics-style heterostructure diagram of the IlliniSky multi-agent discovery harness">
+  <defs>
+    <style>
+      .tex-serif { font-family: "Latin Modern Roman", "CMU Serif", Georgia, "Times New Roman", serif; }
+      .tex-mono  { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .l-tag   { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+      .l-title { font-family: "Latin Modern Roman", "CMU Serif", Georgia, serif; font-size: 15.2px; font-weight: 700; fill: #111827; }
+      .l-desc  { font-family: "Latin Modern Roman", "CMU Serif", Georgia, serif; font-size: 12.6px; fill: #374151; }
+      .wafer-lbl { font-family: "Latin Modern Roman", "CMU Serif", Georgia, serif; font-size: 9.8px; font-style: italic; fill: #13294B; }
+      .axis-lbl  { font-family: "Latin Modern Roman", "CMU Serif", Georgia, serif; font-size: 11px; font-style: italic; fill: #4b5563; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="880" height="620" fill="#ffffff"/>
+
+  <text x="24" y="29" class="tex-serif" font-size="14.5" font-weight="700" fill="#13294B">Five-Layer Verification Heterostructure of the IlliniSky Harness</text>
+  <text x="856" y="29" text-anchor="end" class="tex-mono" font-size="10" fill="#565c65">DEC 11, 2026 UTC · ISOMETRIC LAYER VIEW</text>
+  <line x1="24" y1="39" x2="856" y2="39" stroke="#13294B" stroke-width="1.2"/>
+
+  <ellipse cx="254" cy="574" rx="142" ry="20" fill="#13294B" fill-opacity="0.06"/>
+  <ellipse cx="254" cy="574" rx="96"  ry="13" fill="#13294B" fill-opacity="0.07"/>
+
+  <line x1="34" y1="544" x2="34" y2="112" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+  <polygon points="34,106 30.8,113.5 34,111.7 37.2,113.5" fill="#6b7280"/>
+  <text x="34" y="96" text-anchor="middle" class="axis-lbl">Verified</text>
+  <text x="34" y="562" text-anchor="middle" class="axis-lbl">Raw Sky</text>
+
+  <line x1="242.0" y1="458.0" x2="242.0" y2="98.0" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="2.5 3.5"/>
+  <line x1="410.0" y1="508.0" x2="410.0" y2="148.0" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="2.5 3.5"/>
+  <line x1="90.0" y1="508.0" x2="90.0" y2="148.0" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="2.5 3.5"/>
+  <!-- L1: Data Sources  S = {S₁, S₂, S₃} -->
+  <g>
+    <polygon points="90.0,508.0 258.0,558.0 258.0,571.0 90.0,521.0"  fill="#8cb1d1"  stroke="#1e4066" stroke-width="0.95" stroke-linejoin="round"/>
+    <polygon points="258.0,558.0 410.0,508.0 410.0,521.0 258.0,571.0" fill="#507ba3" stroke="#1e4066" stroke-width="0.95" stroke-linejoin="round"/>
+    <polygon points="242.0,458.0 410.0,508.0 258.0,558.0 90.0,508.0"   fill="#dceaf7"   fill-opacity="0.94" stroke="none"/>
+    <polygon points="242.0,458.0 410.0,508.0 226.0,508.0 90.0,508.0"   fill="#ffffff"           fill-opacity="0.28" stroke="none"/>
+    <polygon points="242.0,458.0 410.0,508.0 258.0,558.0 90.0,508.0"   fill="none"              stroke="#1e4066" stroke-width="1.15" stroke-linejoin="round"/>
+    <line x1="256.5" y1="483.8" x2="360.7" y2="514.8" stroke="#1e4066" stroke-width="2.0" opacity="0.58" stroke-linecap="round"/>
+    <line x1="214.7" y1="497.5" x2="318.9" y2="528.5" stroke="#0284c7" stroke-width="2.0" opacity="0.58" stroke-linecap="round"/>
+    <line x1="172.9" y1="511.2" x2="277.1" y2="542.2" stroke="#0d9488" stroke-width="2.0" opacity="0.58" stroke-linecap="round"/>
+    <g transform="translate(187.9,496.0)">
+      <circle cx="0" cy="0" r="15.5" fill="#ffffff" fill-opacity="0.92" stroke="#1e4066" stroke-width="1.2"/>
+      <!-- Optical tube tilted up-right -->
+      <polygon points="-9,1 5,-7 8,-2 -6,6" fill="#1e4066"/>
+      <polygon points="5,-7 9,-9.5 11.5,-5 8,-2" fill="#0284c7"/>
+      <line x1="-10.5" y1="3.8" x2="-7.5" y2="2.2" stroke="#1e4066" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Tripod legs -->
+      <line x1="-1" y1="3" x2="-6" y2="11" stroke="#1e4066" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="-1" y1="3" x2="0"  y2="11.5" stroke="#1e4066" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="-1" y1="3" x2="5"  y2="11" stroke="#1e4066" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- Tiny star above aperture -->
+      <circle cx="10.5" cy="-10" r="1.2" fill="#FF5F05"/>
+    </g>
+    <text x="241.6" y="528.5" text-anchor="middle" class="wafer-lbl">Roman · Kepler/TESS · Cross-Checks</text>
+    <line x1="258.0" y1="492.0" x2="258.0" y2="456.5" stroke="#162e51" stroke-width="1.05" opacity="0.85"/><polygon points="258.0,452.0 254.6,459.2 258.0,457.4 261.4,459.2" fill="#162e51" opacity="0.9"/>
+    <line x1="275.0" y1="498.0" x2="275.0" y2="462.5" stroke="#162e51" stroke-width="1.45" opacity="0.85"/><polygon points="275.0,458.0 271.6,465.2 275.0,463.4 278.4,465.2" fill="#162e51" opacity="0.9"/>
+    <line x1="295.0" y1="503.0" x2="295.0" y2="467.5" stroke="#162e51" stroke-width="1.05" opacity="0.85"/><polygon points="295.0,463.0 291.6,470.2 295.0,468.4 298.4,470.2" fill="#162e51" opacity="0.9"/>
+    <polyline points="415.0,513.9 433.0,513.9 456.0,512.0 466.0,512.0" fill="none" stroke="#1e4066" stroke-width="1.05" opacity="0.78"/>
+    <circle cx="415.0" cy="513.9" r="2.5" fill="#1e4066"/>
+    <text x="474.0" y="498.0" class="l-tag" fill="#1e4066">Layer 1 · 3 Public Streams</text>
+    <text x="474.0" y="516.0"  class="l-title">Data Sources  S = {S₁, S₂, S₃}</text>
+    <text x="474.0" y="533.0" class="l-desc">Roman WFI commissioning (19/21 PRs), Kepler/TESS</text>
+    <text x="474.0" y="549.0" class="l-desc">light curves (2/21), and external cross-checks (20/21).</text>
+  </g>
+  <!-- L2: Compute &amp; Sky Validation Gate -->
+  <g>
+    <polygon points="90.0,418.0 258.0,468.0 258.0,480.0 90.0,430.0"  fill="#7ab2c2"  stroke="#164e5e" stroke-width="0.95" stroke-linejoin="round"/>
+    <polygon points="258.0,468.0 410.0,418.0 410.0,430.0 258.0,480.0" fill="#3c7d91" stroke="#164e5e" stroke-width="0.95" stroke-linejoin="round"/>
+    <polygon points="242.0,368.0 410.0,418.0 258.0,468.0 90.0,418.0"   fill="#d7eef4"   fill-opacity="0.94" stroke="none"/>
+    <polygon points="242.0,368.0 410.0,418.0 226.0,418.0 90.0,418.0"   fill="#ffffff"           fill-opacity="0.28" stroke="none"/>
+    <polygon points="242.0,368.0 410.0,418.0 258.0,468.0 90.0,418.0"   fill="none"              stroke="#164e5e" stroke-width="1.15" stroke-linejoin="round"/>
+    <line x1="331.8" y1="399.5" x2="195.0" y2="444.5" stroke="#0f3d4c" stroke-width="1.3" stroke-dasharray="3.5 2.5"/>
+    <polygon points="230.7,382.2 250.8,388.2 222.0,397.8 201.8,391.8" fill="#13294B" fill-opacity="0.88" stroke="#5ea3b8" stroke-width="0.65"/>
+    <polygon points="197.2,393.2 217.4,399.2 188.5,408.8 168.4,402.8" fill="#13294B" fill-opacity="0.88" stroke="#5ea3b8" stroke-width="0.65"/>
+    <polygon points="163.8,404.2 184.0,410.2 155.1,419.8 134.9,413.8" fill="#13294B" fill-opacity="0.88" stroke="#5ea3b8" stroke-width="0.65"/>
+    <polygon points="254.2,389.2 274.4,395.2 245.5,404.8 225.3,398.8" fill="#13294B" fill-opacity="0.88" stroke="#5ea3b8" stroke-width="0.65"/>
+    <polygon points="220.8,400.2 240.9,406.2 212.0,415.8 191.9,409.8" fill="#1e3a5f" fill-opacity="0.88" stroke="#FF5F05" stroke-width="1.25"/>
+    <polygon points="187.3,411.2 207.5,417.2 178.6,426.8 158.4,420.8" fill="#13294B" fill-opacity="0.88" stroke="#5ea3b8" stroke-width="0.65"/>
+    <polygon points="277.7,396.2 297.9,402.2 269.0,411.8 248.8,405.8" fill="#13294B" fill-opacity="0.88" stroke="#5ea3b8" stroke-width="0.65"/>
+    <polygon points="244.3,407.2 264.4,413.2 235.6,422.8 215.4,416.8" fill="#13294B" fill-opacity="0.88" stroke="#5ea3b8" stroke-width="0.65"/>
+    <polygon points="210.8,418.2 231.0,424.2 202.1,433.8 182.0,427.8" fill="#13294B" fill-opacity="0.88" stroke="#5ea3b8" stroke-width="0.65"/>
+    <circle cx="225.5" cy="388.1" r="1.15" fill="#e0f2fe"/>
+    <circle cx="227.1" cy="391.9" r="1.15" fill="#e0f2fe"/>
+    <circle cx="198.0" cy="399.3" r="1.15" fill="#e0f2fe"/>
+    <circle cx="183.5" cy="401.4" r="1.15" fill="#e0f2fe"/>
+    <circle cx="161.1" cy="412.5" r="1.15" fill="#e0f2fe"/>
+    <circle cx="245.6" cy="397.4" r="1.15" fill="#e0f2fe"/>
+    <circle cx="260.5" cy="396.1" r="1.15" fill="#e0f2fe"/>
+    <circle cx="216.4" cy="408.0" r="2.2" fill="#FF6B35"/>
+    <circle cx="216.4" cy="408.0" r="4.5" fill="none" stroke="#FDBA74" stroke-width="0.7"/>
+    <circle cx="183.5" cy="416.7" r="1.15" fill="#e0f2fe"/>
+    <circle cx="180.3" cy="421.4" r="1.15" fill="#e0f2fe"/>
+    <circle cx="275.5" cy="403.8" r="1.15" fill="#e0f2fe"/>
+    <circle cx="233.5" cy="415.5" r="1.15" fill="#e0f2fe"/>
+    <circle cx="247.2" cy="414.7" r="1.15" fill="#e0f2fe"/>
+    <circle cx="205.2" cy="426.4" r="1.15" fill="#e0f2fe"/>
+    <circle cx="207.4" cy="423.1" r="1.15" fill="#e0f2fe"/>
+    <text x="153.9" y="431.5" text-anchor="middle" class="wafer-lbl">Sky Tiles</text>
+    <ellipse cx="286.4" cy="435.5" rx="20" ry="7" fill="#ffffff" fill-opacity="0.65" stroke="#0f3d4c" stroke-width="1.15"/>
+    <text x="286.4" y="438.5" text-anchor="middle" class="wafer-lbl">Gate</text>
+    <line x1="258.0" y1="402.0" x2="258.0" y2="366.5" stroke="#162e51" stroke-width="1.05" opacity="0.85"/><polygon points="258.0,362.0 254.6,369.2 258.0,367.4 261.4,369.2" fill="#162e51" opacity="0.9"/>
+    <line x1="275.0" y1="408.0" x2="275.0" y2="372.5" stroke="#162e51" stroke-width="1.45" opacity="0.85"/><polygon points="275.0,368.0 271.6,375.2 275.0,373.4 278.4,375.2" fill="#162e51" opacity="0.9"/>
+    <line x1="295.0" y1="413.0" x2="295.0" y2="377.5" stroke="#162e51" stroke-width="1.05" opacity="0.85"/><polygon points="295.0,373.0 291.6,380.2 295.0,378.4 298.4,380.2" fill="#162e51" opacity="0.9"/>
+    <polyline points="415.0,423.4 433.0,423.4 456.0,422.0 466.0,422.0" fill="none" stroke="#164e5e" stroke-width="1.05" opacity="0.78"/>
+    <circle cx="415.0" cy="423.4" r="2.5" fill="#164e5e"/>
+    <text x="474.0" y="408.0" class="l-tag" fill="#164e5e">Layer 2 · Isolated</text>
+    <text x="474.0" y="426.0"  class="l-title">Compute &amp; Sky Validation Gate</text>
+    <text x="474.0" y="443.0" class="l-desc">Single-threaded batch sky-tile cutouts &amp; photometry</text>
+    <text x="474.0" y="459.0" class="l-desc">decoupled from a lightweight local sky validation gate.</text>
+  </g>
+  <!-- L3: Adversarial Go/No-Go Sieve -->
+  <g>
+    <polygon points="90.0,328.0 258.0,378.0 258.0,390.0 90.0,340.0"  fill="#dba85e"  stroke="#7d4f10" stroke-width="0.95" stroke-linejoin="round"/>
+    <polygon points="258.0,378.0 410.0,328.0 410.0,340.0 258.0,390.0" fill="#b0792b" stroke="#7d4f10" stroke-width="0.95" stroke-linejoin="round"/>
+    <polygon points="242.0,278.0 410.0,328.0 258.0,378.0 90.0,328.0"   fill="#faebd0"   fill-opacity="0.94" stroke="none"/>
+    <polygon points="242.0,278.0 410.0,328.0 226.0,328.0 90.0,328.0"   fill="#ffffff"           fill-opacity="0.28" stroke="none"/>
+    <polygon points="242.0,278.0 410.0,328.0 258.0,378.0 90.0,328.0"   fill="none"              stroke="#7d4f10" stroke-width="1.15" stroke-linejoin="round"/>
+    <ellipse cx="253.8" cy="312.0" rx="10.5" ry="4.2" fill="#fffaf0" stroke="#9a5b13" stroke-width="1.1"/>
+    <circle cx="253.8" cy="312.0" r="1.6" fill="#9a5b13" opacity="0.75"/>
+    <ellipse cx="199.1" cy="330.0" rx="10.5" ry="4.2" fill="#fffaf0" stroke="#9a5b13" stroke-width="1.1"/>
+    <circle cx="199.1" cy="330.0" r="1.6" fill="#9a5b13" opacity="0.75"/>
+    <ellipse cx="295.8" cy="324.5" rx="10.5" ry="4.2" fill="#fffaf0" stroke="#9a5b13" stroke-width="1.1"/>
+    <circle cx="295.8" cy="324.5" r="1.6" fill="#9a5b13" opacity="0.75"/>
+    <ellipse cx="241.1" cy="342.5" rx="10.5" ry="4.2" fill="#fffaf0" stroke="#9a5b13" stroke-width="1.1"/>
+    <circle cx="241.1" cy="342.5" r="1.6" fill="#9a5b13" opacity="0.75"/>
+    <ellipse cx="336.2" cy="336.5" rx="10.5" ry="4.2" fill="#fffaf0" stroke="#9a5b13" stroke-width="1.1"/>
+    <circle cx="336.2" cy="336.5" r="1.6" fill="#9a5b13" opacity="0.75"/>
+    <ellipse cx="281.4" cy="354.5" rx="10.5" ry="4.2" fill="#fffaf0" stroke="#9a5b13" stroke-width="1.1"/>
+    <circle cx="281.4" cy="354.5" r="1.6" fill="#9a5b13" opacity="0.75"/>
+    <g transform="translate(188.8,311.5)">
+      <circle cx="0" cy="0" r="15.5" fill="#ffffff" fill-opacity="0.94" stroke="#9a5b13" stroke-width="1.25"/>
+      <!-- Antenna -->
+      <line x1="0" y1="-10.5" x2="0" y2="-6.5" stroke="#7d4f10" stroke-width="1.3"/>
+      <circle cx="0" cy="-11" r="1.7" fill="#FF5F05"/>
+      <!-- Rounded AI agent head chassis -->
+      <rect x="-8.5" y="-6.5" width="17" height="12.5" rx="3" fill="#13294B" stroke="#7d4f10" stroke-width="1.0"/>
+      <!-- Glowing sensor eyes -->
+      <circle cx="-3.3" cy="-0.8" r="1.8" fill="#38BDF8"/>
+      <circle cx="3.3"  cy="-0.8" r="1.8" fill="#38BDF8"/>
+      <!-- Neural bar / mouth -->
+      <line x1="-3.5" y1="3.2" x2="3.5" y2="3.2" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Side ear nodes -->
+      <line x1="-10.5" y1="-0.5" x2="-8.5" y2="-0.5" stroke="#7d4f10" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="8.5"   y1="-0.5" x2="10.5" y2="-0.5" stroke="#7d4f10" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="-20" y="16.8" width="40" height="9.5" rx="2" fill="#ffffff" fill-opacity="0.85"/><text x="0" y="23.8" text-anchor="middle" class="tex-mono" font-size="7.2" font-weight="700" fill="#7d4f10">AI AGENT</text>
+    </g>
+    <path d="M 199.1,354.0 L 199.1,331.0 L 111.1,359.0" fill="none" stroke="#b50909" stroke-width="1.15" stroke-dasharray="3 2"/>
+    <polygon points="111.1,359.0 118.6,358.8 115.9,356.6 115.9,352.8" fill="#b50909"/>
+    <text x="107.1" y="372.0" text-anchor="middle" class="tex-serif" font-size="9.5" font-style="italic" fill="#b50909">rejected</text>
+    <line x1="258.0" y1="312.0" x2="258.0" y2="276.5" stroke="#162e51" stroke-width="1.05" opacity="0.85"/><polygon points="258.0,272.0 254.6,279.2 258.0,277.4 261.4,279.2" fill="#162e51" opacity="0.9"/>
+    <line x1="275.0" y1="318.0" x2="275.0" y2="282.5" stroke="#162e51" stroke-width="1.45" opacity="0.85"/><polygon points="275.0,278.0 271.6,285.2 275.0,283.4 278.4,285.2" fill="#162e51" opacity="0.9"/>
+    <line x1="295.0" y1="323.0" x2="295.0" y2="287.5" stroke="#162e51" stroke-width="1.05" opacity="0.85"/><polygon points="295.0,283.0 291.6,290.2 295.0,288.4 298.4,290.2" fill="#162e51" opacity="0.9"/>
+    <polyline points="415.0,333.4 433.0,333.4 456.0,332.0 466.0,332.0" fill="none" stroke="#9a5b13" stroke-width="1.05" opacity="0.78"/>
+    <circle cx="415.0" cy="333.4" r="2.5" fill="#9a5b13"/>
+    <text x="474.0" y="318.0" class="l-tag" fill="#9a5b13">Layer 3 · 6 Deterministic Rules</text>
+    <text x="474.0" y="336.0"  class="l-title">Adversarial Go/No-Go Sieve</text>
+    <text x="474.0" y="353.0" class="l-desc">AI agents execute 6 checks (imaging, multi-epoch, null,</text>
+    <text x="474.0" y="369.0" class="l-desc">TNS, alerts, pixels); thresholds stay internal (Sec. 2).</text>
+  </g>
+  <!-- L4: Versioned PR Ledger  Aₜ ⊆ Dₜ(π) -->
+  <g>
+    <polygon points="90.0,238.0 258.0,288.0 258.0,300.0 90.0,250.0"  fill="#8898c4"  stroke="#23325c" stroke-width="0.95" stroke-linejoin="round"/>
+    <polygon points="258.0,288.0 410.0,238.0 410.0,250.0 258.0,300.0" fill="#4c5e91" stroke="#23325c" stroke-width="0.95" stroke-linejoin="round"/>
+    <polygon points="242.0,188.0 410.0,238.0 258.0,288.0 90.0,238.0"   fill="#e2e7f7"   fill-opacity="0.94" stroke="none"/>
+    <polygon points="242.0,188.0 410.0,238.0 226.0,238.0 90.0,238.0"   fill="#ffffff"           fill-opacity="0.28" stroke="none"/>
+    <polygon points="242.0,188.0 410.0,238.0 258.0,288.0 90.0,238.0"   fill="none"              stroke="#23325c" stroke-width="1.15" stroke-linejoin="round"/>
+    <line x1="239.5" y1="202.5" x2="363.8" y2="239.5" stroke="#23325c" stroke-width="0.8" opacity="0.26"/>
+    <line x1="222.0" y1="208.2" x2="346.4" y2="245.2" stroke="#b50909" stroke-width="1.4" opacity="0.72"/>
+    <line x1="204.6" y1="214.0" x2="328.9" y2="251.0" stroke="#23325c" stroke-width="0.8" opacity="0.26"/>
+    <line x1="187.8" y1="219.5" x2="312.2" y2="256.5" stroke="#b50909" stroke-width="1.4" opacity="0.72"/>
+    <line x1="171.1" y1="225.0" x2="295.4" y2="262.0" stroke="#23325c" stroke-width="0.8" opacity="0.26"/>
+    <line x1="153.6" y1="230.8" x2="278.0" y2="267.8" stroke="#b50909" stroke-width="1.4" opacity="0.72"/>
+    <line x1="136.2" y1="236.5" x2="260.5" y2="273.5" stroke="#23325c" stroke-width="0.8" opacity="0.26"/>
+    <rect x="179.8" y="244.5" width="116" height="14" rx="2" fill="#ffffff" fill-opacity="0.82"/>
+    <text x="237.8" y="254.5" text-anchor="middle" class="wafer-lbl">21 PRs · #441, #451, #453</text>
+    <line x1="258.0" y1="222.0" x2="258.0" y2="186.5" stroke="#162e51" stroke-width="1.05" opacity="0.85"/><polygon points="258.0,182.0 254.6,189.2 258.0,187.4 261.4,189.2" fill="#162e51" opacity="0.9"/>
+    <line x1="275.0" y1="228.0" x2="275.0" y2="192.5" stroke="#162e51" stroke-width="1.45" opacity="0.85"/><polygon points="275.0,188.0 271.6,195.2 275.0,193.4 278.4,195.2" fill="#162e51" opacity="0.9"/>
+    <line x1="295.0" y1="233.0" x2="295.0" y2="197.5" stroke="#162e51" stroke-width="1.05" opacity="0.85"/><polygon points="295.0,193.0 291.6,200.2 295.0,198.4 298.4,200.2" fill="#162e51" opacity="0.9"/>
+    <polyline points="415.0,243.4 433.0,243.4 456.0,242.0 466.0,242.0" fill="none" stroke="#23325c" stroke-width="1.05" opacity="0.78"/>
+    <circle cx="415.0" cy="243.4" r="2.5" fill="#23325c"/>
+    <text x="474.0" y="228.0" class="l-tag" fill="#23325c">Layer 4 · Append-Only</text>
+    <text x="474.0" y="246.0"  class="l-title">Versioned PR Ledger  Aₜ ⊆ Dₜ(π)</text>
+    <text x="474.0" y="263.0" class="l-desc">21 merged SkyDex PRs (#406–#551): 18 new findings</text>
+    <text x="474.0" y="279.0" class="l-desc">plus 3 same-day public audits (#441, #451, #453).</text>
+  </g>
+  <!-- L5: Human Merge Review &amp; WIS-TNS -->
+  <g>
+    <polygon points="90.0,148.0 258.0,198.0 258.0,210.0 90.0,160.0"  fill="#6bb388"  stroke="#12522b" stroke-width="0.95" stroke-linejoin="round"/>
+    <polygon points="258.0,198.0 410.0,148.0 410.0,160.0 258.0,210.0" fill="#2f7d4f" stroke="#12522b" stroke-width="0.95" stroke-linejoin="round"/>
+    <polygon points="242.0,98.0 410.0,148.0 258.0,198.0 90.0,148.0"   fill="#d8f0e2"   fill-opacity="0.94" stroke="none"/>
+    <polygon points="242.0,98.0 410.0,148.0 226.0,148.0 90.0,148.0"   fill="#ffffff"           fill-opacity="0.28" stroke="none"/>
+    <polygon points="242.0,98.0 410.0,148.0 258.0,198.0 90.0,148.0"   fill="none"              stroke="#12522b" stroke-width="1.15" stroke-linejoin="round"/>
+    <g transform="translate(199.2,131.2)">
+      <circle cx="0" cy="0" r="15.5" fill="#ffffff" fill-opacity="0.95" stroke="#0f6b32" stroke-width="1.25"/>
+      <!-- Scientist head + glasses -->
+      <circle cx="0" cy="-4.6" r="4.3" fill="#13294B"/>
+      <rect x="-3.4" y="-5.6" width="2.7" height="1.9" rx="0.6" fill="none" stroke="#ffffff" stroke-width="0.75"/>
+      <rect x="0.7"  y="-5.6" width="2.7" height="1.9" rx="0.6" fill="none" stroke="#ffffff" stroke-width="0.75"/>
+      <line x1="-0.7" y1="-4.6" x2="0.7" y2="-4.6" stroke="#ffffff" stroke-width="0.7"/>
+      <!-- Lab coat / collared shoulders -->
+      <path d="M-8.2,8.2 C-7.8,2.5 -4.6,0.4 0,0.4 C4.6,0.4 7.8,2.5 8.2,8.2 Z" fill="#0f6b32"/>
+      <polygon points="-2.4,0.8 0,5.2 2.4,0.8" fill="#ffffff"/>
+      <rect x="-22" y="16.8" width="44" height="9.5" rx="2" fill="#ffffff" fill-opacity="0.85"/><text x="0" y="23.8" text-anchor="middle" class="tex-mono" font-size="7.0" font-weight="700" fill="#0f6b32">SCIENTIST</text>
+    </g>
+    <ellipse cx="266.4" cy="155.2" rx="42" ry="13.5" fill="#ffffff" fill-opacity="0.88" stroke="#0f6b32" stroke-width="1.25"/>
+    <text x="266.4" y="158.8" text-anchor="middle" class="tex-serif" font-size="10" font-weight="700" fill="#0f6b32">Human Review</text>
+    <polyline points="415.0,153.4 433.0,153.4 456.0,152.0 466.0,152.0" fill="none" stroke="#0f6b32" stroke-width="1.05" opacity="0.78"/>
+    <circle cx="415.0" cy="153.4" r="2.5" fill="#0f6b32"/>
+    <text x="474.0" y="138.0" class="l-tag" fill="#0f6b32">Layer 5 · Human Gate</text>
+    <text x="474.0" y="156.0"  class="l-title">Human Merge Review &amp; WIS-TNS</text>
+    <text x="474.0" y="173.0" class="l-desc">Scientists hold sole merge &amp; visual pixel-cutout</text>
+    <text x="474.0" y="189.0" class="l-desc">authority, yielding 4 certified WIS-TNS transients.</text>
+  </g>
+  <line x1="266.4" y1="140.2" x2="266.4" y2="84.5" stroke="#0f6b32" stroke-width="2.0" opacity="0.85"/><polygon points="266.4,80.0 263.0,87.2 266.4,85.4 269.8,87.2" fill="#0f6b32" opacity="0.9"/>
+  <rect x="150.4" y="52" width="232" height="26" rx="2" fill="#edf7f0" stroke="#0f6b32" stroke-width="1.15"/>
+  <text x="266.4" y="69" text-anchor="middle" class="tex-serif" font-size="11.5" font-weight="700" fill="#0f5c23">21 SkyDex PRs → 4 Certified WIS-TNS</text>
+  <path d="M 115.8,232.2 C 83.8,242.2 83.8,306.2 115.8,316.2" fill="none" stroke="#b50909" stroke-width="1.25" stroke-dasharray="3.5 2.5"/>
+  <polygon points="120.8,317.2 113.3,313.4 115.0,316.9 113.0,320.1" fill="#b50909"/>
+  <text x="85.8" y="270.2" text-anchor="end" class="tex-serif" font-size="10" font-style="italic" fill="#b50909">audit</text>
+  <text x="85.8" y="282.2" text-anchor="end" class="tex-serif" font-size="10" font-style="italic" fill="#b50909">feedback</text>
+  <line x1="24" y1="596" x2="856" y2="596" stroke="#c6cace" stroke-width="0.9"/>
+  <text x="24" y="611" class="tex-serif" font-size="10.5" font-style="italic" fill="#565c65">Candidate signals propagate upward from archival sky streams (Layer 1) through deterministic sieving and PR logging to human-verified discoveries (Layer 5).</text>
+</svg>
