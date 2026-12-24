@@ -1565,58 +1565,12 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <figcaption><b>Figure 2. December&nbsp;11 merge cadence, data sources, and science mix.</b> (a) Cumulative merges from <code>18:07Z</code> to <code>23:55Z</code>, with 10 PRs landing in the <code>23Z</code> hour. (b) Primary and overlay data streams across all 21 PRs. (c) Domain mix across the 18 new findings, led by transients and brightenings (9/18).</figcaption>
     </figure>
 
-    <div class="dim-sieve" aria-label="Five decoupled layers of the IlliniSky harness">
-      <div class="sieve-row">
-        <div class="sieve-dim">
-          <span class="sieve-node" aria-hidden="true"></span>
-          <div><span class="sieve-dim-num">Layer 1</span><span class="sieve-status">3 STREAMS</span></div>
-        </div>
-        <div class="sieve-geom">
-          <div><h3>Data Sources</h3><span class="sieve-sub">Roman WFI &middot; Kepler/TESS &middot; Cross-checks</span></div>
-        </div>
-        <p class="sieve-desc"><strong>Source&nbsp;1</strong> (Roman WFI Programs 1018, 1020, 1049, 1054, 1062, 1089) drives 19/21 (90.5%) PRs. <strong>Source&nbsp;2</strong> (Kepler &amp; TESS) supplies exoplanet null limits in 2/21 (9.5%) PRs (#502, #509). <strong>Source&nbsp;3</strong> (WIS-TNS mirrors, Rubin alerts in 11 PRs, Gaia, DESI/IR baselines) participates in 20/21 (95.2%) PRs.</p>
-      </div>
-      <div class="sieve-row">
-        <div class="sieve-dim">
-          <span class="sieve-node" aria-hidden="true"></span>
-          <div><span class="sieve-dim-num">Layer 2</span><span class="sieve-status">ISOLATED</span></div>
-        </div>
-        <div class="sieve-geom">
-          <div><h3>Compute &amp; Gate</h3><span class="sieve-sub">Batch compute + local sky validation gate</span></div>
-        </div>
-        <p class="sieve-desc">Heavy cutout extraction, photometry, light-curve searches, and plotting execute on a shared batch compute node with single-threaded scheduling. Lightweight alert and catalog queries pass through a local sky validation gate that avoids mirroring raw survey archives so network throttling never stalls batch runs.</p>
-      </div>
-      <div class="sieve-row">
-        <div class="sieve-dim">
-          <span class="sieve-node" aria-hidden="true"></span>
-          <div><span class="sieve-dim-num">Layer 3</span><span class="sieve-status">6 RULES</span></div>
-        </div>
-        <div class="sieve-geom">
-          <div><h3>Deterministic Checks</h3><span class="sieve-sub">Pre-merge Go/No-Go gate</span></div>
-        </div>
-        <p class="sieve-desc">Six internal verification checks inspect imaging quality, multi-epoch/multi-band consistency, false-alarm control benchmarks, external catalog and WIS-TNS status, alert-stream cross-checks, and on-star pixel localization. Detailed check specifications and thresholds remain internal to the vetting harness; each PR records its verdict and resulting public updates.</p>
-      </div>
-      <div class="sieve-row">
-        <div class="sieve-dim">
-          <span class="sieve-node" aria-hidden="true"></span>
-          <div><span class="sieve-dim-num">Layer 4</span><span class="sieve-status">APPEND-ONLY</span></div>
-        </div>
-        <div class="sieve-geom">
-          <div><h3>Versioned PR Ledger</h3><span class="sieve-sub">18 findings + 3 public audits</span></div>
-        </div>
-        <p class="sieve-desc">Every candidate finding, negative third-epoch search (#441), and post-posting cross-check update (#451, #453) enters the same Git-backed SkyDex PR history with explicit timestamps, provenance notes, and machine-readable metadata.</p>
-      </div>
-      <div class="sieve-row survivor">
-        <div class="sieve-dim">
-          <span class="sieve-node" aria-hidden="true"></span>
-          <div><span class="sieve-dim-num">Layer 5</span><span class="sieve-status">REQUIRED</span></div>
-        </div>
-        <div class="sieve-geom">
-          <div><h3>Human Merge Review</h3><span class="sieve-sub">Final merge &amp; WIS-TNS gate</span></div>
-        </div>
-        <p class="sieve-desc">Human reviewers retain sole merge authority on SkyDex and conduct visual pixel-cutout inspection before external WIS-TNS reporting, converting the December&nbsp;11 run into 21 merged PRs and four certified WIS-TNS transients.</p>
-      </div>
-    </div>
+    <figure>
+      <a href="assets/illinisky_3d_layers.svg" target="_blank" rel="noopener" title="Open full-size 3D layer stack SVG">
+        <img src="assets/illinisky_3d_layers.svg" width="880" height="620" loading="lazy" alt="Isometric 3D five-layer physics-style heterostructure diagram showing candidate signals propagating upward from Data Sources (Layer 1) through Compute & Sky Validation Gate (Layer 2), Six Deterministic Go/No-Go Checks (Layer 3), Versioned PR Ledger (Layer 4), and Human Merge Review (Layer 5).">
+      </a>
+      <figcaption><b>Five-layer verification heterostructure.</b> Raw survey streams enter at the bottom substrate (Layer&nbsp;1), separate across batch compute and the local sky validation gate (Layer&nbsp;2), pass through six internal deterministic Go/No-Go apertures that deflect artifacts (Layer&nbsp;3), record findings and same-day corrections in an append-only PR ledger with feedback to Layer&nbsp;3 (Layer&nbsp;4), and clear human merge review (Layer&nbsp;5) before WIS-TNS reporting.</figcaption>
+    </figure>
 
     <h2 id="comparison">Comparison against brokers, agents, and manual audits</h2>
 
