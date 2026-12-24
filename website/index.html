@@ -1163,15 +1163,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <dd>National Center for Supercomputing Applications (NCSA) and Coordinated Science Laboratory, University of Illinois Urbana-Champaign</dd>
     </dl>
 
-    <div class="nsf-hero-banner">
-      <figure>
-        <a href="assets/fig1_overview.png" target="_blank" rel="noopener" title="Open Figure 1 at full resolution">
-          <img src="assets/fig1_overview.png" width="1848" height="1830" alt="IlliniSky overview figure showing the PR #540 LMC period-magnitude diagram, Roman F146 cutouts, shallow-eclipse localization bar chart, and the five-layer discovery architecture diagram.">
-        </a>
-        <figcaption><b>Figure 1. IlliniSky overview and PR&nbsp;#540 LMC case study.</b> <i>Top:</i> Period&ndash;magnitude distribution for 16,978 uncatalogued Roman WFI F146 LMC variables (a), real mean and variability amplitude cutouts for star <code>03-062925</code> (b&ndash;c), and shallow-eclipse pixel localization across 42 targets (d). <i>Bottom:</i> The five-layer harness routing Roman WFI, Kepler/TESS, and external cross-check feeds through separated batch compute, a local sky validation gate, six deterministic Go/No-Go checks, a public PR ledger, and human merge review. <i>Click image to open full size.</i></figcaption>
-      </figure>
-    </div>
-
     <div class="story-copy">
       <p>Public data releases from NASA&rsquo;s Nancy Grace Roman Space Telescope <a class="cite-ref" href="#ref-2">[2]</a>, the Vera&nbsp;C. Rubin Observatory <a class="cite-ref" href="#ref-3">[3]</a>, and ESA&rsquo;s <em>Gaia</em> mission <a class="cite-ref" href="#ref-4">[4]</a> deliver imaging and time-series data far faster than small teams can inspect by hand. Alert brokers such as ALeRCE <a class="cite-ref" href="#ref-5">[5]</a> classify nightly transient streams for ZTF <a class="cite-ref" href="#ref-6">[6]</a> and Rubin, yet unbrokered Roman Wide Field Instrument (WFI) fields and multi-decade archival proper-motion baselines still require direct pixel vetting, duplicate checks against the IAU Transient Name Server (WIS-TNS) <a class="cite-ref" href="#ref-7">[7]</a>, and transparent correction trails.</p>
 
@@ -1281,6 +1272,15 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <div><b>95.2%</b><span>Cross-check overlay rate (20/21 PRs via local sky validation gate)</span></div>
       <div><b>92.8%</b><span>PR&nbsp;#540 revised pixel purity (154/166 on-star; 96.8% full-field)</span></div>
       <div><b>4</b><span>Certified WIS-TNS transients originating from the Dec&nbsp;11 PRs</span></div>
+    </div>
+
+    <div class="nsf-hero-banner">
+      <figure>
+        <a href="assets/fig1_overview.png" target="_blank" rel="noopener" title="Open Figure 1 at full resolution">
+          <img src="assets/fig1_overview.png" width="1848" height="1830" alt="IlliniSky overview figure showing the PR #540 LMC period-magnitude diagram, Roman F146 cutouts, shallow-eclipse localization bar chart, and the five-layer discovery architecture diagram.">
+        </a>
+        <figcaption><b>Figure 1. IlliniSky overview and PR&nbsp;#540 LMC case study.</b> <i>Top:</i> Period&ndash;magnitude distribution for 16,978 uncatalogued Roman WFI F146 LMC variables (a), real mean and variability amplitude cutouts for star <code>03-062925</code> (b&ndash;c), and shallow-eclipse pixel localization across 42 targets (d). <i>Bottom:</i> The five-layer harness routing Roman WFI, Kepler/TESS, and external cross-check feeds through separated batch compute, a local sky validation gate, six deterministic Go/No-Go checks, a public PR ledger, and human merge review. <i>Click image to open full size.</i></figcaption>
+      </figure>
     </div>
 
     <h2 id="architecture">Formal objective and five-layer architecture</h2>
