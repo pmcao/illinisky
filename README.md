@@ -158,6 +158,7 @@ sha256sum -c SHA256SUMS.txt
 
 ```text
 illini-sky/
+├── website/                                # Standalone Illinois-style technical blog page (index.html)
 ├── assets/                                 # Rendered PNG figures and logo for GitHub
 │   ├── logo.png
 │   ├── fig1_overview.png
