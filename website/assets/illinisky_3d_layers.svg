@@ -49,7 +49,7 @@
     <text x="474.0" y="533.0" class="l-desc">Roman WFI commissioning (19/21 PRs), Kepler/TESS</text>
     <text x="474.0" y="549.0" class="l-desc">light curves (2/21), and external cross-checks (20/21).</text>
   </g>
-  <!-- L2: Compute & Sky Validation Gate -->
+  <!-- L2: Compute &amp; Sky Validation Gate -->
   <g>
     <polygon points="90.0,418.0 258.0,468.0 258.0,480.0 90.0,430.0"  fill="#7ab2c2"  stroke="#164e5e" stroke-width="0.95" stroke-linejoin="round"/>
     <polygon points="258.0,468.0 410.0,418.0 410.0,430.0 258.0,480.0" fill="#3c7d91" stroke="#164e5e" stroke-width="0.95" stroke-linejoin="round"/>
@@ -72,8 +72,8 @@
     <polyline points="415.0,423.4 433.0,423.4 456.0,422.0 466.0,422.0" fill="none" stroke="#164e5e" stroke-width="1.05" opacity="0.78"/>
     <circle cx="415.0" cy="423.4" r="2.5" fill="#164e5e"/>
     <text x="474.0" y="408.0" class="l-tag" fill="#164e5e">Layer 2 · Isolated</text>
-    <text x="474.0" y="426.0"  class="l-title">Compute & Sky Validation Gate</text>
-    <text x="474.0" y="443.0" class="l-desc">Single-threaded batch cutouts & photometry decoupled</text>
+    <text x="474.0" y="426.0"  class="l-title">Compute &amp; Sky Validation Gate</text>
+    <text x="474.0" y="443.0" class="l-desc">Single-threaded batch cutouts &amp; photometry decoupled</text>
     <text x="474.0" y="459.0" class="l-desc">from a lightweight local alert/catalog validation gate.</text>
   </g>
   <!-- L3: Adversarial Go/No-Go Sieve -->
@@ -134,7 +134,7 @@
     <text x="474.0" y="263.0" class="l-desc">21 merged SkyDex PRs (#406–#551): 18 new findings</text>
     <text x="474.0" y="279.0" class="l-desc">plus 3 same-day public audits (#441, #451, #453).</text>
   </g>
-  <!-- L5: Human Merge Review & WIS-TNS -->
+  <!-- L5: Human Merge Review &amp; WIS-TNS -->
   <g>
     <polygon points="90.0,148.0 258.0,198.0 258.0,210.0 90.0,160.0"  fill="#6bb388"  stroke="#12522b" stroke-width="0.95" stroke-linejoin="round"/>
     <polygon points="258.0,198.0 410.0,148.0 410.0,160.0 258.0,210.0" fill="#2f7d4f" stroke="#12522b" stroke-width="0.95" stroke-linejoin="round"/>
@@ -146,7 +146,7 @@
     <polyline points="415.0,153.4 433.0,153.4 456.0,152.0 466.0,152.0" fill="none" stroke="#0f6b32" stroke-width="1.05" opacity="0.78"/>
     <circle cx="415.0" cy="153.4" r="2.5" fill="#0f6b32"/>
     <text x="474.0" y="138.0" class="l-tag" fill="#0f6b32">Layer 5 · Human Gate</text>
-    <text x="474.0" y="156.0"  class="l-title">Human Merge Review & WIS-TNS</text>
+    <text x="474.0" y="156.0"  class="l-title">Human Merge Review &amp; WIS-TNS</text>
     <text x="474.0" y="173.0" class="l-desc">Sole merge authority and visual pixel-cutout inspection,</text>
     <text x="474.0" y="189.0" class="l-desc">yielding 4 certified WIS-TNS transients after Dec 11.</text>
   </g>
