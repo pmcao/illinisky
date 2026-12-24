@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://pcao3.web.engr.illinois.edu/research/illinisky/"><img src="assets/illinisky_cover.svg" alt="IlliniSky animated banner: Kepler, Roman, TESS, and Vera C. Rubin Observatory streaming through AI agents into the IlliniSky Multi-Agent Harness"></a>
+</p>
+
 <h1 align="center">
   <a id="illinisky" name="illinisky" href="#illinisky"><img src="assets/logo.png" width="56" height="56" alt="IlliniSky logo" align="absmiddle"></a>
   IlliniSky<br>
@@ -172,6 +176,7 @@ sha256sum -c SHA256SUMS.txt
 illini-sky/
 ├── website/                                # Standalone Illinois-style technical blog page (index.html)
 ├── assets/                                 # Rendered PNG figures and logo for GitHub
+│   ├── illinisky_cover.svg
 │   ├── logo.png
 │   ├── illinisky_3d_layers.svg
 │   ├── fig1_overview.png
