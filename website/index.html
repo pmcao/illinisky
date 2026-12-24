@@ -209,6 +209,79 @@ pre code { background: transparent; border: 0; padding: 0; }
   height: 56%;
   transform: translate(-50%, -50%);
 }
+.carina-panorama .cover-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+.cover-links .beam-base {
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.42;
+}
+.cover-links .beam-flow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 8 12;
+  animation: illiniBeamFlow 2.6s linear infinite;
+}
+.cover-links .beam-flow.slow { animation-duration: 3.4s; }
+.cover-links .beam-flow.fast { animation-duration: 2.0s; }
+.cover-links .agent-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: illiniAgentPulse 2.4s ease-out infinite;
+}
+.cover-links .agent-ring.d2 { animation-delay: 0.8s; }
+.cover-links .agent-ring.d3 { animation-delay: 1.6s; }
+.cover-links .ground-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: illiniAgentPulse 2.8s ease-out infinite;
+}
+.cover-links .agent-pill {
+  fill: rgba(11, 27, 54, 0.84);
+  stroke-width: 1.35;
+}
+.cover-links .agent-title {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: #ffffff;
+  letter-spacing: 0.06em;
+}
+.cover-links .agent-sub {
+  font-family: var(--sans);
+  font-size: 9.5px;
+  fill: #cbd5e1;
+}
+.cover-links .scope-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  fill: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.05em;
+}
+@keyframes illiniBeamFlow {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes illiniAgentPulse {
+  0%   { transform: scale(0.92); opacity: 0.85; }
+  75%  { transform: scale(1.65); opacity: 0.0; }
+  100% { transform: scale(1.65); opacity: 0.0; }
+}
+@media (max-width: 720px) {
+  .cover-links .agent-label-group { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-links .beam-flow,
+  .cover-links .agent-ring,
+  .cover-links .ground-ring { animation: none; }
+}
 .carina-cover figcaption {
   position: absolute;
   top: 0;
@@ -1118,6 +1191,116 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
          alt="NASA Nancy Grace Roman Space Telescope illustration.">
     <img class="scope-overlay scope-tess" src="assets/tess-telescope.webp" width="684" height="512" fetchpriority="high"
          alt="NASA Transiting Exoplanet Survey Satellite (TESS) illustration.">
+    <svg class="cover-links" viewBox="0 0 1440 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="linkGlow" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="2.6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="beamKepler" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38BDF8"/>
+          <stop offset="100%" stop-color="#34D399"/>
+        </linearGradient>
+        <linearGradient id="beamRoman" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FF6B35"/>
+          <stop offset="55%" stop-color="#FDBA74"/>
+          <stop offset="100%" stop-color="#38BDF8"/>
+        </linearGradient>
+        <linearGradient id="beamTess" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FBBF24"/>
+          <stop offset="100%" stop-color="#FF6B35"/>
+        </linearGradient>
+
+        <!-- Downlink paths from Kepler, Roman, and TESS through active agents to Rubin on the ground -->
+        <path id="pathKepler" d="M 220 205 Q 315 262, 435 234 T 700 226 Q 920 218, 1152 184"/>
+        <path id="pathRoman"  d="M 548 188 Q 625 224, 700 226 Q 825 228, 945 198 Q 1055 170, 1152 184"/>
+        <path id="pathTess"   d="M 818 148 Q 885 182, 945 198 Q 1050 224, 1152 184"/>
+      </defs>
+
+      <!-- Soft base telemetry rails -->
+      <use href="#pathKepler" class="beam-base" stroke="url(#beamKepler)" stroke-width="2.2"/>
+      <use href="#pathRoman"  class="beam-base" stroke="url(#beamRoman)"  stroke-width="3.0"/>
+      <use href="#pathTess"   class="beam-base" stroke="url(#beamTess)"   stroke-width="2.4"/>
+
+      <!-- Animated dashed telemetry flows -->
+      <use href="#pathKepler" class="beam-flow slow" stroke="#7DD3FC" stroke-width="1.8" filter="url(#linkGlow)"/>
+      <use href="#pathRoman"  class="beam-flow fast" stroke="#FF8A47" stroke-width="2.4" filter="url(#linkGlow)"/>
+      <use href="#pathTess"   class="beam-flow"      stroke="#FCD34D" stroke-width="2.0" filter="url(#linkGlow)"/>
+
+      <!-- Moving photon / telemetry packets -->
+      <g filter="url(#linkGlow)">
+        <circle r="3.6" fill="#7DD3FC">
+          <animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#pathKepler"/></animateMotion>
+        </circle>
+        <circle r="4.4" fill="#FF6B35">
+          <animateMotion dur="2.9s" repeatCount="indefinite"><mpath href="#pathRoman"/></animateMotion>
+        </circle>
+        <circle r="3.2" fill="#FFF7ED">
+          <animateMotion dur="2.9s" begin="1.45s" repeatCount="indefinite"><mpath href="#pathRoman"/></animateMotion>
+        </circle>
+        <circle r="3.6" fill="#FCD34D">
+          <animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite"><mpath href="#pathTess"/></animateMotion>
+        </circle>
+      </g>
+
+      <!-- Agent 1: Search / Light-Curve Agent (between Kepler & Roman) -->
+      <g transform="translate(362, 240)">
+        <circle class="agent-ring" r="15" fill="none" stroke="#38BDF8" stroke-width="1.6"/>
+        <circle r="13" fill="#0B1B36" stroke="#38BDF8" stroke-width="1.8"/>
+        <!-- Reticle / scanner glyph -->
+        <g stroke="#7DD3FC" stroke-width="1.4" fill="none">
+          <circle cx="0" cy="0" r="5"/>
+          <path d="M0 -8 V-4 M0 4 V8 M-8 0 H-4 M4 0 H8"/>
+        </g>
+        <g class="agent-label-group" transform="translate(19, -13)">
+          <rect class="agent-pill" x="0" y="0" width="114" height="27" rx="3" stroke="#38BDF8"/>
+          <text class="agent-title" x="8" y="12">SCAN AGENT</text>
+          <text class="agent-sub"   x="8" y="22">Cutouts &amp; light curves</text>
+        </g>
+      </g>
+
+      <!-- Agent 2: Adversarial Vetting Agent (6 Go/No-Go checks) -->
+      <g transform="translate(700, 226)">
+        <circle class="agent-ring d2" r="16" fill="none" stroke="#FF6B35" stroke-width="1.8"/>
+        <circle r="14" fill="#0B1B36" stroke="#FF6B35" stroke-width="2.0"/>
+        <!-- Shield + checkmark glyph -->
+        <path d="M0 -7 L6 -4.5 V1 C6 4.8 3.2 7.2 0 8.5 C-3.2 7.2 -6 4.8 -6 1 V-4.5 Z" fill="none" stroke="#FDBA74" stroke-width="1.4"/>
+        <path d="M-2.8 0.8 L-0.7 3 L3.2 -1.6" fill="none" stroke="#4ADE80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="agent-label-group" transform="translate(20, -14)">
+          <rect class="agent-pill" x="0" y="0" width="124" height="27" rx="3" stroke="#FF6B35"/>
+          <text class="agent-title" x="8" y="12">VETTING AGENT</text>
+          <text class="agent-sub"   x="8" y="22">6 Go/No-Go rules</text>
+        </g>
+      </g>
+
+      <!-- Agent 3: PR Ledger & Cross-Check Gate Agent -->
+      <g transform="translate(945, 198)">
+        <circle class="agent-ring d3" r="15" fill="none" stroke="#34D399" stroke-width="1.6"/>
+        <circle r="13" fill="#0B1B36" stroke="#34D399" stroke-width="1.8"/>
+        <!-- Git merge-branch glyph -->
+        <g stroke="#6EE7B7" stroke-width="1.5" fill="none" stroke-linecap="round">
+          <circle cx="-4" cy="-4.5" r="2"/>
+          <circle cx="-4" cy="4.5" r="2"/>
+          <circle cx="4.5" cy="1.5" r="2"/>
+          <path d="M-4 -2.5 V2.5 M-2.2 -3.5 C1.5 -3.5 4.5 -2.2 4.5 -0.5"/>
+        </g>
+        <g class="agent-label-group" transform="translate(-62, -43)">
+          <rect class="agent-pill" x="0" y="0" width="126" height="27" rx="3" stroke="#34D399"/>
+          <text class="agent-title" x="8" y="12">LEDGER AGENT</text>
+          <text class="agent-sub"   x="8" y="22">PR audit &amp; TNS gate</text>
+        </g>
+      </g>
+
+      <!-- Ground Receiver Beacon on Rubin Observatory (Right) -->
+      <g transform="translate(1152, 184)">
+        <circle class="ground-ring" r="18" fill="none" stroke="#FF8A47" stroke-width="1.8"/>
+        <circle r="7.5" fill="#FF5F05" stroke="#ffffff" stroke-width="2" filter="url(#linkGlow)"/>
+        <g class="agent-label-group" transform="translate(-56, 15)">
+          <rect class="agent-pill" x="0" y="0" width="122" height="24" rx="3" stroke="#FF8A47"/>
+          <text class="agent-title" x="8" y="15">RUBIN + SKY GATE</text>
+        </g>
+      </g>
+    </svg>
   </div>
   <figcaption><span><a href="#ref-15">Rubin Observatory star trails</a> (NSF&ndash;DOE / NOIRLab) &middot; Roman, Kepler &amp; TESS overlays (NASA)</span></figcaption>
 </figure>
