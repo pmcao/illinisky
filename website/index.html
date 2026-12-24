@@ -179,7 +179,16 @@ pre code { background: transparent; border: 0; padding: 0; }
   object-fit: cover;
   object-position: 100% 72%;
 }
-.carina-panorama .scope-overlay {
+.cover-stage {
+  position: relative;
+  max-width: 1440px;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  z-index: 2;
+  pointer-events: none;
+}
+.cover-stage .scope-overlay {
   position: absolute;
   width: auto;
   max-width: none;
@@ -190,26 +199,26 @@ pre code { background: transparent; border: 0; padding: 0; }
   z-index: 2;
   filter: drop-shadow(0 8px 18px rgba(7, 18, 38, 0.45));
 }
-.carina-panorama .scope-kepler {
+.cover-stage .scope-kepler {
   left: 14%;
-  top: 44%;
-  height: 58%;
-  transform: translate(-50%, -50%);
-}
-.carina-panorama .scope-roman {
-  left: 35%;
-  top: 43%;
-  height: 74%;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-}
-.carina-panorama .scope-tess {
-  left: 55%;
-  top: 33%;
+  top: 42%;
   height: 56%;
   transform: translate(-50%, -50%);
 }
-.carina-cover .cover-links {
+.cover-stage .scope-roman {
+  left: 35%;
+  top: 41%;
+  height: 72%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+.cover-stage .scope-tess {
+  left: 55%;
+  top: 32%;
+  height: 54%;
+  transform: translate(-50%, -50%);
+}
+.cover-stage .cover-links {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -324,15 +333,15 @@ pre code { background: transparent; border: 0; padding: 0; }
 .carina-cover a { color: inherit; }
 @media (min-width: 641px) and (max-width: 1100px) {
   .carina-cover figcaption { left: 0; right: auto; padding: 8px 12px; font-size: 11px; }
-  .carina-panorama .scope-kepler { left: 17%; height: 60%; }
-  .carina-panorama .scope-roman  { left: 42%; height: 74%; }
-  .carina-panorama .scope-tess   { left: 65%; height: 58%; }
+  .cover-stage .scope-kepler { left: 17%; height: 60%; }
+  .cover-stage .scope-roman  { left: 42%; height: 74%; }
+  .cover-stage .scope-tess   { left: 65%; height: 58%; }
 }
 @media (max-width: 640px) {
   .carina-cover { height: 196px; }
-  .carina-panorama .scope-kepler { left: 18%; top: 50%; height: 56%; }
-  .carina-panorama .scope-roman  { left: 49%; top: 48%; height: 70%; }
-  .carina-panorama .scope-tess   { left: 79%; top: 38%; height: 52%; }
+  .cover-stage .scope-kepler { left: 18%; top: 50%; height: 56%; }
+  .cover-stage .scope-roman  { left: 49%; top: 48%; height: 70%; }
+  .cover-stage .scope-tess   { left: 79%; top: 38%; height: 52%; }
   .carina-cover figcaption { left: 0; right: auto; padding: 5px 8px; font-size: 10.5px; }
 }
 
@@ -1209,124 +1218,143 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <div class="carina-panorama">
     <img class="rubin-bg" src="assets/rubin-star-trails.webp" width="2560" height="1186" fetchpriority="high"
          alt="Long-exposure star trails above the Vera C. Rubin Observatory dome on Cerro Pachón, Chile.">
+  </div>
+  <div class="cover-stage">
     <img class="scope-overlay scope-kepler" src="assets/kepler-telescope.webp" width="676" height="512" fetchpriority="high"
          alt="NASA Kepler Space Telescope illustration.">
     <img class="scope-overlay scope-roman" src="assets/roman-overlay.webp" width="992" height="666" fetchpriority="high"
          alt="NASA Nancy Grace Roman Space Telescope illustration.">
     <img class="scope-overlay scope-tess" src="assets/tess-telescope.webp" width="684" height="512" fetchpriority="high"
          alt="NASA Transiting Exoplanet Survey Satellite (TESS) illustration.">
+    <svg class="cover-links" viewBox="0 0 1440 390" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <filter id="linkGlow" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <clipPath id="hubLogoClip">
+          <circle cx="628" cy="296" r="19"/>
+        </clipPath>
+
+        <!-- Exact 1:1 observatory coordinates in the shared 1440x390 cover-stage -->
+        <!-- Kepler (14%, 42%) = (202, 164) -> sweeps clearly down through Scan Agent into IlliniSky -->
+        <path id="pathKepler" d="M 202 174 C 255 268, 435 280, 602 294"/>
+        <!-- Roman (35%, 41%) = (504, 160) -> curves smoothly down into IlliniSky -->
+        <path id="pathRoman"  d="M 504 176 C 538 232, 628 248, 694 268"/>
+        <!-- TESS (55%, 32%) = (792, 125) -> arcs down through Vetting Agent into IlliniSky -->
+        <path id="pathTess"   d="M 792 146 C 790 212, 756 242, 742 268"/>
+        <!-- Rubin Observatory dome (right) = (1178, 182) -> arcs left through Alert & PR Gate into IlliniSky -->
+        <path id="pathRubin"  d="M 1178 182 C 1085 248, 955 274, 838 294"/>
+      </defs>
+
+      <!-- Soft base telemetry rails -->
+      <use href="#pathKepler" class="beam-base" stroke="#38BDF8" stroke-width="2.6"/>
+      <use href="#pathRoman"  class="beam-base" stroke="#FF6B35" stroke-width="3.0"/>
+      <use href="#pathTess"   class="beam-base" stroke="#FBBF24" stroke-width="2.5"/>
+      <use href="#pathRubin"  class="beam-base" stroke="#34D399" stroke-width="2.6"/>
+
+      <!-- Animated dashed telemetry flows -->
+      <use href="#pathKepler" class="beam-flow slow" stroke="#7DD3FC" stroke-width="2.1" filter="url(#linkGlow)"/>
+      <use href="#pathRoman"  class="beam-flow fast" stroke="#FF8A47" stroke-width="2.5" filter="url(#linkGlow)"/>
+      <use href="#pathTess"   class="beam-flow"      stroke="#FCD34D" stroke-width="2.1" filter="url(#linkGlow)"/>
+      <use href="#pathRubin"  class="beam-flow fast" stroke="#6EE7B7" stroke-width="2.2" filter="url(#linkGlow)"/>
+
+      <!-- Moving telemetry / alert packets from all 4 observatories -->
+      <g filter="url(#linkGlow)">
+        <circle r="4.0" fill="#7DD3FC">
+          <animateMotion dur="3.0s" repeatCount="indefinite"><mpath href="#pathKepler"/></animateMotion>
+        </circle>
+        <circle r="3.0" fill="#E0F2FE">
+          <animateMotion dur="3.0s" begin="1.5s" repeatCount="indefinite"><mpath href="#pathKepler"/></animateMotion>
+        </circle>
+        <circle r="4.3" fill="#FF6B35">
+          <animateMotion dur="2.3s" repeatCount="indefinite"><mpath href="#pathRoman"/></animateMotion>
+        </circle>
+        <circle r="3.1" fill="#FFF7ED">
+          <animateMotion dur="2.3s" begin="1.15s" repeatCount="indefinite"><mpath href="#pathRoman"/></animateMotion>
+        </circle>
+        <circle r="3.6" fill="#FCD34D">
+          <animateMotion dur="2.5s" begin="0.35s" repeatCount="indefinite"><mpath href="#pathTess"/></animateMotion>
+        </circle>
+        <circle r="4.0" fill="#34D399">
+          <animateMotion dur="2.7s" begin="0.2s" repeatCount="indefinite"><mpath href="#pathRubin"/></animateMotion>
+        </circle>
+        <circle r="3.0" fill="#ECFDF5">
+          <animateMotion dur="2.7s" begin="1.55s" repeatCount="indefinite"><mpath href="#pathRubin"/></animateMotion>
+        </circle>
+      </g>
+
+      <!-- Source beacons anchored directly on Kepler, Roman, TESS, and Rubin -->
+      <g transform="translate(202, 174)">
+        <circle class="ground-ring" r="13" fill="none" stroke="#38BDF8" stroke-width="1.6"/>
+        <circle r="5.2" fill="#38BDF8" stroke="#ffffff" stroke-width="1.6" filter="url(#linkGlow)"/>
+      </g>
+      <g transform="translate(504, 176)">
+        <circle r="5.2" fill="#FF6B35" stroke="#ffffff" stroke-width="1.6" filter="url(#linkGlow)"/>
+      </g>
+      <g transform="translate(792, 146)">
+        <circle r="5.0" fill="#FBBF24" stroke="#ffffff" stroke-width="1.6" filter="url(#linkGlow)"/>
+      </g>
+      <g transform="translate(1178, 182)">
+        <circle class="ground-ring" r="16" fill="none" stroke="#34D399" stroke-width="1.8"/>
+        <circle r="6.2" fill="#10B981" stroke="#ffffff" stroke-width="2" filter="url(#linkGlow)"/>
+      </g>
+
+      <!-- Agent 1: Scan Agent directly on the Kepler/Roman stream -->
+      <g transform="translate(384, 265)">
+        <circle class="agent-ring" r="13" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+        <circle r="11" fill="#0B1B36" stroke="#38BDF8" stroke-width="1.7"/>
+        <g stroke="#7DD3FC" stroke-width="1.3" fill="none">
+          <circle cx="0" cy="0" r="4"/>
+          <path d="M0 -7 V-3.5 M0 3.5 V7 M-7 0 H-3.5 M3.5 0 H7"/>
+        </g>
+        <g class="agent-label-group" transform="translate(-88, -11)">
+          <rect class="mini-chip" x="0" y="0" width="72" height="21" rx="3" stroke="#38BDF8"/>
+          <text class="mini-txt" x="8" y="14">SCAN AGENT</text>
+        </g>
+      </g>
+
+      <!-- Agent 2: Adversarial Vetting Agent on Roman/TESS convergence -->
+      <g transform="translate(766, 224)">
+        <circle class="agent-ring d2" r="13.5" fill="none" stroke="#FF6B35" stroke-width="1.6"/>
+        <circle r="11.5" fill="#0B1B36" stroke="#FF6B35" stroke-width="1.8"/>
+        <path d="M0 -6 L5 -3.8 V0.8 C5 4 2.6 6 0 7 C-2.6 6 -5 4 -5 0.8 V-3.8 Z" fill="none" stroke="#FDBA74" stroke-width="1.3"/>
+        <path d="M-2.2 0.8 L-0.5 2.5 L2.6 -1.4" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="agent-label-group" transform="translate(16, -11)">
+          <rect class="mini-chip" x="0" y="0" width="88" height="21" rx="3" stroke="#FF6B35"/>
+          <text class="mini-txt" x="8" y="14">VET (6 RULES)</text>
+        </g>
+      </g>
+
+      <!-- Agent 3: Cross-Check / Alert Agent on Rubin ground feed -->
+      <g transform="translate(998, 254)">
+        <circle class="agent-ring d3" r="13" fill="none" stroke="#34D399" stroke-width="1.5"/>
+        <circle r="11" fill="#0B1B36" stroke="#34D399" stroke-width="1.7"/>
+        <g stroke="#6EE7B7" stroke-width="1.4" fill="none" stroke-linecap="round">
+          <circle cx="-3.5" cy="-3.8" r="1.7"/>
+          <circle cx="-3.5" cy="3.8" r="1.7"/>
+          <circle cx="3.8" cy="1.2" r="1.7"/>
+          <path d="M-3.5 -2 V2 M-1.8 -3 C1.2 -3 3.8 -1.8 3.8 -0.5"/>
+        </g>
+        <g class="agent-label-group" transform="translate(16, -11)">
+          <rect class="mini-chip" x="0" y="0" width="96" height="21" rx="3" stroke="#34D399"/>
+          <text class="mini-txt" x="8" y="14">ALERT &amp; PR GATE</text>
+        </g>
+      </g>
+
+      <!-- Central IlliniSky Multi-Agent Collector Hub -->
+      <g>
+        <rect class="hub-card" x="598" y="266" width="244" height="60" rx="8"/>
+        <image href="assets/logo.png" x="609" y="277" width="38" height="38" clip-path="url(#hubLogoClip)"/>
+        <text class="hub-title" x="657" y="292">IlliniSky</text>
+        <text class="hub-sub"   x="657" y="309">MULTI-AGENT HARNESS</text>
+        <circle cx="820" cy="282" r="3.2" fill="#38BDF8"/>
+        <circle cx="820" cy="292" r="3.2" fill="#FF6B35"/>
+        <circle cx="820" cy="302" r="3.2" fill="#FBBF24"/>
+        <circle cx="820" cy="312" r="3.2" fill="#34D399"/>
+      </g>
+    </svg>
   </div>
-  <svg class="cover-links" viewBox="0 0 1440 390" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <defs>
-      <filter id="linkGlow" x="-25%" y="-25%" width="150%" height="150%">
-        <feGaussianBlur stdDeviation="2.5" result="blur"/>
-        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-      <clipPath id="hubLogoClip">
-        <circle cx="628" cy="296" r="19"/>
-      </clipPath>
-
-      <!-- Four observatory streams converging into IlliniSky hub (centered at y=266..326) -->
-      <path id="pathKepler" d="M 215 186 C 280 248, 470 254, 650 274"/>
-      <path id="pathRoman"  d="M 510 184 C 545 228, 635 246, 696 268"/>
-      <path id="pathTess"   d="M 792 152 C 790 212, 756 242, 742 268"/>
-      <path id="pathRubin"  d="M 1168 182 C 1075 242, 930 256, 790 274"/>
-    </defs>
-
-    <!-- Soft base telemetry rails -->
-    <use href="#pathKepler" class="beam-base" stroke="#38BDF8" stroke-width="2.4"/>
-    <use href="#pathRoman"  class="beam-base" stroke="#FF6B35" stroke-width="3.0"/>
-    <use href="#pathTess"   class="beam-base" stroke="#FBBF24" stroke-width="2.4"/>
-    <use href="#pathRubin"  class="beam-base" stroke="#34D399" stroke-width="2.6"/>
-
-    <!-- Animated dashed telemetry flows -->
-    <use href="#pathKepler" class="beam-flow slow" stroke="#7DD3FC" stroke-width="1.9" filter="url(#linkGlow)"/>
-    <use href="#pathRoman"  class="beam-flow fast" stroke="#FF8A47" stroke-width="2.5" filter="url(#linkGlow)"/>
-    <use href="#pathTess"   class="beam-flow"      stroke="#FCD34D" stroke-width="2.0" filter="url(#linkGlow)"/>
-    <use href="#pathRubin"  class="beam-flow fast" stroke="#6EE7B7" stroke-width="2.2" filter="url(#linkGlow)"/>
-
-    <!-- Moving telemetry / alert packets from all 4 observatories -->
-    <g filter="url(#linkGlow)">
-      <circle r="3.6" fill="#7DD3FC">
-        <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#pathKepler"/></animateMotion>
-      </circle>
-      <circle r="4.3" fill="#FF6B35">
-        <animateMotion dur="2.3s" repeatCount="indefinite"><mpath href="#pathRoman"/></animateMotion>
-      </circle>
-      <circle r="3.1" fill="#FFF7ED">
-        <animateMotion dur="2.3s" begin="1.15s" repeatCount="indefinite"><mpath href="#pathRoman"/></animateMotion>
-      </circle>
-      <circle r="3.5" fill="#FCD34D">
-        <animateMotion dur="2.6s" begin="0.35s" repeatCount="indefinite"><mpath href="#pathTess"/></animateMotion>
-      </circle>
-      <circle r="4.0" fill="#34D399">
-        <animateMotion dur="2.8s" begin="0.2s" repeatCount="indefinite"><mpath href="#pathRubin"/></animateMotion>
-      </circle>
-      <circle r="3.0" fill="#ECFDF5">
-        <animateMotion dur="2.8s" begin="1.6s" repeatCount="indefinite"><mpath href="#pathRubin"/></animateMotion>
-      </circle>
-    </g>
-
-    <!-- Rubin Observatory source beacon on the dome (Right) -->
-    <g transform="translate(1168, 182)">
-      <circle class="ground-ring" r="16" fill="none" stroke="#34D399" stroke-width="1.8"/>
-      <circle r="6.5" fill="#10B981" stroke="#ffffff" stroke-width="2" filter="url(#linkGlow)"/>
-    </g>
-
-    <!-- Agent 1: Scan Agent on Kepler/Roman intake -->
-    <g transform="translate(458, 242)">
-      <circle class="agent-ring" r="13" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
-      <circle r="11" fill="#0B1B36" stroke="#38BDF8" stroke-width="1.7"/>
-      <g stroke="#7DD3FC" stroke-width="1.3" fill="none">
-        <circle cx="0" cy="0" r="4"/>
-        <path d="M0 -7 V-3.5 M0 3.5 V7 M-7 0 H-3.5 M3.5 0 H7"/>
-      </g>
-      <g class="agent-label-group" transform="translate(-88, -11)">
-        <rect class="mini-chip" x="0" y="0" width="72" height="21" rx="3" stroke="#38BDF8"/>
-        <text class="mini-txt" x="8" y="14">SCAN AGENT</text>
-      </g>
-    </g>
-
-    <!-- Agent 2: Adversarial Vetting Agent on Roman/TESS convergence -->
-    <g transform="translate(766, 224)">
-      <circle class="agent-ring d2" r="13.5" fill="none" stroke="#FF6B35" stroke-width="1.6"/>
-      <circle r="11.5" fill="#0B1B36" stroke="#FF6B35" stroke-width="1.8"/>
-      <path d="M0 -6 L5 -3.8 V0.8 C5 4 2.6 6 0 7 C-2.6 6 -5 4 -5 0.8 V-3.8 Z" fill="none" stroke="#FDBA74" stroke-width="1.3"/>
-      <path d="M-2.2 0.8 L-0.5 2.5 L2.6 -1.4" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <g class="agent-label-group" transform="translate(16, -11)">
-        <rect class="mini-chip" x="0" y="0" width="88" height="21" rx="3" stroke="#FF6B35"/>
-        <text class="mini-txt" x="8" y="14">VET (6 RULES)</text>
-      </g>
-    </g>
-
-    <!-- Agent 3: Cross-Check / Alert Agent on Rubin ground feed -->
-    <g transform="translate(972, 240)">
-      <circle class="agent-ring d3" r="13" fill="none" stroke="#34D399" stroke-width="1.5"/>
-      <circle r="11" fill="#0B1B36" stroke="#34D399" stroke-width="1.7"/>
-      <g stroke="#6EE7B7" stroke-width="1.4" fill="none" stroke-linecap="round">
-        <circle cx="-3.5" cy="-3.8" r="1.7"/>
-        <circle cx="-3.5" cy="3.8" r="1.7"/>
-        <circle cx="3.8" cy="1.2" r="1.7"/>
-        <path d="M-3.5 -2 V2 M-1.8 -3 C1.2 -3 3.8 -1.8 3.8 -0.5"/>
-      </g>
-      <g class="agent-label-group" transform="translate(16, -11)">
-        <rect class="mini-chip" x="0" y="0" width="96" height="21" rx="3" stroke="#34D399"/>
-        <text class="mini-txt" x="8" y="14">ALERT &amp; PR GATE</text>
-      </g>
-    </g>
-
-    <!-- Central IlliniSky Multi-Agent Collector Hub (raised so full card & labels never clip) -->
-    <g>
-      <rect class="hub-card" x="598" y="266" width="244" height="60" rx="8"/>
-      <image href="assets/logo.png" x="609" y="277" width="38" height="38" clip-path="url(#hubLogoClip)"/>
-      <text class="hub-title" x="657" y="292">IlliniSky</text>
-      <text class="hub-sub"   x="657" y="309">MULTI-AGENT HARNESS</text>
-      <circle cx="820" cy="282" r="3.2" fill="#38BDF8"/>
-      <circle cx="820" cy="292" r="3.2" fill="#FF6B35"/>
-      <circle cx="820" cy="302" r="3.2" fill="#FBBF24"/>
-      <circle cx="820" cy="312" r="3.2" fill="#34D399"/>
-    </g>
-  </svg>
   <figcaption><span><a href="#ref-15">Rubin Observatory star trails</a> (NSF&ndash;DOE / NOIRLab) &middot; Roman, Kepler &amp; TESS overlays (NASA)</span></figcaption>
 </figure>
 
