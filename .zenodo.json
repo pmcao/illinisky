@@ -1,0 +1,18 @@
+{
+  "title": "IlliniSky: Astronomical Discovery through an Adversarially Vetted Multi-Agent Harness",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-23",
+  "description": "Six-page study evaluating IlliniSky on December 11, 2026 UTC (18:07Z-23:55Z, 21 merged PRs #406-#551 across 18 SkyDex pages), motivated by the Roman data release and drawn from three public data sources: Roman WFI commissioning data (19/21 PRs), Kepler/TESS light curves (2/21 PRs), and external alert/catalog cross-checks (20/21 PRs), with PR #540 Roman LMC short-period variables (16,978 uncatalogued candidates, 92.8% pixel purity) as case study.",
+  "creators": [
+    {"name": "Mitra, Ayan", "affiliation": "University of Illinois Urbana-Champaign", "orcid": "0000-0002-9436-8871"},
+    {"name": "Cao, Phuong M.", "affiliation": "NCSA and Coordinated Science Laboratory, University of Illinois Urbana-Champaign", "orcid": "0000-0001-6028-0583"}
+  ],
+  "keywords": ["IlliniSky", "multi-agent harness", "Roman WFI", "Kepler", "TESS", "LMC variables", "SkyDex"],
+  "notes": "Figshare DOI: 10.6084/m9.figshare.35481283; arXiv submission ID: submit/8580144 (pending).",
+  "related_identifiers": [
+    {"relation": "isIdenticalTo", "identifier": "10.6084/m9.figshare.35481283", "scheme": "doi"},
+    {"relation": "isSupplementedBy", "identifier": "https://github.com/pmcao/illini-sky", "scheme": "url"},
+    {"relation": "references", "identifier": "https://skydex.org/roman-lmc-short-period-variable-candidates", "scheme": "url"}
+  ]
+}

@@ -1,0 +1,22 @@
+pr_number,merged_utc_and_cst_2026_12_11,pr_type,source_codes,skydex_slug,outcome_summary
+#406,18:07 (12:07),New finding,R+X,cosmos-distant-object-ct1,"CT1 distant mover (~36 au), two Roman nights 26 d apart."
+#435,19:15 (13:15),New finding,R+X,j174700-285411-microlensing,"Bulge star brightened 5x over 3 wk, achromatic IR."
+#441,19:21 (13:21),Follow-up,R+X,cosmos-distant-object-ct1,No 3rd epoch in 53 Roman prog.; Rubin alert caution.
+#450,19:52 (13:52),New finding,R+X,j035439-492257-transient,"6-filter transient by galaxy, absent 12 d prior."
+#451,19:54 (13:54),Correction,R+X,j174700-285411-microlensing,S00200 WIS-TNS status check via external mirror.
+#453,20:00 (14:00),Correction,R+X,j035439-492257-transient,T03 external catalog cross-check correction.
+#457,20:15 (14:15),New finding,R+X,j052226-692032-hour-long,Faint red star toward LMC: 10% flat-top 1 h flare.
+#502,21:20 (15:20),New finding,K+X,clarke-exobelt-opacity-limits,"Exobelt null, 27 planets (title lists 29); tau: 3x10^{-5}-4x10^{-2}."
+#509,21:52 (15:52),New finding,K,tess-exomoon-trojan-limits,Null Trojans (281 TESS planets) and moons (42); injection limits.
+#515,22:09 (16:09),New finding,R+X,eight-distant-mover-candidates,Eight slow-moving candidates in Programs 1020 and 1049.
+#517,22:38 (16:38),New finding,R+X,j034215-471306-transient,"NGC 1433 disk nova candidate (Prog. 1089), absent 11 d prior."
+#532,23:03 (17:03),New finding,R+X,j100000-023101-fast-white-dwarf,"23rd-mag star moved 2.4'' in 22 yr (107 mas/yr, archival-Roman)."
+#533,23:05 (17:05),New finding,R+X,cosmos-faint-proper-motion,"47 Gaia-faint COSMOS stars moving over 22 yr (WDs, L dwarfs)."
+#534,23:08 (17:08),New finding,R+X,1020-two-visit-object-52au,"MOV-1020-G on two dates 8 d apart, orbit ~52 au."
+#536,23:19 (17:19),New finding,R+X,j175114-290014-bulge-bright,13 bulge stars above 9 yr IR baseline (Prog. 1054).
+#539,23:30 (17:30),New finding,R+X,j052051-691151-pulsating-wd,Star 267 pc ahead of LMC pulses at 420 s and 330 s (Prog. 1018).
+#540,23:32 (17:32),New finding,R+X,lmc-short-period-variable,"16,978 uncatalogued LMC variables (case study, Section 4)."
+#542,23:34 (17:34),New finding,R+X,j092338-265538-transient,"Source on faint galaxy tripled in 8 d (Prog. 1020, SN cand.)."
+#543,23:38 (17:38),New finding,R+X,j092348-265845-transient,"Faint transient beside compact galaxy, absent 8 d prior."
+#544,23:53 (17:53),New finding,R+X,j095945p022342-transient,COSMOS 2026-12-08 transient; unreported Rubin alert match.
+#551,23:55 (17:55),New finding,R+X,j100103p022338-transient,0.85'' from z=0.73 galaxy; unreported Rubin alert match.

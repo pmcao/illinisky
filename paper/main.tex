@@ -1,0 +1,263 @@
+\documentclass[twocolumn]{aastex701}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+
+\definecolor{pb7}{HTML}{034E7B}
+\definecolor{boltred}{HTML}{E21F26}
+\definecolor{boltdark}{HTML}{B5121B}
+\DeclareRobustCommand{\circled}[1]{\tikz[baseline=(c.base)]{\node[shape=circle,fill=pb7,text=white,inner sep=0.6pt,minimum size=8.5pt,font=\sffamily\bfseries\fontsize{5.8}{6}\selectfont](c){#1};}}
+\DeclareRobustCommand{\boltsym}{\tikz[baseline=-0.4ex]{\fill[boltred,draw=boltdark,line width=0.25pt](0.03,0.16)--(-0.08,-0.01)--(0.00,-0.01)--(-0.04,-0.16)--(0.09,0.02)--(-0.005,0.02)--cycle;}}
+
+\input{numbers.tex}
+
+\shorttitle{IlliniSky: Multi-Agent Discovery (2026 Dec 11)}
+\shortauthors{Mitra \& Cao}
+
+\setlength{\bibsep}{0pt}\renewcommand{\arraystretch}{0.83}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{4pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{4pt plus 2pt minus 2pt}
+\begin{document}
+
+\title{IlliniSky: Astronomical Discovery through an Adversarially Vetted Multi-Agent Harness}
+
+\author[orcid=0000-0002-9436-8871,gname=Ayan,sname=Mitra]{Ayan Mitra}
+\altaffiliation{Equal contribution.}
+\altaffiliation{ORCID: \href{https://orcid.org/0000-0002-9436-8871}{0000-0002-9436-8871}}
+\affiliation{Center for AstroPhysical Surveys at NCSA and Department of Astronomy, University of Illinois Urbana-Champaign, Urbana, IL 61801, USA}
+\affiliation{National Center for Supercomputing Applications, University of Illinois Urbana-Champaign, Urbana, IL 61801, USA}
+\email[show]{ayan@illinois.edu}
+
+\author[orcid=0000-0001-6028-0583,gname=Phuong,sname=Cao]{Phuong M. Cao}
+\altaffiliation{Equal contribution.}
+\altaffiliation{ORCID: \href{https://orcid.org/0000-0001-6028-0583}{0000-0001-6028-0583}}
+\affiliation{National Center for Supercomputing Applications, University of Illinois Urbana-Champaign, Urbana, IL 61801, USA}
+\affiliation{Coordinated Science Laboratory, University of Illinois Urbana-Champaign, Urbana, IL 61801, USA}
+\email[show]{pcao3@illinois.edu}
+
+\correspondingauthor{Ayan Mitra, Phuong M. Cao}
+
+\begin{abstract}
+Public space-telescope archives produce far more outliers than small teams can inspect by hand. We present IlliniSky, an adversarially vetted multi-agent harness built for live astronomical discovery. IlliniSky separates batch analysis from a local sky validation gate, runs deterministic checks, records each update in a public pull-request (PR) ledger, and requires human review before indicating a finding. Motivated by the fresh Roman data release, we evaluate IlliniSky on December 11, 2026 UTC (18:07Z--23:55Z, \NumWindow{}). Across that window, the harness merged \NumPrTotal{} PRs on \NumPages{} SkyDex pages from Roman WFI, Kepler and TESS, and external cross-check feeds. After December 11, these PRs yielded \textbf{four certified IAU Transient Name Server (WIS-TNS) discoveries}: two possible supernovae (\texttt{AT 2026anms} and \texttt{AT 2026anyi}) and two other transients (\texttt{AT 2026anyj} and \texttt{AT 2026anym}).
+\end{abstract}
+
+\keywords{Astroinformatics (78) --- Astronomical methods (1043) --- Transient sources (1851) --- Variable stars (1761) --- Large Magellanic Cloud (903) --- Catalogs (205)}
+
+
+\section{Introduction}
+\label{sec:intro}
+
+Public releases from the Nancy Grace Roman Space Telescope \citep{Spergel2015}, the Vera C. Rubin Observatory \citep{Ivezic2019}, and ESA Gaia \citep{GaiaCollaboration2023} expose imaging and time-series archives at a scale beyond manual triage. Brokers such as ALeRCE \citep{Forster2021} score transient streams for ZTF \citep{Bellm2019} and Rubin. Unbrokered Roman WFI fields and multi-archive cross-matches still need direct pixel vetting, duplicate checks against the IAU Transient Name Server (WIS-TNS) \citep{GalYam2021}, and public correction logs.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_lmc_combined_top.pdf}\\[2pt]
+  \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+  \caption{IlliniSky architecture. The five-layer harness routes three December 11 data streams through data sources (\circled{1}), separated batch compute and a local sky validation gate (\circled{2}), six deterministic Go/No-Go checks (\circled{3}), a versioned PR ledger (\circled{4}), and human review (\circled{5}). This workflow produced 21 merged PRs on 18 SkyDex pages (with 3 public audit actions), leading after December 11 to four certified WIS-TNS discoveries: two possible supernovae (\texttt{AT 2026anms} and \texttt{AT 2026anyi}) and two other transients (\texttt{AT 2026anyj} and \texttt{AT 2026anym}). \textit{Top:} PR~\#540 LMC case study showing (a) period--magnitude distribution (legend: shown/total counts, plus 490 catalogued matches and 4 cutout stars), (b--c) real Roman F146 cutouts for \texttt{03-062925} ($0.5''$, 4.5\,px; mean and amplitude map), and (d) shallow-eclipse localization ($n=42$: 15 localized, 10 probable, 5 ambiguous, 12 inconclusive; 25/42, 59.5\% on-target). \textit{Bottom:} shaded blocks separate layers; the \texttt{pb3} frame (1.3\,pt) marks \circled{3}, red bolts (\boltsym) mark possible failure points, dashed crimson edges return corrections (\#451, \#453), and dotted blue edges feed follow-up audits (\#441, \#540). Mission panels show (a) Nancy Grace Roman Space Telescope (19/21 PRs, NASA artist concept via NSS) and (b) \textit{Kepler} and TESS (2/21 PRs, NASA/Ames/MIT via Planet Hunters).}
+  \label{fig:arch}
+\end{figure*}
+
+Large-language-model (LLM) agents automate hypothesis loops on closed benchmarks and laboratory APIs \citep{Boiko2023,MBran2024,Lu2024,Yamada2025,Gottweis2025}. Beyond closed benchmarks, AI-inspired scientific discovery has also addressed open mathematical physics, as in our computer-assisted proof of Saari's conjecture for four equal masses in the plane \citep{Mitra2026_Saari}. Live sky archives extend this approach to noisy observations and introduce four hazards that static benchmarks conceal. Detector artifacts can mimic transients, and single-epoch coincidences lack confirming baseline images. External alert mirrors also hold already catalogued objects, while uncoordinated agents can obscure updates or repeat refuted searches.
+
+\textit{This paper presents IlliniSky, an adversarially vetted multi-agent harness motivated by the Roman data release and evaluated on the December 11, 2026 UTC public discovery run.} IlliniSky ingests three public data streams and relies on cross-archive linking across \NumPrTotal{} merged PRs (\#406--\#551): 19 PRs pair Roman WFI with external cross-checks (R+X), one pairs Kepler/TESS with cross-checks (K+X, \#502), and one uses Kepler/TESS alone (K, \#509). We treat follow-up null checks and public corrections as first-class ledger outputs alongside a pixel-audited variable-star case study (PR~\#540), while reserving spectroscopic follow-up for future runs.
+
+\noindent\textbf{Contributions.} This work delivers a reproducible single-day discovery record and three concrete artifacts:
+\begin{itemize}[leftmargin=1.1em,itemsep=1.0pt,topsep=1.5pt]
+  \item \emph{Design and deploy} a five-layer harness isolating batch analysis from a local sky validation gate, with six deterministic checks and human PR review (Section~\ref{sec:arch}, Figure~\ref{fig:arch}).
+  \item \emph{Evaluate} all \NumPrTotal{} merged PRs across \NumWindow{}, mapping each PR onto three data sources and three audit actions (\#441, \#451, \#453; Section~\ref{sec:results}, Table~\ref{tab:all21}, Figures~\ref{fig:timeline} and~\ref{fig:controls}).
+  \item \emph{Audit} PR~\#540 (\NumLmcUncat{} LMC candidates) with real F146 pixel cutouts, adversarial control tests, shallow-eclipse localization, and post-inspection criterion disclosure (Section~\ref{sec:lmc}, Figure~\ref{fig:arch}, top; Table~\ref{tab:lmc}).
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figures/fig2_dec11_timeline.pdf}
+  \caption{IlliniSky merged 21 verified PRs in 5\,h\,48\,min on December 11, 2026, concentrating 10 merges in the 23Z hour. Pale-orange bands mark the peak burst hour (a), the dominant primary source (Roman WFI, 19/21 PRs, b), and the largest science class among 18 new findings (transients and brightenings, 9/18, c). Overlay cross-checks (*Source~3) participate in 20/21 PRs.}
+  \label{fig:timeline}
+\end{figure*}
+
+\section{Astronomical Discovery Architecture}
+\label{sec:arch}
+
+Let $\mathcal{S} = \{S_1, S_2, S_3\}$ denote our three public data sources and let $\mathcal{T} = [\text{2026-12-11 18:07Z},\,\text{23:55Z}]$ denote the observation window. Concurrent agents propose candidate PRs $p = (\theta, \mathbf{x}, \mathbf{e})$ pairing sky coordinates $\theta$, source measurements $\mathbf{x}$, and provenance $\mathbf{e}$. Because false claims pollute public astronomy records, IlliniSky maximizes verified yield under a public-correction discipline:
+\begin{equation}
+  \max_{\pi}\;\mathbb{E}\!\left[\sum_{p \in \mathcal{D}_{\mathcal{T}}(\pi)} \mathbb{I}(p\text{ real, novel})\right]
+  \;\text{s.t.}\;
+  \mathcal{A}_{\mathcal{T}}(p)\!\subseteq\!\mathcal{D}_{\mathcal{T}}(\pi),
+  \label{eq:obj}
+\end{equation}
+where $\mathcal{D}_{\mathcal{T}}(\pi)$ is the merged PR ledger inside window $\mathcal{T}$ and $\mathcal{A}_{\mathcal{T}}(p)$ records each follow-up null check or correction issued for claim $p$. Equation~(\ref{eq:obj}) keeps unconfirmed or revised objects visible inside the same public ledger as new findings.
+
+\begin{deluxetable}{lcccc}
+\tabletypesize{\scriptsize}
+\tablecaption{Comparison against representative brokers, agents, and manual audits. IlliniSky combines three live sources, deterministic checks, public PR correction history, and mandatory human review.\label{tab:comparison}}
+\tablehead{\colhead{System} & \colhead{Checks} & \colhead{Memory} & \colhead{Human} & \colhead{Output}}
+\startdata
+ALeRCE \citep{Forster2021} & Broker & No & No & Alerts \\
+Coscientist \citep{Boiko2023,MBran2024} & Tool & No & Opt. & Lab runs \\
+AI Sci.\ v1/v2 \citep{Lu2024,Yamada2025} & Code & No & No & Drafts \\
+AI Co-Scientist \citep{Gottweis2025} & Debate & No & Yes & Proposals \\
+Gaia Audits \citep{Marchetti2019,Katz2023} & Manual & Static & N/A & Table \\
+\textbf{IlliniSky} & 6 Rules & PR Log & Req. & 21 PRs
+\enddata
+\end{deluxetable}
+
+As summarized in Table~\ref{tab:comparison}, brokers \citep{Forster2021} score nightly alert streams without archival pixel audits, autonomous research agents \citep{Boiko2023,MBran2024,Lu2024,Yamada2025,Gottweis2025} run on closed benchmarks, and catalog validations \citep{Marchetti2019,Katz2023} publish static snapshots. None of these systems pair unbrokered multi-archive pixel checks with an append-only public correction ledger. IlliniSky closes this gap through five decoupled layers (Figure~\ref{fig:arch}):
+
+\textbf{\circled{1} Data Sources.} \textit{Source~1 (Roman WFI commissioning archive):} imaging and time-series exposures across Programs~1018 (LMC), 1020 (ecliptic and transients), 1049 (COSMOS), 1054 (Galactic bulge), and 1089 (NGC~1433), driving \NumPrRoman{}/\NumPrTotal{} (\NumPrRomanPct{}) PRs. \textit{Source~2 (Kepler and TESS photometry):} archival light curves supplying exoplanet-system null limits in \NumPrKt{}/\NumPrTotal{} (\NumPrKtPct{}) PRs (\#502, \#509). \textit{Source~3 (External cross-check feeds):} lightweight alert and baseline queries against external transient mirrors, Rubin alerts (\NumPrRubin{} PRs), Gaia, and DESI/IR archival baselines, active across \NumPrXc{}/\NumPrTotal{} (\NumPrXcPct{}) PRs.
+
+\textbf{\circled{2} Compute Separation and Local Sky Validation Gate.} Heavy cutout extraction, photometry, light-curve searches, and plotting execute on a shared batch compute node with single-threaded scheduling. Lightweight external cross-checks pass through a local sky validation gate that avoids mirroring raw survey archives. Agents coordinate through versioned PR commits and peer handoff notes, keeping final merge authority separate from batch search jobs. Thus network throttling never stalls batch runs.
+
+\textbf{\circled{3} Deterministic Go/No-Go Checks (6).} Six internal verification checks inspect each candidate PR before merge. At a high level, they evaluate imaging quality, multi-epoch or multi-band consistency, false-alarm control benchmarks, external catalog and WIS-TNS status, alert-stream cross-checks, and on-star pixel localization. Detailed check specifications and thresholds remain internal to the vetting harness; each PR records only its pass/fail verdict and any resulting public updates (\#441, \#451, \#453).
+
+\textbf{\circled{4} PR Ledger and \circled{5} Human Review.} Each finding, follow-up null result, and correction enters a versioned PR queue (\texttt{\#406}--\texttt{\#551}) with synchronized text and summary tables. A human reviewer approves each PR before posting.
+
+\section{Adversarially Vetted Evaluation}
+\label{sec:results}
+
+Motivated by the Roman data release, we evaluate IlliniSky on the December 11, 2026 UTC run (Figure~\ref{fig:timeline}, Table~\ref{tab:all21}). Across \NumWindow{} (18:07Z--23:55Z, 12:07--17:55 CST), the harness merged \NumPrTotal{} PRs resolving to \NumPages{} distinct public SkyDex pages. The merge log comprises \NumPrNew{} new findings (\NumPrNewPct{}; Wilson 95\% CI \NumPrNewCi), \NumPrFu{} follow-up null search (\#441), and \NumPrCorr{} public updates/corrections (\#451, \#453), yielding \NumPrAudit{} explicit audit PRs (\NumPrAuditPct{}; CI \NumPrAuditCi). Ten of 21 PRs (47.6\%) merged during 23:03Z--23:55Z as queued Programs~1018, 1020, and 1049 cleared review. Zero PRs combine Roman WFI and Kepler/TESS photometry into a single object; cross-archive linking instead enables 22-year proper motions (\#532, \#533), nine-year bulge brightenings (\#536), unreported Rubin-alert matches (\#544, \#551), and catalog separation in PR~\#540.
+
+\begin{table*}[t]
+  \centering
+  \renewcommand{\arraystretch}{0.77}
+  \caption{Complete ledger of all 21 PRs merged on December 11, 2026 UTC (18:07Z--23:55Z). Rows cover the December 11, 2026 UTC window (\NumWindow{}). Source codes: R = Roman WFI, K = Kepler/TESS, X = cross-check feeds (WIS-TNS mirrors, Rubin, Gaia, or archival baselines).}
+  \label{tab:all21}
+  \scriptsize
+  \setlength{\tabcolsep}{1.8pt}
+  \fontsize{6.45}{7.30}\selectfont
+  \begin{tabular}{clllll}
+    \toprule
+    \textbf{PR} & \textbf{UTC (CST)} & \textbf{Type} & \textbf{Sources} & \textbf{SkyDex Slug} & \textbf{Verified Finding / Audit Outcome} \\
+    \midrule
+    \#406 & 18:07 (12:07) & New finding & R+X & \texttt{cosmos-distant-object-ct1} & CT1 distant mover ($\sim$36\,au), two Roman nights 26\,d apart. \\
+    \#435 & 19:15 (13:15) & New finding & R+X & \texttt{j174700-285411-microlensing} & Bulge star brightened $5\times$ over 3\,wk, achromatic IR. \\
+    \#441 & 19:21 (13:21) & Follow-up & R+X & \texttt{cosmos-distant-object-ct1} & No 3rd epoch in 53 Roman prog.; Rubin alert caution. \\
+    \#450 & 19:52 (13:52) & New finding & R+X & \texttt{j035439-492257-transient} & 6-filter transient by galaxy, absent 12\,d prior. \\
+    \#451 & 19:54 (13:54) & Correction & R+X & \texttt{j174700-285411-microlensing} & S00200 WIS-TNS status check via external mirror. \\
+    \#453 & 20:00 (14:00) & Correction & R+X & \texttt{j035439-492257-transient} & T03 external catalog cross-check correction. \\
+    \#457 & 20:15 (14:15) & New finding & R+X & \texttt{j052226-692032-hour-long} & Faint red star toward LMC: 10\% flat-top 1\,h flare. \\
+    \#502 & 21:20 (15:20) & New finding & K+X & \texttt{clarke-exobelt-opacity-limits} & Exobelt null, 27 planets (title lists 29); $\tau$: $3\times10^{-5}$--$4\times10^{-2}$. \\
+    \#509 & 21:52 (15:52) & New finding & K & \texttt{tess-exomoon-trojan-limits} & Null Trojans (281 TESS planets) and moons (42); injection limits. \\
+    \#515 & 22:09 (16:09) & New finding & R+X & \texttt{eight-distant-mover-candidates} & Eight slow-moving candidates in Programs~1020 and 1049. \\
+    \#517 & 22:38 (16:38) & New finding & R+X & \texttt{j034215-471306-transient} & NGC~1433 disk nova candidate (Prog.~1089), absent 11\,d prior. \\
+    \#532 & 23:03 (17:03) & New finding & R+X & \texttt{j100000-023101-fast-white-dwarf} & 23rd-mag star moved $2.4''$ in 22\,yr (107\,mas/yr, archival--Roman). \\
+    \#533 & 23:05 (17:05) & New finding & R+X & \texttt{cosmos-faint-proper-motion} & 47 Gaia-faint COSMOS stars moving over 22\,yr (WDs, L dwarfs). \\
+    \#534 & 23:08 (17:08) & New finding & R+X & \texttt{1020-two-visit-object-52au} & MOV-1020-G on two dates 8\,d apart, orbit $\sim$52\,au. \\
+    \#536 & 23:19 (17:19) & New finding & R+X & \texttt{j175114-290014-bulge-bright} & 13 bulge stars above 9\,yr IR baseline (Prog.~1054). \\
+    \#539 & 23:30 (17:30) & New finding & R+X & \texttt{j052051-691151-pulsating-wd} & Star 267\,pc ahead of LMC pulses at 420\,s and 330\,s (Prog.~1018). \\
+    \#540 & 23:32 (17:32) & New finding & R+X & \texttt{lmc-short-period-variable} & 16,978 uncatalogued LMC variables (case study, Section~\ref{sec:lmc}). \\
+    \#542 & 23:34 (17:34) & New finding & R+X & \texttt{j092338-265538-transient} & Source on faint galaxy tripled in 8\,d (Prog.~1020, SN cand.). \\
+    \#543 & 23:38 (17:38) & New finding & R+X & \texttt{j092348-265845-transient} & Faint transient beside compact galaxy, absent 8\,d prior. \\
+    \#544 & 23:53 (17:53) & New finding & R+X & \texttt{j095945p022342-transient} & COSMOS 2026-12-08 transient; unreported Rubin alert match. \\
+    \#551 & 23:55 (17:55) & New finding & R+X & \texttt{j100103p022338-transient} & $0.85''$ from $z=0.73$ galaxy; unreported Rubin alert match. \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Program and Domain Coverage}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/fig3_vetting_controls.pdf}
+  \caption{Roman WFI drives 90.5\% (19/21) of December 11 PRs, and the LMC revised pixel criterion achieves 92.8\% (154/166) on-star pixel purity. Pale-orange bands highlight the dominant primary source and audit rate in panel (a) and the revised criterion in panel (b). Horizontal bars show exact Wilson 95\% confidence intervals. Cross-check feeds (*Source~3) overlay 20/21 PRs.}
+  \label{fig:controls}
+\end{figure*}
+
+Three science clusters account for the \NumPrNew{} new findings across the three data sources. First, nine transient and brightening candidates span Roman Programs~1018, 1020, 1049, 1054, and 1089. These include an achromatic five-fold Galactic-bulge brightening (\#435), a six-filter transient absent 12\,d earlier (\#450), a 10\% flat-topped 1\,h LMC flare (\#457), and a disk nova candidate in NGC~1433 (\#517). They also include 13 bulge stars above a nine-year IR baseline (\#536), two Program~1020 transients (\#542, \#543), and two unreported Rubin-alert matches in COSMOS (\#544, \#551).
+
+Second, three outer-Solar-System PRs report slow-moving Roman detections. These cover CT1 at $\sim$36\,au across 26\,d (\#406), eight candidates in Programs~1020 and 1049 (\#515), and MOV-1020-G at $\sim$52\,au over 8\,d (\#534). Three stellar PRs add 22-year archival--Roman proper motions (\#532 at 107\,mas/yr; \#533 with 47 Gaia-faint stars) and a foreground 267\,pc pulsating white-dwarf candidate (\#539, periods 420\,s and 330\,s). Third, PR~\#540 delivers the LMC variable catalog (Section~\ref{sec:lmc}), paired with two Kepler/TESS null limits (\#502 exobelt opacity for 27 transiting planets, page header listing 29; \#509 exomoons and Trojans across 281 TESS planets and 42 moons).
+
+\subsection{Same-Day Adversarial Audit Actions}
+
+Three merged PRs (\#441, \#451, \#453) convert post-posting review into durable public evidence within minutes (Figure~\ref{fig:controls}a). Six minutes after PR~\#406 posted CT1 ($\sim$36\,au), PR~\#441 searched all 53 public Roman programs and Rubin alerts since September 1, 2026 along allowed orbits. It recorded zero third-epoch detections and cautioned against over-interpreting one reported alert.
+
+Thirty-nine minutes after PR~\#435 reported S00200, PR~\#451 executed a WIS-TNS check via an external mirror through the local sky validation gate and appended the verification status directly to the entry. Eight minutes after PR~\#450 posted T03, PR~\#453 applied a catalog cross-check correction. Explicit merged PRs keep the trail auditable and prevent silent overwrites.
+
+\section{Case Study: PR~\#540 Roman LMC Variables}
+\label{sec:lmc}
+
+Merged at 23:32Z (17:32 CST) from Roman Program~1018, PR~\#540 (\url{https://skydex.org/roman-lmc-short-period-variable-candidates}) illustrates IlliniSky's end-to-end adversarial audit on a high-yield time series (Figure~\ref{fig:arch}, top; Figure~\ref{fig:lmc_cutouts}; Table~\ref{tab:lmc}). Searching \NumLmcSearched{} stars from one night of F146 imaging yielded \NumLmcPeriodic{} periodic variables (periods 5\,min--19\,h, median 2.7\,h, median amplitude 1.3\%, F146 AB 16--24). Removing \NumLmcCat{} catalogued variables via Source~3 left \NumLmcUncat{} uncatalogued candidates spanning six photometric classes with $\sim$94\% label agreement against archival variable catalogs.
+
+\begin{table}[ht]
+  \centering
+  \caption{PR~\#540 LMC short-period variable breakdown and adversarial control outcomes. All counts come from the December 11, 2026 PR~\#540 snapshot (\NumLmcUncat{} uncatalogued candidates).}
+  \label{tab:lmc}
+  \scriptsize
+  \setlength{\tabcolsep}{2.0pt}
+  \fontsize{6.9}{7.9}\selectfont
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Class / Control Check} & \textbf{Count} & \textbf{Share} \\
+    \midrule
+    $\delta$~Scuti-like & 10,990 & 64.7\% \\
+    Contact binary-like & 1,763 & 10.4\% \\
+    Rotation / ellipsoidal & 1,362 & 8.0\% \\
+    Detached eclipsing & 771 & 4.5\% \\
+    RR~Lyrae-like & 5 & $<$0.1\% \\
+    Unclassified & 2,087 & 12.3\% \\
+    \midrule
+    Null-control test & 5 / 18,496 & false/real \\
+    Second epoch (meas.) & 7,028 / 11,932 & 58.9\% \\
+    \textbf{Pixel audit (revised)} & \textbf{154 / 166} & \textbf{92.8\%} \\
+    Prior criterion & 150 / 166 & 90.4\% \\
+    Full-field check & 539 / 557 & 96.8\% \\
+    Shallow eclipses & 25 / 42 & 59.5\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.77\columnwidth]{figures/fig4_lmc_four_cutouts.pdf}
+  \caption{Real Roman WFI F146 cutouts for the four highlighted PR~\#540 candidates marked as black circles in Figure~\ref{fig:arch}(a), spanning four photometric classes: \texttt{03-062925} ($\delta$~Scuti-like), \texttt{09-051071} (contact binary), \texttt{16-014835} (rotation/ellipsoidal), and \texttt{17-017797} (unclassified). Top: mean F146 image; bottom: amplitude map peaking on the central star ($0.5''$, 4.5\,px per box).}
+  \label{fig:lmc_cutouts}
+\end{figure}
+
+Three adversarial controls bound candidate purity (Figure~\ref{fig:controls}b). First, an internal null-control test produced \NumLmcShufFp{} false detections against \NumLmcShufReal{} real, establishing a low false-alarm floor. Second, an independent earlier-epoch check confirmed \NumLmcEpTwoConf{} stars (\NumLmcEpTwoUnconf{} unconfirmed, \NumLmcEpTwoUnmeas{} not measurable; \NumLmcEpTwoPct{} of measurable stars), retaining unconfirmed rows as an explicit status flag.
+
+Third, a random pixel audit of \NumLmcPixN{} stars (Figure~\ref{fig:arch}, top panels b--c) confirmed \NumLmcPixEightPct{} (\NumLmcPixEight/\NumLmcPixN; CI \NumLmcPixEightCi) on-star under our revised pixel criterion versus \NumLmcPixSevenPct{} (\NumLmcPixSeven/\NumLmcPixN; CI \NumLmcPixSevenCi) under the prior criterion (\NumLmcStripOk{}/\NumLmcStripN{}, \NumLmcStripPct{} across the full field). PR~\#540 discloses that the final criterion was updated after inspecting pixel cutouts. A companion 42-star shallow-eclipse follow-up (Figure~\ref{fig:arch}, top panel d) localized \NumLmcEclLoc{} on-target, \NumLmcEclProb{} probably-on-target (\NumLmcEclOnPct{} combined, CI \NumLmcEclOnCi), \NumLmcEclAmb{} ambiguous, and \NumLmcEclInc{} inconclusive.
+
+\begingroup
+\renewcommand{\baselinestretch}{0.87}\selectfont
+\vspace{-6pt}
+\section{Limitations and Toward Verified Discovery}
+\label{sec:disc}
+
+This paper has presented an evaluation of IlliniSky, motivated by the Roman data release, on the December 11, 2026 UTC run, where the harness ingests three public data streams and relies on cross-archive linking across \NumPrTotal{} merged PRs (19 R+X, 1 K+X, and 1 K). The analysis found i) same-day public auditing in \NumPrAuditPct{} (\NumPrAudit{}/\NumPrTotal{}) of PRs; ii) \NumPrXcPct{} (\NumPrXc{}/\NumPrTotal{}) overlay use of external cross-checks through a local sky validation gate; and iii) \NumLmcPixEightPct{} (\NumLmcPixEight/\NumLmcPixN) on-star pixel purity across the \NumLmcUncat{} LMC candidates in PR~\#540, alongside a \NumLmcShufFp{}-vs.-\NumLmcShufReal{} null-control benchmark.
+
+Three limitations bound these findings. First, the December 11, 2026 UTC run spans a \NumWindow{} window without multi-week drift estimates. Second, the \NumPrNew{} findings (including the \NumLmcUncat{} LMC variables in PR~\#540 and the nine transients) remain photometric or astrometric candidates without spectra; as a subsequent outcome after December 11, these \NumPrTotal{} PRs resulted in four certified WIS-TNS objects, including two possible supernovae (\texttt{AT 2026anms} from PR~\#450 and \texttt{AT 2026anyi} from PR~\#542) and two other transients (\texttt{AT 2026anyj} from PR~\#517 and \texttt{AT 2026anym} from PR~\#543). Third, the summary count of PR~\#502 differs from its page title (27 vs.\ 29 planets), and the PR~\#540 pixel criterion was updated post-inspection (reported alongside the prior result). Future runs will apply this PR-ledger schema across multi-week windows, reconcile summary and title counts automatically, and add spectroscopic follow-up queues while keeping human merge review.
+
+\setlength{\parskip}{0pt}
+\vspace{-8pt}
+\section*{Data and Code Availability}
+{\raggedright
+Summary tables and figure data are available upon request from the authors. All 18 public SkyDex pages corresponding to PRs~\#406--\#551 resolve under \url{https://skydex.org/}, including PR~\#540 cutouts at \url{https://skydex.org/roman-lmc-short-period-variable-candidates}. Mission images in Figure~\ref{fig:arch} show the Nancy Grace Roman Space Telescope (NASA artist concept, via NSS) and the \textit{Kepler} and TESS space telescopes (NASA/Ames/MIT, via Planet Hunters).\par}
+
+\vspace{-6pt}
+\begin{contribution}
+Ayan Mitra and Phuong M. Cao contributed equally to conceptual design, adversarial check definitions, validation of the December~11 pull-request ledger, figure design, and manuscript preparation.
+\end{contribution}
+
+\vspace{-8pt}
+\begin{acknowledgments}
+We used NCSA's Lumen system to partially validate these findings. We thank Anna Cao and Alex Cao for specifying the target subsets (i.e., metallic asteroids, binary black holes, red stars, and dwarf planets) used as search seeds for subsequent WIS-TNS discoveries. We also appreciate their visual inspection of the findings, as their enthusiasm helped guide how we filtered and prioritized the candidates. We acknowledge public data from NASA's Nancy Grace Roman Space Telescope (MAST/STScI), \textit{Kepler}, TESS, Vera C. Rubin Observatory, WIS-TNS, and ESA \textit{Gaia}. 
+\end{acknowledgments}
+
+\vspace{-6pt}
+\facilities{Roman (WFI), Kepler, TESS, Gaia, Rubin}
+\software{Python, NumPy, Matplotlib, PyMuPDF, LaTeX/TikZ}
+\endgroup
+
+\begingroup
+\renewcommand{\small}{\fontsize{7.1}{8.1}\selectfont}
+\bibliography{refs}{}
+\bibliographystyle{aasjournalv7}
+\endgroup
+
+\end{document}

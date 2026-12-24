@@ -1,0 +1,25 @@
+{
+  "window_utc": "2026-12-11 18:07Z to 23:55Z",
+  "span_min": 348,
+  "pr_total": 21,
+  "pr_new": 18,
+  "pr_followup": 1,
+  "pr_correction": 2,
+  "unique_pages": 18,
+  "roman_prs": 19,
+  "kepler_tess_prs": 2,
+  "crosscheck_prs": 20,
+  "fink_pages_prs": 14,
+  "rubin_pages_prs": 11,
+  "hst_gaia_pages_prs": 17,
+  "programs": {
+    "1049 (COSMOS)": 6,
+    "1054 (Bulge)": 3,
+    "Other Roman": 2,
+    "1018 (LMC)": 3,
+    "Exoplanet": 2,
+    "1020/1049": 1,
+    "1089 (NGC1433)": 1,
+    "1020 (Ecliptic)": 3
+  }
+}

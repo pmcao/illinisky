@@ -1,0 +1,243 @@
+% Native TikZ source for IlliniSky Fig. 1 — Dec 11, 2026 (21 PRs, 3 Data Sources) + real NASA Roman photos
+% Follows cao-writing-style items 110-114; exact print width ~18.2 cm (7.17 in)
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\usepackage[varqu]{inconsolata}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,shapes.geometric}
+
+\definecolor{pb1}{HTML}{F1EEF6}
+\definecolor{pb2}{HTML}{D0D1E6}
+\definecolor{pb3}{HTML}{A6BDDB}
+\definecolor{pb4}{HTML}{74A9CF}
+\definecolor{pb5}{HTML}{3690C0}
+\definecolor{pb6}{HTML}{0570B0}
+\definecolor{pb7}{HTML}{034E7B}
+\definecolor{hl}{HTML}{FDDBB0}
+\definecolor{failurefill}{HTML}{F4B6B6}
+\definecolor{boltred}{HTML}{E21F26}
+\definecolor{boltdark}{HTML}{B5121B}
+
+\tikzset{
+  every picture/.append style={
+    font=\sffamily\scriptsize,
+    /utils/exec={\def\ttdefault{zi4}\hyphenpenalty=10000\exhyphenpenalty=10000}
+  },
+  ibox/.style={
+    rectangle, draw=black, line width=0.8pt, fill=white,
+    inner sep=2.4pt, align=center, font=\sffamily\fontsize{6.3}{7.4}\selectfont
+  },
+  checkrow/.style={
+    rectangle, draw=black, line width=0.65pt, fill=white,
+    inner sep=2.2pt, minimum height=0.45cm, text width=3.16cm,
+    align=left, font=\sffamily\fontsize{6.05}{6.9}\selectfont
+  },
+  badge/.style={
+    circle, fill=pb7, text=white, inner sep=0.6pt,
+    minimum size=10pt, font=\sffamily\bfseries\scriptsize
+  },
+  ptitle/.style={
+    fill=none, inner sep=1.2pt, anchor=west,
+    font=\sffamily\bfseries\footnotesize, text=black
+  },
+  flow/.style={
+    -{Latex[length=2.0mm,width=1.55mm]}, line width=0.9pt, draw=black, rounded corners=3pt
+  },
+  statbox/.style={
+    rectangle, draw=black, line width=0.6pt, fill=pb3,
+    inner sep=1.8pt, align=center, font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont
+  },
+  bolt/.pic={
+    \fill[boltred, draw=boltdark, line width=0.4pt, line join=round]
+      (0.06,0.40) -- (-0.18,-0.02) -- (0.01,-0.02) -- (-0.09,-0.40)
+      -- (0.19,0.06) -- (-0.01,0.06) -- cycle;
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+  % Top macro-block background fills (borderless alternating shading)
+  \begin{scope}[on background layer]
+    \fill[pb3!18!white] (0.00, 1.00) rectangle (3.24, 6.10);
+    \fill[white]        (3.58, 1.00) rectangle (6.84, 6.10);
+    \fill[pb3!35!white] (7.18, 1.00) rectangle (10.88, 6.10);
+    \fill[white]        (11.24, 1.00) rectangle (14.48, 6.10);
+    \fill[pb3!18!white] (14.86, 1.00) rectangle (18.22, 6.10);
+  \end{scope}
+
+  % Top legend strip
+  \node[rectangle, draw=black, line width=1.3pt, fill=pb3!45!white, minimum width=0.34cm, minimum height=0.19cm] at (0.24, 6.40) {};
+  \node[anchor=west, font=\sffamily\fontsize{6.1}{6.9}\selectfont] at (0.48, 6.40) {Takeaway check (1.3\,pt)};
+  \pic[scale=0.29] at (3.78, 6.40) {bolt};
+  \node[anchor=west, font=\sffamily\fontsize{6.1}{6.9}\selectfont] at (3.98, 6.40) {Possible failure point};
+  \draw[-{Latex[length=1.5mm,width=1.2mm]}, color=boltdark, line width=0.95pt, densely dashed] (6.95, 6.40) -- (7.55, 6.40);
+  \node[anchor=west, font=\sffamily\fontsize{6.1}{6.9}\selectfont] at (7.64, 6.40) {Correction / update feedback};
+  \draw[-{Latex[length=1.5mm,width=1.2mm]}, color=pb7, line width=1.05pt, dotted] (11.15, 6.40) -- (11.75, 6.40);
+  \node[anchor=west, font=\sffamily\fontsize{6.1}{6.9}\selectfont] at (11.84, 6.40) {Follow-up / pixel-audit loop};
+  \node[diamond, draw=black, line width=0.7pt, fill=pb2, minimum width=0.34cm, minimum height=0.23cm, inner sep=0pt] at (15.46, 6.40) {};
+  \node[anchor=west, font=\sffamily\fontsize{6.1}{6.9}\selectfont] at (15.70, 6.40) {Human review gate};
+
+  % LAYER 1: THREE DATA SOURCES
+  \node[badge] at (0.30, 5.82) {1};
+  \node[ptitle] at (0.54, 5.82) {Data Sources};
+
+  \node[ibox, fill=pb1, text width=2.72cm, minimum height=1.12cm] (l1a) at (1.62, 4.92) {%
+    \textbf{1. Roman WFI Archive}\\[1pt]
+    Prog.\ 1018, 1020, 1049,\\
+    1054 \& 1089 (19/21 PRs)};
+
+  \node[ibox, fill=pb1, text width=2.72cm, minimum height=1.12cm] (l1b) at (1.62, 3.52) {%
+    \textbf{2. Kepler \& TESS}\\[1pt]
+    Archival light curves\\
+    Exobelt / moon limits\\
+    (\#502, \#509; 2/21 PRs)};
+
+  \node[ibox, fill=pb1, text width=2.72cm, minimum height=1.12cm] (l1c) at (1.62, 2.12) {%
+    \textbf{3. Cross-Check Feeds}\\[1pt]
+    WIS-TNS, Rubin alerts,\\
+    Gaia \& IR baselines};
+
+  \node[statbox, minimum width=2.88cm, minimum height=0.35cm] at (1.62, 1.26) {Dec 11, 2026 (18:07--23:55Z)};
+  \pic[scale=0.36] at ([xshift=-0.2mm,yshift=-0.4mm]l1a.north east) {bolt};
+
+  % LAYER 2: COMPUTE & LOCAL CLOUD GATE
+  \node[badge] at (3.88, 5.82) {2};
+  \node[ptitle] at (4.12, 5.82) {Compute \& Gate};
+
+  \node[ibox, fill=white, text width=2.78cm, minimum height=1.12cm] (l2a) at (5.21, 4.92) {%
+    \textbf{Batch Compute Node}\\[1pt]
+    Shared job queue\\
+    Cutouts, photometry \&\\
+    light-curve searches};
+
+  \node[ibox, fill=white, text width=2.78cm, minimum height=1.12cm] (l2b) at (5.21, 3.52) {%
+    \textbf{Local Sky Validation Gate}\\[1pt]
+    Alert \& catalog checks\\
+    No raw archive mirroring};
+
+  \node[ibox, fill=white, text width=2.78cm, minimum height=1.12cm] (l2c) at (5.21, 2.12) {%
+    \textbf{Multi-Agent Sync}\\[1pt]
+    PR-based ledger commits\\
+    Peer handoff notes\\
+    Isolated merge step};
+
+  \node[ibox, fill=pb1, line width=0.6pt, text width=2.78cm, minimum height=0.35cm, font=\sffamily\fontsize{6.0}{6.8}\selectfont] at (5.21, 1.26) {Isolated by role \& authority};
+  \pic[scale=0.36] at ([xshift=-0.2mm,yshift=-0.4mm]l2c.north east) {bolt};
+
+  % LAYER 3: SIX DETERMINISTIC CHECKS
+  \node[badge] at (7.48, 5.82) {3};
+  \node[ptitle] at (7.72, 5.82) {Go/No-Go Checks (6)};
+
+  \node[rectangle, draw=black, line width=1.3pt, fill=pb3!48!white,
+        minimum width=3.44cm, minimum height=3.86cm] (gate3) at (9.03, 3.54) {};
+
+  \node[checkrow] (c1) at (9.03, 5.10) {\makebox[\linewidth][s]{\textbf{Imaging quality}\hfill\textbf{pass}}};
+  \node[checkrow] (c2) at (9.03, 4.48) {\makebox[\linewidth][s]{\textbf{Multi-epoch check}\hfill\textbf{\#534}}};
+  \node[checkrow] (c3) at (9.03, 3.86) {\makebox[\linewidth][s]{\textbf{Null-control test}\hfill\textbf{5 vs 18.5k}}};
+  \node[checkrow] (c4) at (9.03, 3.24) {\makebox[\linewidth][s]{\textbf{Archive}\hfill\textbf{\#451, \#453}}};
+  \node[checkrow] (c5) at (9.03, 2.62) {\makebox[\linewidth][s]{\textbf{Alert cross-check}\hfill\textbf{\#441}}};
+  \node[checkrow, fill=pb1] (c6) at (9.03, 2.00) {\makebox[\linewidth][s]{\textbf{Pixel localization}\hfill\textbf{154/166}}};
+
+  \node[font=\sffamily\bfseries\fontsize{5.9}{6.7}\selectfont] at (9.03, 1.26)
+    {Standalone checks; right = Dec 11 evidence};
+  \pic[scale=0.36] at ([xshift=-0.2mm,yshift=-0.4mm]gate3.north east) {bolt};
+
+  % LAYER 4: VERSIONED PR LEDGER
+  \node[badge] at (11.54, 5.82) {4};
+  \node[ptitle] at (11.78, 5.82) {PR Ledger};
+
+  \node[ibox, fill=pb2, text width=2.82cm, minimum height=1.08cm] (l4top) at (12.86, 4.92) {%
+    \textbf{Merged PR Queue}\\[1pt]
+    \textbf{21} PRs (\#406--\#551)\\
+    5\,h\,48\,min window};
+
+  \node[ibox, fill=pb2!75!white, text width=2.82cm, minimum height=0.66cm] (l4ok) at (12.86, 3.74) {%
+    \textbf{New Findings}\\
+    \textbf{18} / 21 (85.7\%)};
+
+  \node[ibox, fill=pb1, text width=2.82cm, minimum height=0.66cm] (l4vet) at (12.86, 2.86) {%
+    \textbf{Follow-Up Search}\\
+    \textbf{1} / 21 (\#441, CT1 null)};
+
+  \node[ibox, draw=boltdark, line width=1.1pt, fill=failurefill!55!white,
+        text width=2.82cm, minimum height=1.04cm] (l4ref) at (12.86, 1.72) {%
+    \textbf{Updates / Corrections}\\[1pt]
+    \textbf{2} / 21 (9.5\%)\\
+    \#451 TNS, \#453 cat.\\
+    Preserved publicly};
+
+  \draw[-{Latex[length=1.4mm,width=1.1mm]}, line width=0.7pt, black!70] (l4top.south) -- (l4ok.north);
+  \draw[-{Latex[length=1.4mm,width=1.1mm]}, line width=0.7pt, black!70] (l4ok.south) -- (l4vet.north);
+
+  % LAYER 5: PUBLIC RECORD & CASE STUDY
+  \node[badge] at (15.14, 5.82) {5};
+  \node[ptitle] at (15.38, 5.82) {Public Findings};
+
+  \node[diamond, draw=black, line width=0.9pt, fill=pb2, aspect=2.6,
+        inner sep=1.1pt, minimum width=2.72cm, minimum height=1.02cm,
+        align=center, font=\sffamily\bfseries\fontsize{6.3}{7.1}\selectfont] (hgate) at (16.54, 4.92) {%
+    Human\\PR Review};
+
+  \node[ibox, rounded corners=5pt, fill=pb1, line width=0.9pt,
+        text width=2.84cm, minimum height=1.22cm] (reg) at (16.54, 3.42) {%
+    \textbf{18 Published Findings}\\[1pt]
+    Transients, movers, WDs,\\
+    2 exoplanet null limits\\
+    + 1 follow-up, 2 updates};
+
+  \node[ibox, fill=pb2!70!white, line width=0.8pt,
+        text width=2.84cm, minimum height=1.04cm] (cmdp) at (16.54, 1.72) {%
+    \textbf{PR \#540 Case Study}\\[1pt]
+    16,978 LMC variables\\
+    92.8\% pixel purity\\
+    5 false vs.\ 18,496 real};
+
+  \draw[flow] (hgate.south) -- (reg.north);
+  \pic[scale=0.36] at ([xshift=0.56cm,yshift=-0.08cm]hgate.north) {bolt};
+
+  % PRIMARY HORIZONTAL FLOW
+  \draw[flow] (3.24, 3.52) -- (3.58, 3.52);
+  \draw[flow] (6.84, 3.52) -- (7.18, 3.52);
+  \draw[flow] (10.88, 4.92) -- (l4top.west);
+  \node[fill=white, inner sep=0.7pt, font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont] at (11.06, 5.14) {pass};
+
+  \draw[-{Latex[length=1.8mm,width=1.4mm]}, color=boltdark, line width=0.9pt] (10.88, 1.72) -- (l4ref.west);
+  \node[fill=white, inner sep=0.7pt, font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=boltdark] at (11.06, 1.94) {fix};
+
+  \draw[flow] (l4ok.east) -| (14.62, 4.92) -- (hgate.west);
+  \draw[-{Latex[length=1.8mm,width=1.4mm]}, line width=0.85pt, draw=pb7, rounded corners=3pt]
+    (l4vet.east) -| (14.72, 1.72) -- (cmdp.west);
+
+  % OUTER FEEDBACK LOOPS
+  \draw[-{Latex[length=2.0mm,width=1.55mm]}, color=boltdark, line width=0.95pt, densely dashed, rounded corners=3pt]
+    (l4ref.south) -- (12.86, 0.68) -- (9.03, 0.68) -- (9.03, 1.00);
+  \node[fill=white, inner sep=1.2pt, font=\sffamily\fontsize{6.0}{6.8}\selectfont, text=boltdark]
+    at (10.95, 0.68) {\textbf{Corrections refine checks} (\#451, \#453)};
+
+  \draw[-{Latex[length=2.0mm,width=1.55mm]}, color=pb7, line width=1.05pt, dotted, rounded corners=3pt]
+    (cmdp.south) -- (16.54, 0.22) -- (1.62, 0.22) -- (1.62, 1.00);
+  \node[fill=white, inner sep=1.2pt, font=\sffamily\fontsize{6.0}{6.8}\selectfont, text=pb7]
+    at (9.08, 0.22) {\textbf{Follow-up searches (\#441) and LMC pixel audits (\#540) inform next sampling pass}};
+
+  % REAL MISSION IMAGES (matched 3.60 cm height, zero cropping)
+  \node[anchor=north west, inner sep=0pt, draw=black!55, line width=0.6pt] (phA) at (0.85, -0.18)
+    {\includegraphics[height=3.60cm]{fig1_photo_a_roman_nasa.jpg}};
+  \node[anchor=north west, fill=pb7!92!black, text=white, inner sep=2.0pt,
+        font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont] at ([xshift=0pt,yshift=0pt]phA.north west)
+    {(a) Roman Space Telescope (19/21 PRs)};
+
+  \node[anchor=north east, inner sep=0pt, draw=black!55, line width=0.6pt] (phB) at (17.37, -0.18)
+    {\includegraphics[height=3.60cm]{fig1_photo_b_kepler_tess.png}};
+  \node[anchor=north west, fill=pb7!92!black, text=white, inner sep=2.0pt,
+        font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont] at ([xshift=0pt,yshift=0pt]phB.north west)
+    {(b) Kepler \& TESS (2/21 PRs)};
+
+  \node[anchor=north, font=\sffamily\itshape\fontsize{5.85}{6.7}\selectfont, text=black!75] at (9.11, -3.90)
+    {Images: (a) Nancy Grace Roman Space Telescope, NASA artist concept (via NSS); (b) Kepler and TESS space telescopes, NASA/Ames/MIT (via Planet Hunters).};
+
+\end{tikzpicture}
+\end{document}

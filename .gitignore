@@ -1,0 +1,25 @@
+# Reproduction build outputs
+build/
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# LaTeX auxiliary files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
