@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://pcao3.web.engr.illinois.edu/research/illinisky/">Technical Blog</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#december-11-2026-evaluation">Dec 11 Results</a> ·
   <a href="#certified-wis-tns-discoveries">WIS-TNS Discoveries</a> ·
@@ -26,7 +27,7 @@
 
 Motivated by the fresh Nancy Grace Roman Space Telescope commissioning release, we evaluated IlliniSky during a **5 h 48 min** window on **December 11, 2026 UTC** (`18:07Z`–`23:55Z`). Across that run, the harness merged **21 PRs** (`#406`–`#551`) across **18 public SkyDex pages**, logged **3 same-day public follow-up or correction PRs** (`#441`, `#451`, `#453`), and subsequently yielded **4 certified IAU Transient Name Server (WIS-TNS) discoveries** (`AT 2026anms`, `AT 2026anyi`, `AT 2026anyj`, `AT 2026anym`).
 
-**[Read the Preprint PDF (6 pages, AAS Journals v7)](paper/IlliniSky_Dec11_2026_preprint.pdf)** · **[Download Release v2026.12.23](https://github.com/pmcao/illini-sky/releases/latest)**
+**[Read the Technical Blog (illinois.edu)](https://pcao3.web.engr.illinois.edu/research/illinisky/)** · **[Read the Preprint PDF (6 pages, AAS Journals v7)](paper/IlliniSky_Dec11_2026_preprint.pdf)** · **[Download Release v2026.12.23](https://github.com/pmcao/illini-sky/releases/latest)**
 
 [![IlliniSky overview: PR #540 LMC period-magnitude diagram, Roman F146 cutouts, shallow-eclipse localization, and five-layer discovery architecture](assets/fig1_overview.png)](paper/figures/fig1_architecture.pdf)
 
@@ -38,15 +39,24 @@ Motivated by the fresh Nancy Grace Roman Space Telescope commissioning release, 
 
 IlliniSky pairs unbrokered multi-archive pixel vetting with an append-only public correction trail across five decoupled layers:
 
-[![Five-layer isometric 3D verification heterostructure of the IlliniSky harness](assets/illinisky_3d_layers.svg)](assets/illinisky_3d_layers.svg)
+<p align="center">
+  <a href="assets/illinisky_3d_layers.svg"><img src="assets/illinisky_3d_layers.svg" width="840" alt="Five-layer isometric 3D verification heterostructure of the IlliniSky harness"></a>
+</p>
+
+> **Five-layer verification heterostructure.** Candidate signals propagate upward from archival sky streams (**Layer 1**), through decoupled batch sky-tile processing and a local sky validation gate (**Layer 2**), six internal deterministic Go/No-Go checks run by AI agents (**Layer 3**), an append-only SkyDex PR ledger with audit feedback (**Layer 4**), and human scientist merge review (**Layer 5**) before WIS-TNS reporting. Click to open full-size SVG.
+
+<details>
+<summary><strong>Layer-by-layer specification and December 11 evidence</strong></summary>
 
 | Layer | Role | December 11, 2026 Evidence |
 |---|---|---|
 | **1. Data Sources** | Ingests Roman WFI commissioning imaging/time series (`Source 1`), Kepler & TESS photometry (`Source 2`), and external alert/catalog cross-check feeds (`Source 3`). | `19/21` Roman WFI, `2/21` Kepler/TESS, `20/21` cross-check overlay |
-| **2. Compute & Validation Gate** | Separates heavy batch cutouts, photometry, and light-curve scans from a lightweight local sky validation gate that avoids mirroring raw archives. | Single-threaded batch scheduling; isolated merge authority |
-| **3. Six Deterministic Go/No-Go Checks** | Evaluates imaging quality, multi-epoch/multi-band consistency, null-control benchmarks, archive/WIS-TNS status, alert cross-checks, and on-star pixel localization. | Pass/fail verdicts logged per PR; internal thresholds remain private (Sec. 2) |
+| **2. Compute & Validation Gate** | Separates heavy batch sky-tile cutouts, photometry, and light-curve scans from a lightweight local sky validation gate that avoids mirroring raw archives. | Single-threaded batch scheduling; isolated merge authority |
+| **3. Six Deterministic Go/No-Go Checks** | AI agents evaluate imaging quality, multi-epoch/multi-band consistency, null-control benchmarks, archive/WIS-TNS status, alert cross-checks, and on-star pixel localization. | Pass/fail verdicts logged per PR; internal thresholds remain private (Sec. 2) |
 | **4. Versioned PR Ledger** | Records every new finding, null follow-up, and catalog correction as an explicit merged PR instead of silent overwrites. | `18` new findings, `1` follow-up (`#441`), `2` corrections (`#451`, `#453`) |
-| **5. Human Review** | Requires human verification before merging public findings and before external WIS-TNS reporting. | `21` merged SkyDex PRs → `4` certified WIS-TNS transients |
+| **5. Human Review** | Scientists hold sole merge authority and conduct visual pixel-cutout inspection before external WIS-TNS reporting. | `21` merged SkyDex PRs → `4` certified WIS-TNS transients |
+
+</details>
 
 ---
 
