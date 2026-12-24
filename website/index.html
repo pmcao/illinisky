@@ -1298,6 +1298,13 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
     <p>Here <i>D</i><sub><i>T</i></sub>(<i>&pi;</i>) is the merged PR ledger inside window <i>T</i>, and <i>A</i><sub><i>T</i></sub>(<i>p</i>) records every follow-up null check or correction issued for claim <i>p</i>. Enforcing <i>A</i><sub><i>T</i></sub>(<i>p</i>) &sube; <i>D</i><sub><i>T</i></sub>(<i>&pi;</i>) keeps unconfirmed or revised candidates visible inside the same versioned ledger rather than silently overwritten.</p>
 
+    <figure>
+      <a href="assets/fig2_dec11_timeline.png" target="_blank" rel="noopener">
+        <img src="assets/fig2_dec11_timeline.png" width="1624" height="473" loading="lazy" alt="Three-panel chart showing the 5 hour 48 minute merge timeline of 21 PRs, participation of three data sources, and science-domain mix of 18 new findings.">
+      </a>
+      <figcaption><b>Figure 2. December&nbsp;11 merge cadence, data sources, and science mix.</b> (a) Cumulative merges from <code>18:07Z</code> to <code>23:55Z</code>, with 10 PRs landing in the <code>23Z</code> hour. (b) Primary and overlay data streams across all 21 PRs. (c) Domain mix across the 18 new findings, led by transients and brightenings (9/18).</figcaption>
+    </figure>
+
     <div class="dim-sieve" aria-label="Five decoupled layers of the IlliniSky harness">
       <div class="sieve-row">
         <div class="sieve-dim">
@@ -1413,16 +1420,18 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       </table>
     </div>
 
+    <p>Unlike positive-only alert streams, IlliniSky logs calibrated null results under the same review workflow. On December&nbsp;11, Source&nbsp;2 archival searches of <em>Kepler</em> and TESS light curves published explicit upper limits for Clarke exobelts (PR&nbsp;#502) and exomoons/Trojans (PR&nbsp;#509):</p>
+
+    <figure>
+      <a href="assets/skydex_kepler_tess_nulls.png" target="_blank" rel="noopener" title="Open full-resolution Kepler and TESS null-limit plots">
+        <img src="assets/skydex_kepler_tess_nulls.png" width="1836" height="693" loading="lazy" alt="Two archival null-limit plots from SkyDex PR #502 (Clarke exobelt opacity upper limits from Kepler and TESS) and PR #509 (TESS exomoon injection-recovery radius limits).">
+      </a>
+      <figcaption><b>Archival <em>Kepler</em> and TESS null-limit controls (Source&nbsp;2: PRs <code>#502</code> and <code>#509</code>).</b> <i>Left:</i> 95% upper limits on face-on Clarke-exobelt opacity versus orbital radius across transiting planets in <em>Kepler</em> short-cadence and TESS 2-minute light curves (PR&nbsp;#502). <i>Right:</i> Per-planet exomoon radius injection-recovery limits across TESS planets (PR&nbsp;#509), illustrating how IlliniSky publishes calibrated null limits alongside positive detections.</figcaption>
+    </figure>
+
     <h2 id="evaluation">December 11, 2026 evaluation and same-day audit trail</h2>
 
     <p>Across the 5&nbsp;h&nbsp;48&nbsp;min evaluation window on December&nbsp;11, 2026 UTC, IlliniSky merged 21 PRs across 18 SkyDex pages, peaking at 10 merges in the <code>23Z</code> hour. Nine of the 18 new findings are transients or multi-year brightenings, three are distant outer Solar System moving-object candidates (at ~36&nbsp;au and ~52&nbsp;au), three are archival&ndash;Roman proper-motion or pulsating white-dwarf candidates, two are Kepler/TESS exoplanet-system null limits, and one is the PR&nbsp;#540 LMC variable star catalog.</p>
-
-    <figure>
-      <a href="assets/fig2_dec11_timeline.png" target="_blank" rel="noopener">
-        <img src="assets/fig2_dec11_timeline.png" width="1624" height="473" loading="lazy" alt="Three-panel chart showing the 5 hour 48 minute merge timeline of 21 PRs, participation of three data sources, and science-domain mix of 18 new findings.">
-      </a>
-      <figcaption><b>Figure 2. December&nbsp;11 merge cadence, data sources, and science mix.</b> (a) Cumulative merges from <code>18:07Z</code> to <code>23:55Z</code>, with 10 PRs landing in the <code>23Z</code> hour. (b) Primary and overlay data streams across all 21 PRs. (c) Domain mix across the 18 new findings, led by transients and brightenings (9/18).</figcaption>
-    </figure>
 
     <figure>
       <a href="assets/fig3_vetting_controls.png" target="_blank" rel="noopener">
@@ -1443,22 +1452,14 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <li class="audit"><b>20:00Z &middot; #453</b><strong>Correction (+8&nbsp;min):</strong> applied an external catalog cross-check correction directly to the <code>T03</code> page.</li>
     </ul>
 
-    <h2 id="skydex-gallery">Visual gallery of December 11 SkyDex findings</h2>
+    <h3>Roman WFI cutouts behind the audited December 11 findings</h3>
+    <p>Real multi-epoch and difference cutouts below illustrate three non-supernova domains from the same afternoon&mdash;the Galactic-bulge microlensing rise and fall of <code>S00200</code> (PRs&nbsp;<code>#435</code>/<code>#451</code>), the 26-day displacement of distant mover <code>CT1</code> (PRs&nbsp;<code>#406</code>/<code>#441</code>), and the 10.2% flat-topped 1&nbsp;h LMC flare <code>J052226</code> (PR&nbsp;<code>#457</code>):</p>
 
-    <p>Beyond the four certified extragalactic transients and the PR&nbsp;#540 LMC variable catalog, the December&nbsp;11 SkyDex pull requests span Galactic-bulge microlensing, outer Solar System moving objects, rapid stellar flares, and archival exoplanet-system null limits across Roman WFI, <em>Kepler</em>, and TESS:</p>
-
-    <figure>
+    <figure id="skydex-gallery">
       <a href="assets/skydex_multidomain_gallery.png" target="_blank" rel="noopener" title="Open full-resolution multi-domain SkyDex cutout gallery">
         <img src="assets/skydex_multidomain_gallery.png" width="1836" height="1026" loading="lazy" alt="Multi-domain Roman WFI cutouts from SkyDex PRs #435 (S00200 bulge microlensing rise and fall), #406 (CT1 distant mover at 36 au), and #457 (J052226 1-hour LMC stellar flare).">
       </a>
       <figcaption><b>Multi-domain Roman WFI cutouts from SkyDex PRs <code>#435</code>, <code>#406</code>, and <code>#457</code>.</b> <i>Top:</i> Four-epoch Roman F213 sequence of Galactic bulge candidate <code>S00200</code> rising five-fold to its October&nbsp;8 peak before fading by October&nbsp;19. <i>Bottom left:</i> Outer Solar System candidate <code>CT1</code> (~36&nbsp;au) detected on November&nbsp;12 and absent at the same sky coordinate 26&nbsp;d later on December&nbsp;8. <i>Bottom right:</i> Out-of-event vs. in-event F146 difference cutouts for faint LMC red star <code>J052226</code> during its 10.2% flat-topped 1&nbsp;h brightening.</figcaption>
-    </figure>
-
-    <figure>
-      <a href="assets/skydex_kepler_tess_nulls.png" target="_blank" rel="noopener" title="Open full-resolution Kepler and TESS null-limit plots">
-        <img src="assets/skydex_kepler_tess_nulls.png" width="1836" height="693" loading="lazy" alt="Two archival null-limit plots from SkyDex PR #502 (Clarke exobelt opacity upper limits from Kepler and TESS) and PR #509 (TESS exomoon injection-recovery radius limits).">
-      </a>
-      <figcaption><b>Archival <em>Kepler</em> and TESS null-limit controls (Source&nbsp;2: PRs <code>#502</code> and <code>#509</code>).</b> <i>Left:</i> 95% upper limits on face-on Clarke-exobelt opacity versus orbital radius across transiting planets in <em>Kepler</em> short-cadence and TESS 2-minute light curves (PR&nbsp;#502). <i>Right:</i> Per-planet exomoon radius injection-recovery limits across TESS planets (PR&nbsp;#509), demonstrating how IlliniSky logs calibrated null results alongside positive detections.</figcaption>
     </figure>
 
     <h2 id="ledger">Interactive December 11 PR ledger</h2>
