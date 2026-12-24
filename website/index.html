@@ -150,61 +150,93 @@ pre code { background: transparent; border: 0; padding: 0; }
   border-radius: 1px;
 }
 
-/* Faded Roman / Carina Nebula Panorama Cover */
+/* Rubin Star-Trails Panorama Cover with Three Overlaid Space Telescopes (Kepler, Roman, TESS) */
 .carina-cover {
   position: relative;
   margin: 0;
-  height: clamp(150px, 19vw, 310px);
+  height: clamp(190px, 23vw, 340px);
 }
 .carina-panorama {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(#000 54%, rgba(0,0,0,.93) 65%, transparent 100%);
-  mask-image: linear-gradient(#000 54%, rgba(0,0,0,.93) 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(#000 58%, rgba(0,0,0,.92) 70%, transparent 100%);
+  mask-image: linear-gradient(#000 58%, rgba(0,0,0,.92) 70%, transparent 100%);
 }
-.carina-panorama img {
+.carina-panorama::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 18, 38, 0.34) 0%, rgba(8, 18, 38, 0.22) 55%, rgba(8, 18, 38, 0.02) 82%);
+  pointer-events: none;
+  z-index: 1;
+}
+.carina-panorama .rubin-bg {
   width: 100%;
   height: 100%;
   border: 0;
   border-radius: 0;
   object-fit: cover;
-  object-position: 50% 51%;
+  object-position: 50% 62%;
 }
-.carina-panorama .roman-telescope {
+.carina-panorama .scope-overlay {
   position: absolute;
-  top: 46%;
-  left: 58%;
-  transform: translate(-50%, -45%);
-  height: 132%;
   width: auto;
   max-width: none;
-  -webkit-mask-image: radial-gradient(ellipse 50% 65% at 50% 45%, #000 49%, rgba(0,0,0,.72) 63%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 65% at 50% 45%, #000 49%, rgba(0,0,0,.72) 63%, transparent 100%);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 8px 18px rgba(7, 18, 38, 0.45));
+}
+.carina-panorama .scope-kepler {
+  left: 16%;
+  top: 44%;
+  height: 68%;
+  transform: translate(-50%, -50%);
+}
+.carina-panorama .scope-roman {
+  left: 39%;
+  top: 43%;
+  height: 84%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+.carina-panorama .scope-tess {
+  left: 60%;
+  top: 34%;
+  height: 66%;
+  transform: translate(-50%, -50%);
 }
 .carina-cover figcaption {
   position: absolute;
   top: 0;
   right: 0;
-  padding: 14px max(24px, (100% - 1152px) / 2);
+  padding: 12px max(24px, (100% - 1152px) / 2);
   margin: 0;
-  font: 13px/1.5 var(--sans);
+  font: 12.5px/1.45 var(--sans);
   color: white;
+  z-index: 4;
 }
 .carina-cover figcaption span {
   display: inline-block;
-  padding: 3px 8px;
-  background: rgba(7, 21, 43, .74);
+  padding: 3px 9px;
+  background: rgba(7, 21, 43, .78);
 }
 .carina-cover a { color: inherit; }
-@media (min-width: 641px) and (max-width: 1320px) {
+@media (min-width: 641px) and (max-width: 1100px) {
   .carina-cover figcaption { left: 0; right: auto; padding: 8px 12px; font-size: 11px; }
-  .carina-panorama .roman-telescope { left: 62%; }
+  .carina-panorama .scope-kepler { left: 17%; height: 60%; }
+  .carina-panorama .scope-roman  { left: 42%; height: 74%; }
+  .carina-panorama .scope-tess   { left: 65%; height: 58%; }
 }
 @media (max-width: 640px) {
-  .carina-cover { height: 188px; }
-  .carina-panorama .roman-telescope { left: 50%; top: 52%; height: 118%; }
-  .carina-cover figcaption { padding: 5px 8px; font-size: 11px; }
+  .carina-cover { height: 196px; }
+  .carina-panorama .scope-kepler { left: 18%; top: 50%; height: 56%; }
+  .carina-panorama .scope-roman  { left: 49%; top: 48%; height: 70%; }
+  .carina-panorama .scope-tess   { left: 79%; top: 38%; height: 52%; }
+  .carina-cover figcaption { left: 0; right: auto; padding: 5px 8px; font-size: 10.5px; }
 }
 
 /* Breadcrumb + Hero Banner */
@@ -1015,9 +1047,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <div class="topnav-right">
         <div class="topnav-menu" id="topnavMenu" aria-label="Article sections">
           <a class="topnav-link" href="#key-points">Key Points</a>
+          <a class="topnav-link" href="#skydex-gallery">SkyDex Gallery</a>
           <a class="topnav-link" href="#technical">Technical Deep Dive</a>
           <a class="topnav-link" href="#ledger">Dec 11 Ledger</a>
-          <a class="topnav-link" href="#lmc-case-study">LMC Case Study</a>
           <a class="topnav-link" href="#about">About</a>
         </div>
         <span class="brand-divider"></span>
@@ -1036,12 +1068,16 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <figure class="carina-cover" id="top">
   <div class="carina-panorama">
-    <img src="assets/carina-cover.webp" width="2008" height="1478" fetchpriority="high"
-         alt="Blue and amber clouds of gas and dust in the Carina Nebula.">
-    <img class="roman-telescope" src="assets/roman-telescope.webp" width="1600" height="900" fetchpriority="high"
-         alt="An illustration of the Nancy Grace Roman Space Telescope superimposed on the nebula.">
+    <img class="rubin-bg" src="assets/rubin-star-trails.webp" width="2048" height="1366" fetchpriority="high"
+         alt="Long-exposure star trails above the Vera C. Rubin Observatory dome on Cerro Pachón, Chile.">
+    <img class="scope-overlay scope-kepler" src="assets/kepler-telescope.webp" width="676" height="512" fetchpriority="high"
+         alt="NASA Kepler Space Telescope illustration.">
+    <img class="scope-overlay scope-roman" src="assets/roman-overlay.webp" width="992" height="666" fetchpriority="high"
+         alt="NASA Nancy Grace Roman Space Telescope illustration.">
+    <img class="scope-overlay scope-tess" src="assets/tess-telescope.webp" width="684" height="512" fetchpriority="high"
+         alt="NASA Transiting Exoplanet Survey Satellite (TESS) illustration.">
   </div>
-  <figcaption><span><a href="#ref-15">Carina Nebula</a> &middot; NASA Nancy Grace Roman Space Telescope illustration</span></figcaption>
+  <figcaption><span><a href="#ref-15">Rubin Observatory star trails</a> (NSF&ndash;DOE / NOIRLab) &middot; Roman, Kepler &amp; TESS overlays (NASA)</span></figcaption>
 </figure>
 
 <div class="page">
@@ -1103,7 +1139,14 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
       <p>Photometric and astrometric candidates posted during the December&nbsp;11 window remained unconfirmed on the day of discovery. Subsequent vetting and external reporting to the IAU Transient Name Server <a class="cite-ref" href="#ref-7">[7]</a> yielded four certified astronomical transients&mdash;two possible supernovae and two other extragalactic/disk transients&mdash;traced directly back to merged December&nbsp;11 PRs:</p>
 
-      <div class="compare-wrap">
+      <figure>
+        <a href="assets/skydex_4_tns_discoveries.png" target="_blank" rel="noopener" title="Open full-resolution WIS-TNS Roman cutout mosaic">
+          <img src="assets/skydex_4_tns_discoveries.png" width="1836" height="1116" loading="lazy" alt="Before, after, and difference Roman WFI sky cutouts for all four certified WIS-TNS discoveries from December 11: AT 2026anms, AT 2026anyi, AT 2026anyj, and AT 2026anym.">
+        </a>
+        <figcaption><b>Real Roman WFI sky cutouts for all four certified IAU WIS-TNS discoveries.</b> Orange open reticles mark each transient coordinate across before-epoch, discovery-epoch (multi-detector), and difference frames from SkyDex PRs <code>#450</code> (<code>AT 2026anms</code>), <code>#542</code> (<code>AT 2026anyi</code>), <code>#517</code> (<code>AT 2026anyj</code>), and <code>#543</code> (<code>AT 2026anym</code>).</figcaption>
+      </figure>
+
+            <div class="compare-wrap">
         <table class="compare-tbl" aria-label="Four certified IAU WIS-TNS discoveries originating from the December 11, 2026 IlliniSky run">
           <thead>
             <tr>
@@ -1325,6 +1368,24 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <li class="audit"><b>20:00Z &middot; #453</b><strong>Correction (+8&nbsp;min):</strong> applied an external catalog cross-check correction directly to the <code>T03</code> page.</li>
     </ul>
 
+    <h2 id="skydex-gallery">Visual gallery of December 11 SkyDex findings</h2>
+
+    <p>Beyond the four certified extragalactic transients and the PR&nbsp;#540 LMC variable catalog, the December&nbsp;11 SkyDex pull requests span Galactic-bulge microlensing, outer Solar System moving objects, rapid stellar flares, and archival exoplanet-system null limits across Roman WFI, <em>Kepler</em>, and TESS:</p>
+
+    <figure>
+      <a href="assets/skydex_multidomain_gallery.png" target="_blank" rel="noopener" title="Open full-resolution multi-domain SkyDex cutout gallery">
+        <img src="assets/skydex_multidomain_gallery.png" width="1836" height="1026" loading="lazy" alt="Multi-domain Roman WFI cutouts from SkyDex PRs #435 (S00200 bulge microlensing rise and fall), #406 (CT1 distant mover at 36 au), and #457 (J052226 1-hour LMC stellar flare).">
+      </a>
+      <figcaption><b>Multi-domain Roman WFI cutouts from SkyDex PRs <code>#435</code>, <code>#406</code>, and <code>#457</code>.</b> <i>Top:</i> Four-epoch Roman F213 sequence of Galactic bulge candidate <code>S00200</code> rising five-fold to its October&nbsp;8 peak before fading by October&nbsp;19. <i>Bottom left:</i> Outer Solar System candidate <code>CT1</code> (~36&nbsp;au) detected on November&nbsp;12 and absent at the same sky coordinate 26&nbsp;d later on December&nbsp;8. <i>Bottom right:</i> Out-of-event vs. in-event F146 difference cutouts for faint LMC red star <code>J052226</code> during its 10.2% flat-topped 1&nbsp;h brightening.</figcaption>
+    </figure>
+
+    <figure>
+      <a href="assets/skydex_kepler_tess_nulls.png" target="_blank" rel="noopener" title="Open full-resolution Kepler and TESS null-limit plots">
+        <img src="assets/skydex_kepler_tess_nulls.png" width="1836" height="693" loading="lazy" alt="Two archival null-limit plots from SkyDex PR #502 (Clarke exobelt opacity upper limits from Kepler and TESS) and PR #509 (TESS exomoon injection-recovery radius limits).">
+      </a>
+      <figcaption><b>Archival <em>Kepler</em> and TESS null-limit controls (Source&nbsp;2: PRs <code>#502</code> and <code>#509</code>).</b> <i>Left:</i> 95% upper limits on face-on Clarke-exobelt opacity versus orbital radius across transiting planets in <em>Kepler</em> short-cadence and TESS 2-minute light curves (PR&nbsp;#502). <i>Right:</i> Per-planet exomoon radius injection-recovery limits across TESS planets (PR&nbsp;#509), demonstrating how IlliniSky logs calibrated null results alongside positive detections.</figcaption>
+    </figure>
+
     <h2 id="ledger">Interactive December 11 PR ledger</h2>
     <p>Filter or search all 21 merged SkyDex PRs (<code>#406</code>&ndash;<code>#551</code>) from the December&nbsp;11, 2026 UTC evaluation window. Every row links directly to its live public SkyDex page and matches <a href="https://github.com/pmcao/illini-sky/blob/main/data/dec11_21prs_ledger.csv" target="_blank" rel="noopener"><code>data/dec11_21prs_ledger.csv</code></a>.</p>
 
@@ -1486,7 +1547,7 @@ python scripts/reproduce_all.py</pre>
       <li id="ref-12"><span class="rnum">[12]</span><span>J. Gottweis <i>et al.</i>, &ldquo;Accelerating scientific discovery with Co-Scientist,&rdquo; <i>arXiv e-prints</i>, 2025, <a href="https://arxiv.org/abs/2502.18864" target="_blank" rel="noopener">arXiv:2502.18864</a>.</span></li>
       <li id="ref-13"><span class="rnum">[13]</span><span>T. Marchetti, E. M. Rossi, and A. G. A. Brown, &ldquo;Gaia DR2 in 6D: searching for the fastest stars in the Galaxy,&rdquo; <i>Mon. Not. R. Astron. Soc.</i>, vol.&nbsp;490, no.&nbsp;1, pp.&nbsp;157&ndash;171, 2019, doi: <a href="https://doi.org/10.1093/mnras/sty2592" target="_blank" rel="noopener">10.1093/mnras/sty2592</a>; and D. Katz <i>et al.</i>, &ldquo;Gaia Data Release 3: Properties and validation of the radial velocities,&rdquo; <i>Astron. Astrophys.</i>, vol.&nbsp;674, p.&nbsp;A5, 2023, doi: <a href="https://doi.org/10.1051/0004-6361/202244220" target="_blank" rel="noopener">10.1051/0004-6361/202244220</a>.</span></li>
       <li id="ref-14"><span class="rnum">[14]</span><span>A. Mitra and P. M. Cao, &ldquo;Saari&rsquo;s conjecture for four equal masses in the plane,&rdquo; <i>arXiv e-prints</i>, Dec.&nbsp;2026, <a href="https://arxiv.org/abs/2612.01111" target="_blank" rel="noopener">arXiv:2612.01111</a>.</span></li>
-      <li id="ref-15"><span class="rnum">[15]</span><span>NASA, STScI, and Caltech/IPAC, &ldquo;Carina Nebula Complex,&rdquo; Nancy Grace Roman Space Telescope, December&nbsp;7, 2026. Image processing by Joseph DePasquale, Alyssa Pagan, Robert Hurt, Dario Fadda, and Maxime Rizzo. <a href="https://science.nasa.gov/asset/roman/carina-nebula-complex/" target="_blank" rel="noopener">NASA Science image and credits</a>.</span></li>
+      <li id="ref-15"><span class="rnum">[15]</span><span>NSF&ndash;DOE Vera&nbsp;C. Rubin Observatory / NOIRLab / SLAC / AURA, &ldquo;Rubin Observatory Star Trails,&rdquo; featured in <i>Astronomy</i> (June 2025). Overlaid mission illustrations show NASA&rsquo;s Nancy Grace Roman Space Telescope (NASA/GSFC/NSS) and the <em>Kepler</em> and TESS space telescopes (NASA/Ames/MIT).</span></li>
     </ol>
 
   </article>
@@ -1500,6 +1561,7 @@ python scripts/reproduce_all.py</pre>
     </div>
     <a href="https://github.com/pmcao/illini-sky" target="_blank" rel="noopener">GitHub Repository (pmcao/illini-sky)</a>
     <a href="https://github.com/pmcao/illini-sky/releases/tag/v2026.12.23" target="_blank" rel="noopener">Release Bundle v2026.12.23</a>
+    <a href="#skydex-gallery">SkyDex Cutout &amp; Plot Gallery</a>
     <a href="#ledger">Interactive Dec 11 PR Ledger</a>
     <a href="https://skydex.org/roman-lmc-short-period-variable-candidates" target="_blank" rel="noopener">PR #540 LMC Catalog on SkyDex</a>
     <a href="#reproduce">Reproduce Figures &amp; Checksums</a>
