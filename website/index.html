@@ -451,6 +451,48 @@ figcaption {
 }
 figcaption b { color: var(--ink); font-weight: 600; }
 
+/* Interactive Blink Comparator */
+.blink-box {
+  margin: 22px 0 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.blink-box .band { background: #f6f8fb; border-top: 3px solid var(--navy); padding: 16px; }
+.blink-box .seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.blink-box .seg button, .blink-box .ctl {
+  font: 600 13.5px/1.3 var(--sans); padding: 8px 12px; border: 1px solid var(--line-strong);
+  border-radius: 3px; background: #fff; color: var(--ink); cursor: pointer;
+}
+.blink-box .seg button:hover, .blink-box .ctl:hover { border-color: var(--navy); }
+.blink-box .seg button[aria-pressed="true"],
+.blink-box .ctl[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.blink-box button:focus-visible { outline: 3px solid #FF5F05; outline-offset: 2px; }
+.blink { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.blink-view { position: relative; aspect-ratio: 1; background: #000; overflow: hidden; }
+.blink-view img {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0;
+  image-rendering: pixelated; filter: brightness(1.7); opacity: 0; background: transparent;
+}
+.blink-view.is-before img:first-of-type, .blink-view.is-after img:last-of-type { opacity: 1; }
+.blink-view svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.blink-stamp { position: absolute; left: 0; bottom: 0; padding: 6px 10px; background: rgba(7,21,43,.86); color: #fff; font: 600 13px/1.4 var(--sans); }
+.blink-ctl { display: flex; gap: 8px; margin-top: 10px; }
+.blink-ctl .ctl { flex: 1; padding: 9px 4px; }
+.blink h3 { font: 700 20px/1.3 var(--sans); margin: 0 0 2px; color: #000; }
+.blink-kind { display: block; font-size: 15px; color: var(--soft); }
+.blink-facts { margin: 12px 0; font-size: 14.5px; line-height: 1.45; }
+.blink-facts dt { font-weight: 700; color: var(--navy); margin-top: 9px; }
+.blink-facts dd { margin: 0; color: var(--soft); }
+.blink p { font-size: 14.5px; margin: 0; }
+.blink-box figcaption {
+  margin: 0; padding: 12px 16px; font-size: 13.5px; line-height: 1.5;
+  color: var(--soft); background: var(--paper); border-top: 1px solid var(--line);
+}
+@media (max-width: 680px) {
+  .blink { grid-template-columns: minmax(0, 1fr); }
+  .blink-box .band { padding: 12px; }
+}
+
 /* Stats Strip */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 14px 0 30px; }
 .stats div { border-top: 0; padding-top: 0; }
@@ -1139,11 +1181,44 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
       <p>Photometric and astrometric candidates posted during the December&nbsp;11 window remained unconfirmed on the day of discovery. Subsequent vetting and external reporting to the IAU Transient Name Server <a class="cite-ref" href="#ref-7">[7]</a> yielded four certified astronomical transients&mdash;two possible supernovae and two other extragalactic/disk transients&mdash;traced directly back to merged December&nbsp;11 PRs:</p>
 
-      <figure>
-        <a href="assets/skydex_4_tns_discoveries.png" target="_blank" rel="noopener" title="Open full-resolution WIS-TNS Roman cutout mosaic">
-          <img src="assets/skydex_4_tns_discoveries.png" width="1836" height="1116" loading="lazy" alt="Before, after, and difference Roman WFI sky cutouts for all four certified WIS-TNS discoveries from December 11: AT 2026anms, AT 2026anyi, AT 2026anyj, and AT 2026anym.">
-        </a>
-        <figcaption><b>Real Roman WFI sky cutouts for all four certified IAU WIS-TNS discoveries.</b> Orange open reticles mark each transient coordinate across before-epoch, discovery-epoch (multi-detector), and difference frames from SkyDex PRs <code>#450</code> (<code>AT 2026anms</code>), <code>#542</code> (<code>AT 2026anyi</code>), <code>#517</code> (<code>AT 2026anyj</code>), and <code>#543</code> (<code>AT 2026anym</code>).</figcaption>
+      <figure class="blink-box" id="tns-blink">
+        <div class="band">
+          <div class="seg" role="group" aria-label="Choose a certified WIS-TNS object">
+            <button type="button" data-obj="2026anyi" aria-pressed="true">AT 2026anyi</button>
+            <button type="button" data-obj="2026anms" aria-pressed="false">AT 2026anms</button>
+            <button type="button" data-obj="2026anyj" aria-pressed="false">AT 2026anyj</button>
+            <button type="button" data-obj="2026anym" aria-pressed="false">AT 2026anym</button>
+          </div>
+          <div class="blink" id="blink">
+            <div>
+              <div class="blink-view is-before">
+                <img src="assets/2026anyi-before.webp" width="512" height="512" alt="Roman image centered on AT 2026anyi, October 24, 2026">
+                <img src="assets/2026anyi-after.webp" width="512" height="512" alt="Roman image centered on AT 2026anyi, November 1, 2026">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <g stroke="#ff8a47" stroke-width=".7"><path d="M50 37v7M50 56v7M37 50h7M56 50h7"/></g>
+                  <path d="M80 94h14.9" stroke="#fff" stroke-width=".8"/><text x="87.5" y="91.6" fill="#fff" font-size="3.6" text-anchor="middle">1 arcsec</text>
+                </svg>
+                <span class="blink-stamp">Before: October 24, 2026</span>
+              </div>
+              <div class="blink-ctl">
+                <button type="button" class="ctl" data-show="before" aria-pressed="false">Before</button>
+                <button type="button" class="ctl" data-show="after" aria-pressed="false">After</button>
+                <button type="button" class="ctl" data-show="play" aria-pressed="false">Blink</button>
+              </div>
+            </div>
+            <div>
+              <h3>AT 2026anyi</h3>
+              <span class="blink-kind" data-f="kind">Possible supernova</span>
+              <dl class="blink-facts">
+                <dt>What changed</dt><dd data-f="change">About three times brighter in 7.7 days.</dd>
+                <dt>Where it is</dt><dd data-f="where">1.1 arcseconds from the center of a galaxy.</dd>
+                <dt>What is still open</dt><dd data-f="open">Some blue light was already there on the first date. There is no spectrum, so the type is not known.</dd>
+              </dl>
+              <p><a href="https://skydex.org/roman-j092338-265538-transient" target="_blank" rel="noopener">Evidence on SkyDex</a> &middot; <a href="https://www.wis-tns.org/object/2026anyi" target="_blank" rel="noopener">Registry entry</a></p>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Watch the center of the frame.</b> Each pair shows the same patch of sky, 6.7 arcseconds wide, in filter <span data-f="filter">F062</span>. Both images are brightened equally for the screen. <i>Roman images from the public archive at the Space Telescope Science Institute, processed by IlliniSky.</i></figcaption>
       </figure>
 
             <div class="compare-wrap">
@@ -1767,6 +1842,97 @@ const PRS = [
   document.querySelectorAll('[data-scroll-top]').forEach(b => {
     b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   });
+})();
+
+(() => {
+  const OBJECTS = {
+    "2026anyi": {
+      title: "AT 2026anyi", kind: "Possible supernova", slug: "roman-j092338-265538-transient",
+      before: "October 24, 2026", after: "November 1, 2026", filter: "F062",
+      change: "About three times brighter in 7.7 days.",
+      where: "1.1 arcseconds from the center of a galaxy.",
+      open: "Some blue light was already there on the first date. There is no spectrum, so the type is not known."
+    },
+    "2026anms": {
+      title: "AT 2026anms", kind: "Possible supernova", slug: "roman-j035439-492257-transient",
+      before: "September 29, 2026", after: "October 11, 2026", filter: "F106",
+      change: "Not detected on the first date. Seen in six filters 12 days later.",
+      where: "1.3 arcseconds from a galaxy, the bright source to its lower right.",
+      open: "Roman saw it on one night only, so nobody knows yet whether it was rising or fading."
+    },
+    "2026anyj": {
+      title: "AT 2026anyj", kind: "Possible nova", slug: "roman-j034215-471306-transient",
+      before: "November 5, 2026", after: "November 17, 2026", filter: "F062",
+      change: "Not detected on the first date. Seen in seven filters 11 to 12 days later.",
+      where: "Inside the disk of the galaxy NGC 1433.",
+      open: "A supernova in a more distant galaxy behind NGC 1433 is not ruled out."
+    },
+    "2026anym": {
+      title: "AT 2026anym", kind: "Type unknown", slug: "roman-j092348-265845-transient",
+      before: "October 24, 2026", after: "November 1, 2026", filter: "F062",
+      change: "Not detected on the first date. A faint point of light eight days later.",
+      where: "0.9 arcseconds from a compact galaxy.",
+      open: "The signal is weak. It rests on one night of images, with two exposures in each filter."
+    }
+  };
+  const box = document.getElementById("tns-blink");
+  const blink = document.getElementById("blink");
+  if (!box || !blink) return;
+  const view = blink.querySelector(".blink-view");
+  const imgs = blink.querySelectorAll(".blink-view img");
+  const stamp = blink.querySelector(".blink-stamp");
+  const btn = {
+    before: blink.querySelector("[data-show=before]"),
+    after: blink.querySelector("[data-show=after]"),
+    play: blink.querySelector("[data-show=play]")
+  };
+  let cur = "2026anyi", phase = "before", timer = null;
+  const paint = p => {
+    phase = p;
+    view.classList.toggle("is-before", p === "before");
+    view.classList.toggle("is-after", p === "after");
+    stamp.textContent = (p === "before" ? "Before: " : "After: ") + OBJECTS[cur][p];
+    btn.before.setAttribute("aria-pressed", String(!timer && p === "before"));
+    btn.after.setAttribute("aria-pressed", String(!timer && p === "after"));
+  };
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+    btn.play.textContent = "Blink";
+    btn.play.setAttribute("aria-pressed", "false");
+  };
+  const play = () => {
+    stop();
+    timer = setInterval(() => paint(phase === "before" ? "after" : "before"), 1100);
+    btn.play.textContent = "Pause";
+    btn.play.setAttribute("aria-pressed", "true");
+    paint(phase);
+  };
+  const pick = id => {
+    cur = id;
+    const o = OBJECTS[id];
+    ["before", "after"].forEach((ph, i) => {
+      imgs[i].src = "assets/" + id + "-" + ph + ".webp";
+      imgs[i].alt = "Roman image centered on " + o.title + ", " + o[ph];
+    });
+    blink.querySelector("h3").textContent = o.title;
+    blink.querySelector("[data-f=kind]").textContent = o.kind;
+    ["change", "where", "open"].forEach(k => {
+      blink.querySelector("[data-f=" + k + "]").textContent = o[k];
+    });
+    box.querySelector("[data-f=filter]").textContent = o.filter;
+    const links = blink.querySelectorAll("p a");
+    links[0].href = "https://skydex.org/" + o.slug;
+    links[1].href = "https://www.wis-tns.org/object/" + id;
+    box.querySelectorAll("[data-obj]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.obj === id)));
+    paint(phase);
+  };
+  box.querySelectorAll("[data-obj]").forEach(b => b.addEventListener("click", () => pick(b.dataset.obj)));
+  btn.before.addEventListener("click", () => { stop(); paint("before"); });
+  btn.after.addEventListener("click", () => { stop(); paint("after"); });
+  btn.play.addEventListener("click", () => { if (timer) { stop(); paint(phase); } else play(); });
+  pick(cur);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) play();
 })();
 </script>
 </body>
