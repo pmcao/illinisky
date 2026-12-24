@@ -307,13 +307,31 @@ pre code { background: transparent; border: 0; padding: 0; }
   75%  { transform: scale(1.65); opacity: 0.0; }
   100% { transform: scale(1.65); opacity: 0.0; }
 }
+.cover-links .hub-led { animation: illiniLedBlink 1.15s steps(1, end) infinite; }
+.cover-links .hub-led.l1 { animation-duration: 0.92s; animation-delay: 0.00s; }
+.cover-links .hub-led.l2 { animation-duration: 0.68s; animation-delay: 0.19s; }
+.cover-links .hub-led.l3 { animation-duration: 1.14s; animation-delay: 0.43s; }
+.cover-links .hub-led.l4 { animation-duration: 0.79s; animation-delay: 0.11s; }
+.cover-links .hub-led.l5 { animation-duration: 0.61s; animation-delay: 0.31s; }
+.cover-links .hub-led.l6 { animation-duration: 1.03s; animation-delay: 0.07s; }
+.cover-links .hub-led.l7 { animation-duration: 0.74s; animation-delay: 0.52s; }
+.cover-links .hub-led.l8 { animation-duration: 0.88s; animation-delay: 0.25s; }
+@keyframes illiniLedBlink {
+  0%, 100% { opacity: 1; }
+  18%      { opacity: 0.22; }
+  36%      { opacity: 1; }
+  54%      { opacity: 0.18; }
+  72%      { opacity: 0.95; }
+  86%      { opacity: 0.25; }
+}
 @media (max-width: 720px) {
   .cover-links .agent-label-group { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cover-links .beam-flow,
   .cover-links .agent-ring,
-  .cover-links .ground-ring { animation: none; }
+  .cover-links .ground-ring,
+  .cover-links .hub-led { animation: none; }
 }
 .carina-cover figcaption {
   position: absolute;
@@ -1348,10 +1366,16 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         <image href="assets/logo.png" x="609" y="277" width="38" height="38" clip-path="url(#hubLogoClip)"/>
         <text class="hub-title" x="657" y="292">IlliniSky</text>
         <text class="hub-sub"   x="657" y="309">MULTI-AGENT HARNESS</text>
-        <circle cx="820" cy="282" r="3.2" fill="#38BDF8"/>
-        <circle cx="820" cy="292" r="3.2" fill="#FF6B35"/>
-        <circle cx="820" cy="302" r="3.2" fill="#FBBF24"/>
-        <circle cx="820" cy="312" r="3.2" fill="#34D399"/>
+        <g filter="url(#linkGlow)">
+          <circle class="hub-led l1" cx="814" cy="282" r="3.0" fill="#38BDF8"/>
+          <circle class="hub-led l2" cx="824" cy="282" r="3.0" fill="#7DD3FC"/>
+          <circle class="hub-led l3" cx="814" cy="292" r="3.0" fill="#FF6B35"/>
+          <circle class="hub-led l4" cx="824" cy="292" r="3.0" fill="#FDBA74"/>
+          <circle class="hub-led l5" cx="814" cy="302" r="3.0" fill="#FBBF24"/>
+          <circle class="hub-led l6" cx="824" cy="302" r="3.0" fill="#FDE68A"/>
+          <circle class="hub-led l7" cx="814" cy="312" r="3.0" fill="#34D399"/>
+          <circle class="hub-led l8" cx="824" cy="312" r="3.0" fill="#A7F3D0"/>
+        </g>
       </g>
     </svg>
   </div>
