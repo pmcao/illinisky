@@ -1428,6 +1428,13 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
       <p><strong>IlliniSky</strong> addresses that gap by treating scientific discovery as an adversarially audited pipeline rather than an unconstrained LLM loop. Heavy cutout extraction, aperture/PSF photometry, and period searches run on a shared batch compute node with single-threaded scheduling, while lightweight external queries&mdash;against transient mirrors, Rubin alert feeds, Gaia, and infrared baselines&mdash;pass through a separate local sky validation gate. No agent holds unilateral merge authority: every candidate finding, null third-epoch search, and catalog correction is committed as an explicit pull request and reviewed by a human before it appears on <a href="https://skydex.org/" target="_blank" rel="noopener">SkyDex</a>.</p>
 
+      <figure>
+        <a href="assets/illinisky_3d_layers.svg?v=3" target="_blank" rel="noopener" title="Open full-size 3D layer stack SVG">
+          <img src="assets/illinisky_3d_layers.svg?v=3" width="880" height="620" loading="lazy" alt="Isometric 3D five-layer physics-style heterostructure diagram showing candidate signals propagating upward from Data Sources (Layer 1) through Compute & Sky Validation Gate (Layer 2), Six Deterministic Go/No-Go Checks (Layer 3), Versioned PR Ledger (Layer 4), and Human Merge Review (Layer 5).">
+        </a>
+        <figcaption><b>Five-layer verification heterostructure.</b> Raw survey streams enter at the bottom substrate (Layer&nbsp;1), separate across batch compute and the local sky validation gate (Layer&nbsp;2), pass through six internal deterministic Go/No-Go apertures that deflect artifacts (Layer&nbsp;3), record findings and same-day corrections in an append-only PR ledger with feedback to Layer&nbsp;3 (Layer&nbsp;4), and clear human merge review (Layer&nbsp;5) before WIS-TNS reporting.</figcaption>
+      </figure>
+
       <h2 id="discoveries">Four certified IAU WIS-TNS discoveries</h2>
 
       <p>Photometric and astrometric candidates posted during the December&nbsp;11 window remained unconfirmed on the day of discovery. Subsequent vetting and external reporting to the IAU Transient Name Server <a class="cite-ref" href="#ref-7">[7]</a> yielded four certified astronomical transients&mdash;two possible supernovae and two other extragalactic/disk transients&mdash;traced directly back to merged December&nbsp;11 PRs:</p>
@@ -1563,13 +1570,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         <img src="assets/fig2_dec11_timeline.png" width="1624" height="473" loading="lazy" alt="Three-panel chart showing the 5 hour 48 minute merge timeline of 21 PRs, participation of three data sources, and science-domain mix of 18 new findings.">
       </a>
       <figcaption><b>Figure 2. December&nbsp;11 merge cadence, data sources, and science mix.</b> (a) Cumulative merges from <code>18:07Z</code> to <code>23:55Z</code>, with 10 PRs landing in the <code>23Z</code> hour. (b) Primary and overlay data streams across all 21 PRs. (c) Domain mix across the 18 new findings, led by transients and brightenings (9/18).</figcaption>
-    </figure>
-
-    <figure>
-      <a href="assets/illinisky_3d_layers.svg?v=3" target="_blank" rel="noopener" title="Open full-size 3D layer stack SVG">
-        <img src="assets/illinisky_3d_layers.svg?v=3" width="880" height="620" loading="lazy" alt="Isometric 3D five-layer physics-style heterostructure diagram showing candidate signals propagating upward from Data Sources (Layer 1) through Compute & Sky Validation Gate (Layer 2), Six Deterministic Go/No-Go Checks (Layer 3), Versioned PR Ledger (Layer 4), and Human Merge Review (Layer 5).">
-      </a>
-      <figcaption><b>Five-layer verification heterostructure.</b> Raw survey streams enter at the bottom substrate (Layer&nbsp;1), separate across batch compute and the local sky validation gate (Layer&nbsp;2), pass through six internal deterministic Go/No-Go apertures that deflect artifacts (Layer&nbsp;3), record findings and same-day corrections in an append-only PR ledger with feedback to Layer&nbsp;3 (Layer&nbsp;4), and clear human merge review (Layer&nbsp;5) before WIS-TNS reporting.</figcaption>
     </figure>
 
     <h2 id="comparison">Comparison against brokers, agents, and manual audits</h2>
