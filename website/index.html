@@ -207,8 +207,6 @@ pre code { background: transparent; border: 0; padding: 0; }
   top: 35%;
   height: 41%;
   transform: translate(-50%, -50%);
-  animation: illiniScopeKepler 6.4s ease-in-out infinite;
-  will-change: transform;
 }
 .cover-stage .scope-roman {
   left: 36%;
@@ -216,28 +214,12 @@ pre code { background: transparent; border: 0; padding: 0; }
   height: 53%;
   transform: translate(-50%, -50%);
   z-index: 3;
-  animation: illiniScopeRoman 7.6s ease-in-out infinite;
-  will-change: transform;
 }
 .cover-stage .scope-tess {
   left: 61%;
   top: 27%;
   height: 39%;
   transform: translate(-50%, -50%);
-  animation: illiniScopeTess 5.8s ease-in-out infinite;
-  will-change: transform;
-}
-@keyframes illiniScopeKepler {
-  0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(-0.8deg); }
-  50%      { transform: translate(-50%, -50%) translateY(-6px) rotate(1.1deg); }
-}
-@keyframes illiniScopeRoman {
-  0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(0.6deg); }
-  50%      { transform: translate(-50%, -50%) translateY(-7px) rotate(-0.9deg); }
-}
-@keyframes illiniScopeTess {
-  0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(-1.0deg); }
-  50%      { transform: translate(-50%, -50%) translateY(-5px) rotate(1.2deg); }
 }
 .cover-stage .cover-links {
   position: absolute;
