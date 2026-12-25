@@ -203,23 +203,41 @@ pre code { background: transparent; border: 0; padding: 0; }
   filter: drop-shadow(0 8px 18px rgba(7, 18, 38, 0.45));
 }
 .cover-stage .scope-kepler {
-  left: 14%;
-  top: 42%;
-  height: 56%;
+  left: 11%;
+  top: 35%;
+  height: 41%;
   transform: translate(-50%, -50%);
+  animation: illiniScopeKepler 6.4s ease-in-out infinite;
+  will-change: transform;
 }
 .cover-stage .scope-roman {
-  left: 35%;
-  top: 41%;
-  height: 72%;
+  left: 36%;
+  top: 34%;
+  height: 53%;
   transform: translate(-50%, -50%);
   z-index: 3;
+  animation: illiniScopeRoman 7.6s ease-in-out infinite;
+  will-change: transform;
 }
 .cover-stage .scope-tess {
-  left: 55%;
-  top: 32%;
-  height: 54%;
+  left: 61%;
+  top: 27%;
+  height: 39%;
   transform: translate(-50%, -50%);
+  animation: illiniScopeTess 5.8s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes illiniScopeKepler {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(-0.8deg); }
+  50%      { transform: translate(-50%, -50%) translateY(-6px) rotate(1.1deg); }
+}
+@keyframes illiniScopeRoman {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(0.6deg); }
+  50%      { transform: translate(-50%, -50%) translateY(-7px) rotate(-0.9deg); }
+}
+@keyframes illiniScopeTess {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(-1.0deg); }
+  50%      { transform: translate(-50%, -50%) translateY(-5px) rotate(1.2deg); }
 }
 .cover-stage .cover-links {
   position: absolute;
@@ -331,6 +349,9 @@ pre code { background: transparent; border: 0; padding: 0; }
   .cover-links .agent-label-group { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .cover-stage .scope-kepler,
+  .cover-stage .scope-roman,
+  .cover-stage .scope-tess,
   .cover-links .beam-flow,
   .cover-links .agent-ring,
   .cover-links .ground-ring,
@@ -1258,12 +1279,12 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         </clipPath>
 
         <!-- Exact 1:1 observatory coordinates in the shared 1440x390 cover-stage -->
-        <!-- Kepler (14%, 42%) = (202, 164) -> sweeps clearly down through Scan Agent into IlliniSky -->
-        <path id="pathKepler" d="M 202 174 C 255 268, 435 280, 602 294"/>
-        <!-- Roman (35%, 41%) = (504, 160) -> curves smoothly down into IlliniSky -->
-        <path id="pathRoman"  d="M 504 176 C 538 232, 628 248, 694 268"/>
-        <!-- TESS (55%, 32%) = (792, 125) -> arcs down through Vetting Agent into IlliniSky -->
-        <path id="pathTess"   d="M 792 146 C 790 212, 756 242, 742 268"/>
+        <!-- Kepler (11%, 35%) = (158, 137) -> sweeps down through Scan Agent into IlliniSky -->
+        <path id="pathKepler" d="M 158 148 C 228 256, 420 278, 602 294"/>
+        <!-- Roman (36%, 34%) = (518, 133) -> curves smoothly down into IlliniSky -->
+        <path id="pathRoman"  d="M 518 152 C 554 222, 636 246, 694 268"/>
+        <!-- TESS (61%, 27%) = (878, 105) -> arcs down-left through Vetting Agent into IlliniSky -->
+        <path id="pathTess"   d="M 878 122 C 856 196, 788 238, 742 268"/>
         <!-- Rubin Observatory dome (right) = (1178, 182) -> arcs left through Alert & PR Gate into IlliniSky -->
         <path id="pathRubin"  d="M 1178 182 C 1085 248, 955 274, 838 294"/>
       </defs>
@@ -1306,14 +1327,14 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       </g>
 
       <!-- Source beacons anchored directly on Kepler, Roman, TESS, and Rubin -->
-      <g transform="translate(202, 174)">
+      <g transform="translate(158, 148)">
         <circle class="ground-ring" r="13" fill="none" stroke="#38BDF8" stroke-width="1.6"/>
         <circle r="5.2" fill="#38BDF8" stroke="#ffffff" stroke-width="1.6" filter="url(#linkGlow)"/>
       </g>
-      <g transform="translate(504, 176)">
+      <g transform="translate(518, 152)">
         <circle r="5.2" fill="#FF6B35" stroke="#ffffff" stroke-width="1.6" filter="url(#linkGlow)"/>
       </g>
-      <g transform="translate(792, 146)">
+      <g transform="translate(878, 122)">
         <circle r="5.0" fill="#FBBF24" stroke="#ffffff" stroke-width="1.6" filter="url(#linkGlow)"/>
       </g>
       <g transform="translate(1178, 182)">
@@ -1402,12 +1423,10 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <time datetime="2026-12-23">December 23, 2026 &middot; University of Illinois Urbana-Champaign</time>
     </p>
 
-    <div class="badge-row" aria-label="Release and citation badges">
+    <div class="badge-row" aria-label="Preprint, DOI, and discovery badges">
       <a class="pill-badge accent" href="IlliniSky_Dec11_2026_preprint.pdf">Preprint PDF (6 pp.)</a>
       <a class="pill-badge" href="https://doi.org/10.6084/m9.figshare.35481283" target="_blank" rel="noopener">DOI 10.6084/m9.figshare.35481283</a>
-      <a class="pill-badge" href="https://github.com/pmcao/illini-sky/releases/latest" target="_blank" rel="noopener">Release v2026.12.23</a>
-      <a class="pill-badge orange" href="https://skydex.org/" target="_blank" rel="noopener">21 SkyDex PRs &middot; 18 Pages</a>
-      <a class="pill-badge green" href="#discoveries">4 WIS-TNS Certified</a>
+      <a class="pill-badge green" href="#discoveries">4 International Astronomical Union Transient Name Server Certified</a>
     </div>
 
     <section class="key-points" aria-labelledby="key-points">
@@ -1432,15 +1451,15 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <p><strong>IlliniSky</strong> addresses that gap by treating scientific discovery as an adversarially audited pipeline rather than an unconstrained LLM loop. Heavy cutout extraction, aperture/PSF photometry, and period searches run on a shared batch compute node with single-threaded scheduling, while lightweight external queries&mdash;against transient mirrors, Rubin alert feeds, Gaia, and infrared baselines&mdash;pass through a separate local sky validation gate. No agent holds unilateral merge authority: every candidate finding, null third-epoch search, and catalog correction is committed as an explicit pull request and reviewed by a human before it appears on <a href="https://skydex.org/" target="_blank" rel="noopener">SkyDex</a>.</p>
 
       <figure>
-        <a href="assets/illinisky_3d_layers.svg?v=6" target="_blank" rel="noopener" title="Open full-size 3D layer stack SVG">
-          <img src="assets/illinisky_3d_layers.svg?v=6" width="900" height="562" loading="lazy" alt="Isometric 3D five-layer physics-style heterostructure diagram showing candidate signals propagating upward from Data Sources (Layer 1) through Compute & Sky Validation Gate (Layer 2), Six Deterministic Go/No-Go Checks (Layer 3), Versioned PR Ledger (Layer 4), and Human Merge Review (Layer 5).">
+        <a href="assets/illinisky_3d_layers.svg?v=7" target="_blank" rel="noopener" title="Open full-size 3D layer stack SVG">
+          <img src="assets/illinisky_3d_layers.svg?v=7" width="900" height="562" loading="lazy" alt="Isometric 3D five-layer physics-style heterostructure diagram showing candidate signals propagating upward from Data Sources (Layer 1) through Compute & Sky Validation Gate (Layer 2), Six Deterministic Go/No-Go Checks (Layer 3), Versioned PR Ledger (Layer 4), and Human Merge Review (Layer 5).">
         </a>
         <figcaption><b>Five-layer verification heterostructure.</b> Raw survey streams enter at the bottom substrate (Layer&nbsp;1), separate across batch compute and the local sky validation gate (Layer&nbsp;2), pass through six internal deterministic Go/No-Go apertures that deflect artifacts (Layer&nbsp;3), record findings and same-day corrections in an append-only PR ledger with feedback to Layer&nbsp;3 (Layer&nbsp;4), and clear human merge review (Layer&nbsp;5) before WIS-TNS reporting.</figcaption>
       </figure>
 
-      <h2 id="discoveries">Four certified IAU WIS-TNS discoveries</h2>
+      <h2 id="discoveries">Four certified International Astronomical Union Transient Name Server discoveries</h2>
 
-      <p>Photometric and astrometric candidates posted during the December&nbsp;11 window remained unconfirmed on the day of discovery. Subsequent vetting and external reporting to the IAU Transient Name Server <a class="cite-ref" href="#ref-7">[7]</a> yielded four certified astronomical transients&mdash;two possible supernovae and two other extragalactic/disk transients&mdash;traced directly back to merged December&nbsp;11 PRs:</p>
+      <p>Photometric and astrometric candidates posted during the December&nbsp;11 window remained unconfirmed on the day of discovery. Subsequent vetting and external reporting to the International Astronomical Union Transient Name Server <a class="cite-ref" href="#ref-7">[7]</a> yielded four certified astronomical transients&mdash;two possible supernovae and two other extragalactic or disk transients&mdash;traced directly back to merged December&nbsp;11 pull requests:</p>
 
       <figure class="blink-box" id="tns-blink">
         <div class="band">
@@ -1481,45 +1500,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         </div>
         <figcaption><b>Watch the center of the frame.</b> Each pair shows the same patch of sky, 6.7 arcseconds wide, in filter <span data-f="filter">F062</span>. Both images are brightened equally for the screen. <i>Roman images from the public archive at the Space Telescope Science Institute, processed by IlliniSky.</i></figcaption>
       </figure>
-
-            <div class="compare-wrap">
-        <table class="compare-tbl" aria-label="Four certified IAU WIS-TNS discoveries originating from the December 11, 2026 IlliniSky run">
-          <thead>
-            <tr>
-              <th>WIS-TNS ID</th>
-              <th>Source PR</th>
-              <th>Roman Program &amp; Field</th>
-              <th>Candidate Summary</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="row-ours">
-              <td class="num">AT 2026anms</td>
-              <td class="num"><a href="https://skydex.org/roman-j035439-492257-transient" target="_blank" rel="noopener">#450</a> (+ #453)</td>
-              <td>Program 1062 (HLTDS)</td>
-              <td>Possible supernova: six-filter point source beside a galaxy, absent 12&nbsp;d earlier.</td>
-            </tr>
-            <tr class="row-ours">
-              <td class="num">AT 2026anyi</td>
-              <td class="num"><a href="https://skydex.org/roman-j092338-265538-transient" target="_blank" rel="noopener">#542</a></td>
-              <td>Program 1020 (Ecliptic)</td>
-              <td>Possible supernova: source on a faint galaxy tripled in brightness over 8&nbsp;d.</td>
-            </tr>
-            <tr>
-              <td class="num">AT 2026anyj</td>
-              <td class="num"><a href="https://skydex.org/roman-j034215-471306-transient" target="_blank" rel="noopener">#517</a></td>
-              <td>Program 1089 (NGC&nbsp;1433)</td>
-              <td>Transient: disk nova candidate in NGC&nbsp;1433, absent 11&nbsp;d prior.</td>
-            </tr>
-            <tr>
-              <td class="num">AT 2026anym</td>
-              <td class="num"><a href="https://skydex.org/roman-j092348-265845-transient" target="_blank" rel="noopener">#543</a></td>
-              <td>Program 1020 (Ecliptic)</td>
-              <td>Transient: faint point source beside a compact galaxy, absent 8&nbsp;d earlier.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
 
       <section class="story-close" aria-labelledby="takeaway">
         <h2 id="takeaway">The takeaway</h2>
@@ -1579,63 +1559,12 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
     <p>Survey brokers <a class="cite-ref" href="#ref-5">[5]</a> score nightly alert streams without direct archival pixel audits, autonomous scientific agents <a class="cite-ref" href="#ref-8">[8]</a>&ndash;<a class="cite-ref" href="#ref-12">[12]</a> operate primarily on closed benchmarks or unmerged drafts, and catalog validation studies <a class="cite-ref" href="#ref-13">[13]</a>, <a class="cite-ref" href="#ref-14">[14]</a> publish static snapshots. IlliniSky pairs live multi-archive pixel vetting with an append-only public correction ledger and required human merge review:</p>
 
-    <div class="compare-wrap">
-      <table class="compare-tbl" aria-label="Comparison of IlliniSky against representative brokers, autonomous research agents, and manual catalog audits">
-        <thead>
-          <tr>
-            <th>System</th>
-            <th>Verification Checks</th>
-            <th>Correction Memory</th>
-            <th>Human Review</th>
-            <th>Public Output</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>ALeRCE <a class="cite-ref" href="#ref-5">[5]</a><span class="work-sub">ZTF &amp; Rubin alert broker</span></td>
-            <td>Broker classifier</td>
-            <td class="cell-muted">No</td>
-            <td class="cell-muted">No</td>
-            <td>Alert stream</td>
-          </tr>
-          <tr>
-            <td>Coscientist <a class="cite-ref" href="#ref-8">[8]</a>, <a class="cite-ref" href="#ref-9">[9]</a><span class="work-sub">LLM chemistry agents</span></td>
-            <td>Tool calls</td>
-            <td class="cell-muted">No</td>
-            <td class="cell-muted">Optional</td>
-            <td>Lab runs</td>
-          </tr>
-          <tr>
-            <td>AI Scientist v1 / v2 <a class="cite-ref" href="#ref-10">[10]</a>, <a class="cite-ref" href="#ref-11">[11]</a><span class="work-sub">Automated paper generation</span></td>
-            <td>Code execution</td>
-            <td class="cell-muted">No</td>
-            <td class="cell-muted">No</td>
-            <td>Drafts</td>
-          </tr>
-          <tr>
-            <td>AI Co-Scientist <a class="cite-ref" href="#ref-12">[12]</a><span class="work-sub">Multi-agent hypothesis debate</span></td>
-            <td>Agent debate</td>
-            <td class="cell-muted">No</td>
-            <td>Yes</td>
-            <td>Proposals</td>
-          </tr>
-          <tr>
-            <td>Gaia Catalog Audits <a class="cite-ref" href="#ref-13">[13]</a>, <a class="cite-ref" href="#ref-14">[14]</a><span class="work-sub">DR2/DR3 validation</span></td>
-            <td>Manual analysis</td>
-            <td class="cell-muted">Static snapshot</td>
-            <td class="cell-muted">N/A</td>
-            <td>Static tables</td>
-          </tr>
-          <tr class="row-ours">
-            <td>IlliniSky (this work) <a class="cite-ref" href="#ref-1">[1]</a><span class="work-sub">Roman WFI + Kepler/TESS + cross-checks</span></td>
-            <td>6 deterministic rules</td>
-            <td>Public PR ledger</td>
-            <td>Required</td>
-            <td>21 PRs &rarr; 4 WIS-TNS</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <figure id="positioning-map">
+      <a href="assets/illinisky_landscape.svg?v=1" target="_blank" rel="noopener" title="Open full-resolution 2D positioning map SVG">
+        <img src="assets/illinisky_landscape.svg?v=1" width="960" height="612" loading="lazy" alt="2D positioning map comparing IlliniSky against ALeRCE, Coscientist, AI Scientist v1 and v2, AI Co-Scientist, and Gaia Catalog Audits along Verification Rigor and Public Correction Memory versus Live Archival Pixel Grounding. IlliniSky occupies the top-right Audited Live Discovery Frontier.">
+      </a>
+      <figcaption><b>Positioning map against brokers, autonomous agents, and manual audits.</b> Comparing IlliniSky&nbsp;<a class="cite-ref" href="#ref-1">[1]</a> against ALeRCE&nbsp;<a class="cite-ref" href="#ref-5">[5]</a>, Coscientist&nbsp;<a class="cite-ref" href="#ref-8">[8]</a>, <a class="cite-ref" href="#ref-9">[9]</a>, AI Scientist v1/v2&nbsp;<a class="cite-ref" href="#ref-10">[10]</a>, <a class="cite-ref" href="#ref-11">[11]</a>, AI Co-Scientist&nbsp;<a class="cite-ref" href="#ref-12">[12]</a>, and Gaia catalog validation audits&nbsp;<a class="cite-ref" href="#ref-13">[13]</a>, <a class="cite-ref" href="#ref-14">[14]</a> across live multi-archive pixel grounding (vertical axis) and verification rigor with public correction memory (horizontal axis).</figcaption>
+    </figure>
 
     <p>Unlike positive-only alert streams, IlliniSky logs calibrated null results under the same review workflow. On December&nbsp;11, Source&nbsp;2 archival searches of <em>Kepler</em> and TESS light curves published explicit upper limits for Clarke exobelts (PR&nbsp;#502) and exomoons/Trojans (PR&nbsp;#509):</p>
 
@@ -1656,18 +1585,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       </a>
       <figcaption><b>Figure 3. Source shares, public audit rates, and PR&nbsp;#540 controls (Wilson 95% CIs).</b> (a) Share of Roman WFI primary PRs (90.5%), external cross-check invocations (95.2%), new findings (85.7%), and same-day public audit actions (14.3%). (b) Verified fractions across all five quantitative PR&nbsp;#540 LMC controls.</figcaption>
     </figure>
-
-    <h3>Same-day public audit actions (3/21 PRs, 14.3%)</h3>
-    <p>Rather than silently editing live pages, IlliniSky recorded every post-posting verification check as a numbered, merged PR:</p>
-
-    <ul class="timeline">
-      <li><b>18:07Z &middot; #406</b>New finding posted: distant moving object <code>CT1</code> (~36&nbsp;au, COSMOS Program&nbsp;1049, 12 Roman detections across two nights 26&nbsp;d apart).</li>
-      <li class="audit"><b>19:21Z &middot; #441</b><strong>Follow-up null check:</strong> searched all 53 public Roman programs and Rubin alerts since September&nbsp;1, 2026 along allowed orbits; recorded zero third-epoch detections and cautioned against over-interpreting one reported Rubin alert.</li>
-      <li><b>19:15Z &middot; #435</b>New finding posted: Galactic bulge microlensing candidate <code>S00200</code> (Program&nbsp;1054, 5&times; achromatic infrared brightening over three weeks).</li>
-      <li class="audit"><b>19:54Z &middot; #451</b><strong>Correction (+39&nbsp;min):</strong> executed a WIS-TNS status check via an external mirror through the local sky validation gate and appended the verification status directly to the entry.</li>
-      <li class="tns"><b>19:52Z &middot; #450</b>New finding posted: six-filter transient <code>T03</code> beside a galaxy in Program&nbsp;1062, absent 12&nbsp;d earlier (later certified as <strong><code>AT 2026anms</code></strong>).</li>
-      <li class="audit"><b>20:00Z &middot; #453</b><strong>Correction (+8&nbsp;min):</strong> applied an external catalog cross-check correction directly to the <code>T03</code> page.</li>
-    </ul>
 
     <h3>Roman WFI cutouts behind the audited December 11 findings</h3>
     <p>Real multi-epoch and difference cutouts below illustrate three non-supernova domains from the same afternoon&mdash;the Galactic-bulge microlensing rise and fall of <code>S00200</code> (PRs&nbsp;<code>#435</code>/<code>#451</code>), the 26-day displacement of distant mover <code>CT1</code> (PRs&nbsp;<code>#406</code>/<code>#441</code>), and the 10.2% flat-topped 1&nbsp;h LMC flare <code>J052226</code> (PR&nbsp;<code>#457</code>):</p>
@@ -1707,6 +1624,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
           </thead>
           <tbody id="ledgerBody"></tbody>
         </table>
+      </div>
+      <div class="ledger-more" id="ledgerMoreWrap" style="margin-top:10px;display:none;text-align:center;">
+        <button type="button" id="ledgerToggleBtn" class="filter-btn">Show all 21 PRs</button>
       </div>
     </div>
 
@@ -1970,8 +1890,12 @@ const PRS = [
   const tbody = document.getElementById('ledgerBody');
   const countEl = document.getElementById('ledgerCount');
   const searchEl = document.getElementById('ledgerSearch');
-  const btns = Array.from(document.querySelectorAll('.filter-btn'));
+  const moreWrap = document.getElementById('ledgerMoreWrap');
+  const toggleBtn = document.getElementById('ledgerToggleBtn');
+  const btns = Array.from(document.querySelectorAll('.ledger-filters .filter-btn'));
+  const TOP_LIMIT = 10;
   let activeFilter = 'all';
+  let showAll = false;
 
   function tagClass(type) {
     if (type === 'Follow-up') return 'tag tag-fu';
@@ -1989,9 +1913,22 @@ const PRS = [
       if (!q) return true;
       return (r.pr + ' ' + r.type + ' ' + r.src + ' ' + r.slug + ' ' + r.tns + ' ' + r.summary).toLowerCase().includes(q);
     });
+    const visible = (!showAll && rows.length > TOP_LIMIT) ? rows.slice(0, TOP_LIMIT) : rows;
     const uniquePages = new Set(rows.map(r => r.slug)).size;
-    countEl.textContent = `Showing ${rows.length} of ${PRS.length} merged PRs (${uniquePages} unique SkyDex page${uniquePages === 1 ? '' : 's'})`;
-    tbody.innerHTML = rows.map(r => `
+    if (visible.length < rows.length) {
+      countEl.textContent = `Showing top ${visible.length} of ${rows.length} matching PRs (${uniquePages} unique SkyDex page${uniquePages === 1 ? '' : 's'})`;
+    } else {
+      countEl.textContent = `Showing ${visible.length} of ${PRS.length} merged PRs (${uniquePages} unique SkyDex page${uniquePages === 1 ? '' : 's'})`;
+    }
+    if (moreWrap && toggleBtn) {
+      if (rows.length > TOP_LIMIT) {
+        moreWrap.style.display = 'block';
+        toggleBtn.textContent = showAll ? 'Show top 10 only' : `Show all ${rows.length} matching PRs`;
+      } else {
+        moreWrap.style.display = 'none';
+      }
+    }
+    tbody.innerHTML = visible.map(r => `
       <tr>
         <td class="num"><strong>${r.pr}</strong></td>
         <td class="num">${r.time}</td>
@@ -2009,9 +1946,16 @@ const PRS = [
     btns.forEach(x => x.classList.remove('active'));
     b.classList.add('active');
     activeFilter = b.dataset.filter;
+    showAll = false;
     render();
   }));
-  searchEl.addEventListener('input', render);
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      showAll = !showAll;
+      render();
+    });
+  }
+  searchEl.addEventListener('input', () => { showAll = false; render(); });
   render();
 })();
 
