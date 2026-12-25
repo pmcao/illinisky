@@ -2102,7 +2102,7 @@ const PRS = [
   btn.after.addEventListener("click", () => { stop(); paint("after"); });
   btn.play.addEventListener("click", () => { if (timer) { stop(); paint(phase); } else play(); });
   pick(cur);
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) play();
+  play();
 })();
 </script>
 </body>
