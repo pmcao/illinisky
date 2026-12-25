@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://pcao3.web.engr.illinois.edu/research/illinisky/"><img src="assets/illinisky_cover.svg" alt="IlliniSky animated banner: Kepler, Roman, TESS, and Vera C. Rubin Observatory streaming through AI agents into the IlliniSky Multi-Agent Harness"></a>
+  <a href="https://illinisky.web.illinois.edu/"><img src="assets/illinisky_cover.svg" alt="IlliniSky animated banner: Kepler, Roman, TESS, and Vera C. Rubin Observatory streaming through AI agents into the IlliniSky Multi-Agent Harness"></a>
 </p>
 
 <h1 align="center">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://pcao3.web.engr.illinois.edu/research/illinisky/">Technical Blog</a> ·
+  <a href="https://illinisky.web.illinois.edu/">Technical Blog</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#december-11-2026-evaluation">Dec 11 Results</a> ·
   <a href="#certified-wis-tns-discoveries">WIS-TNS Discoveries</a> ·
@@ -31,7 +31,7 @@
 
 Motivated by the fresh Nancy Grace Roman Space Telescope commissioning release, we evaluated IlliniSky during a **5 h 48 min** window on **December 11, 2026 UTC** (`18:07Z`–`23:55Z`). Across that run, the harness merged **21 PRs** (`#406`–`#551`) across **18 public SkyDex pages**, logged **3 same-day public follow-up or correction PRs** (`#441`, `#451`, `#453`), and subsequently yielded **4 certified IAU Transient Name Server (WIS-TNS) discoveries** (`AT 2026anms`, `AT 2026anyi`, `AT 2026anyj`, `AT 2026anym`).
 
-**[Read the Technical Blog (illinois.edu)](https://pcao3.web.engr.illinois.edu/research/illinisky/)** · **[Read the Preprint PDF (6 pages, AAS Journals v7)](paper/IlliniSky_Dec11_2026_preprint.pdf)** · **[Download Release v2026.12.23](https://github.com/pmcao/illini-sky/releases/latest)**
+**[Read the Technical Blog (illinois.edu)](https://illinisky.web.illinois.edu/)** · **[Read the Preprint PDF (6 pages, AAS Journals v7)](paper/IlliniSky_Dec11_2026_preprint.pdf)** · **[Download Release v2026.12.23](https://github.com/pmcao/illini-sky/releases/latest)**
 
 [![IlliniSky overview: PR #540 LMC period-magnitude diagram, Roman F146 cutouts, shallow-eclipse localization, and five-layer discovery architecture](assets/fig1_overview.png)](paper/figures/fig1_architecture.pdf)
 
