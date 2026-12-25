@@ -348,14 +348,36 @@ pre code { background: transparent; border: 0; padding: 0; }
 @media (max-width: 720px) {
   .cover-links .agent-label-group { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .cover-stage .scope-kepler,
-  .cover-stage .scope-roman,
-  .cover-stage .scope-tess,
-  .cover-links .beam-flow,
-  .cover-links .agent-ring,
-  .cover-links .ground-ring,
-  .cover-links .hub-led { animation: none; }
+.cover-links .pkt-beam {
+  offset-rotate: 0deg;
+  animation: illiniPktTravel 2.8s linear infinite;
+}
+.cover-links .pkt-kepler {
+  offset-path: path("M 158 148 C 228 256, 420 278, 602 294");
+  animation-duration: 3.0s;
+}
+.cover-links .pkt-kepler.p2 { animation-delay: 1.5s; }
+.cover-links .pkt-roman {
+  offset-path: path("M 518 152 C 554 222, 636 246, 694 268");
+  animation-duration: 2.3s;
+}
+.cover-links .pkt-roman.p2 { animation-delay: 1.15s; }
+.cover-links .pkt-tess {
+  offset-path: path("M 878 122 C 856 196, 788 238, 742 268");
+  animation-duration: 2.5s;
+  animation-delay: 0.35s;
+}
+.cover-links .pkt-rubin {
+  offset-path: path("M 1178 182 C 1085 248, 955 274, 838 294");
+  animation-duration: 2.7s;
+  animation-delay: 0.2s;
+}
+.cover-links .pkt-rubin.p2 { animation-delay: 1.55s; }
+@keyframes illiniPktTravel {
+  0%   { offset-distance: 0%; opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
 }
 .carina-cover figcaption {
   position: absolute;
@@ -1301,29 +1323,15 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <use href="#pathTess"   class="beam-flow"      stroke="#FCD34D" stroke-width="2.1" filter="url(#linkGlow)"/>
       <use href="#pathRubin"  class="beam-flow fast" stroke="#6EE7B7" stroke-width="2.2" filter="url(#linkGlow)"/>
 
-      <!-- Moving telemetry / alert packets from all 4 observatories -->
+      <!-- Moving telemetry / alert packets from all 4 observatories (pure CSS offset-path for Windows Chrome autoplay) -->
       <g filter="url(#linkGlow)">
-        <circle r="4.0" fill="#7DD3FC">
-          <animateMotion dur="3.0s" repeatCount="indefinite"><mpath href="#pathKepler"/></animateMotion>
-        </circle>
-        <circle r="3.0" fill="#E0F2FE">
-          <animateMotion dur="3.0s" begin="1.5s" repeatCount="indefinite"><mpath href="#pathKepler"/></animateMotion>
-        </circle>
-        <circle r="4.3" fill="#FF6B35">
-          <animateMotion dur="2.3s" repeatCount="indefinite"><mpath href="#pathRoman"/></animateMotion>
-        </circle>
-        <circle r="3.1" fill="#FFF7ED">
-          <animateMotion dur="2.3s" begin="1.15s" repeatCount="indefinite"><mpath href="#pathRoman"/></animateMotion>
-        </circle>
-        <circle r="3.6" fill="#FCD34D">
-          <animateMotion dur="2.5s" begin="0.35s" repeatCount="indefinite"><mpath href="#pathTess"/></animateMotion>
-        </circle>
-        <circle r="4.0" fill="#34D399">
-          <animateMotion dur="2.7s" begin="0.2s" repeatCount="indefinite"><mpath href="#pathRubin"/></animateMotion>
-        </circle>
-        <circle r="3.0" fill="#ECFDF5">
-          <animateMotion dur="2.7s" begin="1.55s" repeatCount="indefinite"><mpath href="#pathRubin"/></animateMotion>
-        </circle>
+        <circle class="pkt-beam pkt-kepler" cx="0" cy="0" r="4.2" fill="#7DD3FC"/>
+        <circle class="pkt-beam pkt-kepler p2" cx="0" cy="0" r="3.2" fill="#E0F2FE"/>
+        <circle class="pkt-beam pkt-roman" cx="0" cy="0" r="4.4" fill="#FF6B35"/>
+        <circle class="pkt-beam pkt-roman p2" cx="0" cy="0" r="3.2" fill="#FFF7ED"/>
+        <circle class="pkt-beam pkt-tess" cx="0" cy="0" r="3.8" fill="#FCD34D"/>
+        <circle class="pkt-beam pkt-rubin" cx="0" cy="0" r="4.2" fill="#34D399"/>
+        <circle class="pkt-beam pkt-rubin p2" cx="0" cy="0" r="3.2" fill="#ECFDF5"/>
       </g>
 
       <!-- Source beacons anchored directly on Kepler, Roman, TESS, and Rubin -->
@@ -1451,8 +1459,8 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <p><strong>IlliniSky</strong> addresses that gap by treating scientific discovery as an adversarially audited pipeline rather than an unconstrained LLM loop. Heavy cutout extraction, aperture/PSF photometry, and period searches run on a shared batch compute node with single-threaded scheduling, while lightweight external queries&mdash;against transient mirrors, Rubin alert feeds, Gaia, and infrared baselines&mdash;pass through a separate local sky validation gate. No agent holds unilateral merge authority: every candidate finding, null third-epoch search, and catalog correction is committed as an explicit pull request and reviewed by a human before it appears on <a href="https://skydex.org/" target="_blank" rel="noopener">SkyDex</a>.</p>
 
       <figure>
-        <a href="assets/illinisky_3d_layers.svg?v=7" target="_blank" rel="noopener" title="Open full-size 3D layer stack SVG">
-          <img src="assets/illinisky_3d_layers.svg?v=7" width="900" height="562" loading="lazy" alt="Isometric 3D five-layer physics-style heterostructure diagram showing candidate signals propagating upward from Data Sources (Layer 1) through Compute & Sky Validation Gate (Layer 2), Six Deterministic Go/No-Go Checks (Layer 3), Versioned PR Ledger (Layer 4), and Human Merge Review (Layer 5).">
+        <a href="assets/illinisky_3d_layers.svg?v=8" target="_blank" rel="noopener" title="Open full-size 3D layer stack SVG">
+          <img src="assets/illinisky_3d_layers.svg?v=8" width="900" height="562" loading="eager" alt="Isometric 3D five-layer physics-style heterostructure diagram showing candidate signals propagating upward from Data Sources (Layer 1) through Compute & Sky Validation Gate (Layer 2), Six Deterministic Go/No-Go Checks (Layer 3), Versioned PR Ledger (Layer 4), and Human Merge Review (Layer 5).">
         </a>
         <figcaption><b>Five-layer verification heterostructure.</b> Raw survey streams enter at the bottom substrate (Layer&nbsp;1), separate across batch compute and the local sky validation gate (Layer&nbsp;2), pass through six internal deterministic Go/No-Go apertures that deflect artifacts (Layer&nbsp;3), record findings and same-day corrections in an append-only PR ledger with feedback to Layer&nbsp;3 (Layer&nbsp;4), and clear human merge review (Layer&nbsp;5) before WIS-TNS reporting.</figcaption>
       </figure>
