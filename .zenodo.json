@@ -34,7 +34,7 @@
     },
     {
       "relation": "isSupplementedBy",
-      "identifier": "https://github.com/pmcao/illini-sky",
+      "identifier": "https://github.com/pmcao/illinisky",
       "scheme": "url"
     },
     {

@@ -1587,7 +1587,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     </figure>
 
     <h2 id="ledger">Interactive December 11 PR ledger</h2>
-    <p>Filter or search all 21 merged SkyDex PRs (<code>#406</code>&ndash;<code>#551</code>) from the December&nbsp;11, 2026 UTC evaluation window. Every row links directly to its live public SkyDex page and matches <a href="https://github.com/pmcao/illini-sky/blob/main/data/dec11_21prs_ledger.csv" target="_blank" rel="noopener"><code>data/dec11_21prs_ledger.csv</code></a>.</p>
+    <p>Filter or search all 21 merged SkyDex PRs (<code>#406</code>&ndash;<code>#551</code>) from the December&nbsp;11, 2026 UTC evaluation window. Every row links directly to its live public SkyDex page and matches <a href="https://github.com/pmcao/illinisky/blob/main/data/dec11_21prs_ledger.csv" target="_blank" rel="noopener"><code>data/dec11_21prs_ledger.csv</code></a>.</p>
 
     <div class="ledger-shell" aria-label="Interactive December 11 PR ledger">
       <div class="ledger-toolbar">
@@ -1662,7 +1662,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     <p>Three explicit limitations bound the December&nbsp;11 study. First, the evaluation spans a single <code>5&nbsp;h&nbsp;48&nbsp;min</code> UTC window without multi-week drift estimates. Second, the 18 new findings&mdash;including the 16,978 LMC variables and the nine transients&mdash;remain photometric or astrometric candidates without spectroscopic confirmation (four were subsequently certified on WIS-TNS). Third, the summary count of PR&nbsp;#502 differs from its page title (27 vs.&nbsp;29 planets), and PR&nbsp;#540 updated its pixel-localization criterion after cutout inspection; both disclosures are preserved alongside the prior counts.</p>
 
     <div class="verification-note" id="reproduce">
-      <p><em>Note on artifacts and reproducibility.</em> The companion repository (<a href="https://github.com/pmcao/illini-sky" target="_blank" rel="noopener"><code>github.com/pmcao/illini-sky</code></a>, release <a href="https://github.com/pmcao/illini-sky/releases/tag/v2026.12.23" target="_blank" rel="noopener"><code>v2026.12.23</code></a>) ships the frozen 6-page AAS Journals v7 preprint PDF (SHA-256 <code>d72ac63d4d9ff4ee...</code>), complete LaTeX source, curated December&nbsp;11 CSV/JSON datasets, Roman F146 cutout assets, and portable Python scripts that reproduce Figures&nbsp;1&ndash;4, <code>numbers.tex</code>, and <code>dec11_21prs_stats.json</code> cleanly into <code>build/</code> without modifying frozen paper files. Internal vetting check thresholds remain private as stated in Section&nbsp;2 of the manuscript.</p>
+      <p><em>Note on artifacts and reproducibility.</em> The companion repository (<a href="https://github.com/pmcao/illinisky" target="_blank" rel="noopener"><code>github.com/pmcao/illinisky</code></a>, release <a href="https://github.com/pmcao/illinisky/releases/tag/v2026.12.23" target="_blank" rel="noopener"><code>v2026.12.23</code></a>) ships the frozen 6-page AAS Journals v7 preprint PDF (SHA-256 <code>d72ac63d4d9ff4ee...</code>), complete LaTeX source, curated December&nbsp;11 CSV/JSON datasets, Roman F146 cutout assets, and portable Python scripts that reproduce Figures&nbsp;1&ndash;4, <code>numbers.tex</code>, and <code>dec11_21prs_stats.json</code> cleanly into <code>build/</code> without modifying frozen paper files. Internal vetting check thresholds remain private as stated in Section&nbsp;2 of the manuscript.</p>
       <details class="verify-details">
         <summary>Reproduce figures, summary tables, and SHA-256 checksums locally</summary>
         <div class="verify-inline">
@@ -1670,11 +1670,11 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
             <span class="verify-bar-label">Reproducibility Commands &middot; Python 3.10+</span>
             <div class="verify-actions">
               <button type="button" class="copy-btn" id="copy-repro">Copy Commands</button>
-              <a class="verify-mini-link" href="https://github.com/pmcao/illini-sky" target="_blank" rel="noopener">GitHub Repo &nearr;</a>
+              <a class="verify-mini-link" href="https://github.com/pmcao/illinisky" target="_blank" rel="noopener">GitHub Repo &nearr;</a>
             </div>
           </div>
-          <pre class="verify-pre" id="repro-cmds">git clone https://github.com/pmcao/illini-sky.git
-cd illini-sky
+          <pre class="verify-pre" id="repro-cmds">git clone https://github.com/pmcao/illinisky.git
+cd illinisky
 
 # Verify SHA-256 checksums of frozen preprint PDF and curated datasets
 sha256sum -c SHA256SUMS.txt
@@ -1693,8 +1693,8 @@ python scripts/reproduce_all.py</pre>
         <h3>Publications and Resources</h3>
         <ul class="boiler-list">
           <li><b>Preprint PDF (2026-12-23):</b> <a href="IlliniSky_Dec11_2026_preprint.pdf"><i>IlliniSky: Astronomical Discovery through an Adversarially Vetted Multi-Agent Harness</i></a> (6 pages, AAS Journals v7 / <code>aastex701</code>)</li>
-          <li><b>DOI &amp; Archive:</b> Figshare <a href="https://doi.org/10.6084/m9.figshare.35481283" target="_blank" rel="noopener"><code>10.6084/m9.figshare.35481283</code></a> &middot; GitHub Release <a href="https://github.com/pmcao/illini-sky/releases/tag/v2026.12.23" target="_blank" rel="noopener"><code>v2026.12.23</code></a></li>
-          <li><b>Code &amp; Datasets:</b> <a href="https://github.com/pmcao/illini-sky" target="_blank" rel="noopener">github.com/pmcao/illini-sky</a> &middot; <a href="https://skydex.org/" target="_blank" rel="noopener">Public SkyDex Ledger (18 pages)</a></li>
+          <li><b>DOI &amp; Archive:</b> Figshare <a href="https://doi.org/10.6084/m9.figshare.35481283" target="_blank" rel="noopener"><code>10.6084/m9.figshare.35481283</code></a> &middot; GitHub Release <a href="https://github.com/pmcao/illinisky/releases/tag/v2026.12.23" target="_blank" rel="noopener"><code>v2026.12.23</code></a></li>
+          <li><b>Code &amp; Datasets:</b> <a href="https://github.com/pmcao/illinisky" target="_blank" rel="noopener">github.com/pmcao/illinisky</a> &middot; <a href="https://skydex.org/" target="_blank" rel="noopener">Public SkyDex Ledger (18 pages)</a></li>
           <li><b>Companion Illinois Project:</b> <a href="https://saariproject.web.illinois.edu/" target="_blank" rel="noopener">Saari&rsquo;s Four-Body Conjecture in Lean&nbsp;4</a> <a class="cite-ref" href="#ref-14">[14]</a></li>
         </ul>
 
@@ -1712,7 +1712,7 @@ python scripts/reproduce_all.py</pre>
   year         = {2026},
   month        = dec,
   doi          = {10.6084/m9.figshare.35481283},
-  url          = {https://github.com/pmcao/illini-sky},
+  url          = {https://github.com/pmcao/illinisky},
   note         = {Equal contribution. Preprint released 2026-12-23.}
 }</pre>
         </div>
@@ -1736,7 +1736,7 @@ python scripts/reproduce_all.py</pre>
 
     <h2 id="references">References</h2>
     <ol class="ieee-refs">
-      <li id="ref-1"><span class="rnum">[1]</span><span><a href="https://ayanmitra.com/" target="_blank" rel="noopener">A. Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">P. M. Cao</a>, &ldquo;IlliniSky: Astronomical Discovery through an Adversarially Vetted Multi-Agent Harness,&rdquo; Preprint, Dec.&nbsp;23, 2026, doi: <a href="https://doi.org/10.6084/m9.figshare.35481283" target="_blank" rel="noopener">10.6084/m9.figshare.35481283</a>. Repository: <a href="https://github.com/pmcao/illini-sky" target="_blank" rel="noopener">github.com/pmcao/illini-sky</a>.</span></li>
+      <li id="ref-1"><span class="rnum">[1]</span><span><a href="https://ayanmitra.com/" target="_blank" rel="noopener">A. Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">P. M. Cao</a>, &ldquo;IlliniSky: Astronomical Discovery through an Adversarially Vetted Multi-Agent Harness,&rdquo; Preprint, Dec.&nbsp;23, 2026, doi: <a href="https://doi.org/10.6084/m9.figshare.35481283" target="_blank" rel="noopener">10.6084/m9.figshare.35481283</a>. Repository: <a href="https://github.com/pmcao/illinisky" target="_blank" rel="noopener">github.com/pmcao/illinisky</a>.</span></li>
       <li id="ref-2"><span class="rnum">[2]</span><span>D. Spergel <i>et al.</i>, &ldquo;Wide-Field InfrarRed Survey Telescope&ndash;Astrophysics Focused Telescope Assets (WFIRST-AFTA) 2015 Report,&rdquo; <i>arXiv e-prints</i>, 2015, <a href="https://arxiv.org/abs/1503.03757" target="_blank" rel="noopener">arXiv:1503.03757</a>.</span></li>
       <li id="ref-3"><span class="rnum">[3]</span><span>&Zcaron;. Ivezi&cacute; <i>et al.</i>, &ldquo;LSST: From Science Drivers to Reference Design and Anticipated Data Products,&rdquo; <i>Astrophys. J.</i>, vol.&nbsp;873, no.&nbsp;2, p.&nbsp;111, 2019, doi: <a href="https://doi.org/10.3847/1538-4357/ab042c" target="_blank" rel="noopener">10.3847/1538-4357/ab042c</a>.</span></li>
       <li id="ref-4"><span class="rnum">[4]</span><span>Gaia Collaboration (A. Vallenari <i>et al.</i>), &ldquo;Gaia Data Release 3: Summary of the content and survey properties,&rdquo; <i>Astron. Astrophys.</i>, vol.&nbsp;674, p.&nbsp;A1, 2023, doi: <a href="https://doi.org/10.1051/0004-6361/202243940" target="_blank" rel="noopener">10.1051/0004-6361/202243940</a>.</span></li>
@@ -1762,8 +1762,8 @@ python scripts/reproduce_all.py</pre>
       <a href="IlliniSky_Dec11_2026_preprint.pdf">Preprint PDF (6 pages, AAS v7)</a>
       <a href="https://doi.org/10.6084/m9.figshare.35481283" target="_blank" rel="noopener">Figshare DOI (10.6084/m9.figshare.35481283)</a>
     </div>
-    <a href="https://github.com/pmcao/illini-sky" target="_blank" rel="noopener">GitHub Repository (pmcao/illini-sky)</a>
-    <a href="https://github.com/pmcao/illini-sky/releases/tag/v2026.12.23" target="_blank" rel="noopener">Release Bundle v2026.12.23</a>
+    <a href="https://github.com/pmcao/illinisky" target="_blank" rel="noopener">GitHub Repository (pmcao/illinisky)</a>
+    <a href="https://github.com/pmcao/illinisky/releases/tag/v2026.12.23" target="_blank" rel="noopener">Release Bundle v2026.12.23</a>
     <a href="#skydex-gallery">SkyDex Cutout &amp; Plot Gallery</a>
     <a href="#ledger">Interactive Dec 11 PR Ledger</a>
     <a href="https://skydex.org/roman-lmc-short-period-variable-candidates" target="_blank" rel="noopener">PR #540 LMC Catalog on SkyDex</a>
@@ -1790,7 +1790,7 @@ python scripts/reproduce_all.py</pre>
   <ul>
     <li><strong>Release date:</strong> <time datetime="2026-12-23">December 23, 2026</time></li>
     <li><strong>Last updated:</strong> <time datetime="2026-12-24">December 24, 2026</time></li>
-    <li><strong>DOI:</strong> <a href="https://doi.org/10.6084/m9.figshare.35481283" target="_blank" rel="noopener">10.6084/m9.figshare.35481283</a> &middot; <a href="https://github.com/pmcao/illini-sky/releases/tag/v2026.12.23" target="_blank" rel="noopener">v2026.12.23</a></li>
+    <li><strong>DOI:</strong> <a href="https://doi.org/10.6084/m9.figshare.35481283" target="_blank" rel="noopener">10.6084/m9.figshare.35481283</a> &middot; <a href="https://github.com/pmcao/illinisky/releases/tag/v2026.12.23" target="_blank" rel="noopener">v2026.12.23</a></li>
   </ul>
 </div>
 
@@ -1828,7 +1828,7 @@ python scripts/reproduce_all.py</pre>
     <div class="footer-col">
       <h3>Authors &amp; Resources</h3>
       <ul>
-        <li><a href="https://github.com/pmcao/illini-sky" target="_blank" rel="noopener">GitHub Repository (pmcao/illini-sky)</a></li>
+        <li><a href="https://github.com/pmcao/illinisky" target="_blank" rel="noopener">GitHub Repository (pmcao/illinisky)</a></li>
         <li><a href="IlliniSky_Dec11_2026_preprint.pdf">Preprint PDF (6 pages)</a></li>
         <li><a href="https://skydex.org/" target="_blank" rel="noopener">SkyDex Public Ledger</a></li>
         <li><a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra (Website)</a></li>

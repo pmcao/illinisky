@@ -3,8 +3,8 @@ title: "IlliniSky: Astronomical Discovery through an Adversarially Vetted Multi-
 message: "If you use IlliniSky, its December 11, 2026 PR-ledger snapshot, or its figures, please cite this work."
 type: dataset
 doi: "10.6084/m9.figshare.35481283"
-repository-code: "https://github.com/pmcao/illini-sky"
-url: "https://github.com/pmcao/illini-sky"
+repository-code: "https://github.com/pmcao/illinisky"
+url: "https://github.com/pmcao/illinisky"
 authors:
   - family-names: Mitra
     given-names: Ayan
