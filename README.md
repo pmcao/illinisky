@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/pmcao/illinisky/releases/latest"><img src="https://img.shields.io/badge/release-v2026.12.23-034E7B?logo=github" alt="Release v2026.12.23"></a>
   <a href="https://doi.org/10.6084/m9.figshare.35481283"><img src="https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35481283-00629B" alt="Figshare DOI"></a>
-  <a href="paper/IlliniSky_Dec11_2026_preprint.pdf"><img src="https://img.shields.io/badge/preprint-AAS%20v7%20(6%20pp.)-E84A27" alt="Preprint PDF"></a>
+  <a href="paper/IlliniSky_Dec11_2026_preprint.pdf"><img src="https://img.shields.io/badge/preprint-AAS%20v7%20(7%20pp.)-E84A27" alt="Preprint PDF"></a>
   <a href="https://skydex.org/"><img src="https://img.shields.io/badge/SkyDex-21%20PRs%20%7C%2018%20pages-13294B" alt="SkyDex Ledger"></a>
   <a href="#certified-wis-tns-discoveries"><img src="https://img.shields.io/badge/WIS--TNS-4%20certified%20transients-2E7D32" alt="WIS-TNS Discoveries"></a>
 </p>
@@ -31,7 +31,9 @@
 
 Motivated by the fresh Nancy Grace Roman Space Telescope commissioning release, we evaluated IlliniSky during a **5 h 48 min** window on **December 11, 2026 UTC** (`18:07Z`–`23:55Z`). Across that run, the harness merged **21 PRs** (`#406`–`#551`) across **18 public SkyDex pages**, logged **3 same-day public follow-up or correction PRs** (`#441`, `#451`, `#453`), and subsequently yielded **4 certified IAU Transient Name Server (WIS-TNS) discoveries** (`AT 2026anms`, `AT 2026anyi`, `AT 2026anyj`, `AT 2026anym`).
 
-**[Read the Technical Blog (illinois.edu)](https://illinisky.web.illinois.edu/)** · **[Read the Preprint PDF (6 pages, AAS Journals v7)](paper/IlliniSky_Dec11_2026_preprint.pdf)** · **[Download Release v2026.12.23](https://github.com/pmcao/illinisky/releases/latest)**
+The December 27 revision adds a separate search of the PFAC Deep Field with the Roman Space Telescope. IlliniSky reported [SN 2026anng](https://www.wis-tns.org/object/2026anng/discovery-cert) and [SN 2026anne](https://www.wis-tns.org/object/2026anne/discovery-cert) on December 16. [R. Tata](https://www.wis-tns.org/object/2026anng/classification-cert) and [Ayan Mitra](https://www.wis-tns.org/object/2026anne/classification-cert) classified them as Type Ia at redshifts 0.577 and 0.49, respectively. [View the poster](website/supernovae/IlliniSky-PFAC.png) or [inspect the images and spectra in Figure 5](paper/figures/fig5_pfac.pdf).
+
+**[Read the Technical Blog (illinois.edu)](https://illinisky.web.illinois.edu/)** · **[Read the Preprint PDF (7 pages, AAS Journals v7)](paper/IlliniSky_Dec11_2026_preprint.pdf)** · **[Download Release v2026.12.23](https://github.com/pmcao/illinisky/releases/latest)**
 
 [![IlliniSky overview: PR #540 LMC period-magnitude diagram, Roman F146 cutouts, shallow-eclipse localization, and five-layer discovery architecture](assets/fig1_overview.png)](paper/figures/fig1_architecture.pdf)
 
@@ -150,20 +152,19 @@ source .venv/bin/activate
 pip install -r scripts/requirements.txt
 ```
 
-Reproduce Figures 1 (top panel), 2, 3, and 4, `numbers.tex`, and `dec11_21prs_stats.json` into `build/` without modifying the frozen `paper/` artifacts:
+Reproduce Figures 1 (top panel) through 5, `numbers.tex`, and `dec11_21prs_stats.json` into `build/` without modifying the checked-in `paper/` artifacts:
 
 ```bash
 python scripts/reproduce_all.py
 ```
 
-Compile the frozen AAS Journals v7 manuscript from LaTeX source (requires TeX Live `pdflatex` + `bibtex`, or `tectonic`):
+See the [PFAC data notes](data/pfac/README.md) for the image processing and original spectra. Compile the revised AAS Journals v7 manuscript with latexmk, pdfLaTeX and BibTeX.
 
 ```bash
-cd paper
-pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+(cd paper && latexmk -pdf -synctex=1 -outdir=../build/latex main.tex)
 ```
 
-Verify SHA-256 checksums of the frozen release artifacts:
+Verify SHA-256 checksums of the checked-in artifacts.
 
 ```bash
 sha256sum -c SHA256SUMS.txt
@@ -182,11 +183,12 @@ illinisky/
 │   ├── fig1_overview.png
 │   ├── fig2_dec11_timeline.png
 │   ├── fig3_vetting_controls.png
-│   └── fig4_lmc_four_cutouts.png
+│   ├── fig4_lmc_four_cutouts.png
+│   └── fig5_pfac.png
 ├── paper/
-│   ├── IlliniSky_Dec11_2026_preprint.pdf   # Frozen 2026-12-23 preprint PDF (6 pp.)
-│   ├── main.tex                            # Frozen AAS Journals v7 LaTeX source
-│   ├── refs.bib                            # Verified 14-entry BibTeX bibliography
+│   ├── IlliniSky_Dec11_2026_preprint.pdf   # Revised 2026-12-27 preprint PDF (7 pp.)
+│   ├── main.tex                            # AAS Journals v7 LaTeX source
+│   ├── refs.bib                            # BibTeX bibliography
 │   ├── numbers.tex                         # LaTeX count and Wilson CI macros
 │   ├── aastex701.cls, aasjournalv7.bst     # AAS Journals v7 class and style
 │   └── figures/                            # Publication vector PDFs + TikZ architecture source
@@ -198,12 +200,14 @@ illinisky/
 │   ├── pr540_lmc_classes_controls.csv      # PR #540 LMC classes and audit controls (Table 3)
 │   ├── pr540_lmc_period_mag_sample.csv     # PR #540 period-magnitude scatter data (2,799 rows)
 │   ├── pr540_plot_series.json              # Source JSON backing Figure 1(a)
+│   ├── pfac/                               # F129 images, manifest and WIS-TNS spectra
 │   └── lmc_cutouts4/                       # Highlighted star metadata and F146 .webp cutouts
 ├── scripts/
 │   ├── requirements.txt                    # Python dependencies
 │   ├── reproduce_all.py                    # Run all figure/table reproduction scripts
 │   ├── build_dec11_21prs.py                # Reproduces Figures 2 & 3, numbers.tex, and stats JSON
 │   ├── make_fig1_top_panel.py              # Reproduces Figure 1 top panel (PR #540 LMC overview)
+│   ├── make_fig5_pfac.py                   # Reproduces Figure 5, poster and gallery frames
 │   └── make_fig4_four_cutouts.py           # Reproduces Figure 4 (four F146 cutouts)
 ├── CITATION.cff
 ├── .zenodo.json
@@ -239,7 +243,7 @@ Mitra, Ayan, and Phuong M. Cao. "*IlliniSky: Astronomical Discovery through an A
 
 ### Acknowledgments
 
-We used NCSA's Lumen system to partially validate these findings. We thank Anna Cao and Alex Cao for specifying target subsets (metallic asteroids, binary black holes, red stars, and dwarf planets) used as search seeds for subsequent WIS-TNS discoveries and for visually inspecting candidates. We acknowledge public data from NASA's Nancy Grace Roman Space Telescope (MAST/STScI), *Kepler*, TESS, Vera C. Rubin Observatory, WIS-TNS, and ESA *Gaia*.
+We used NCSA's Lumen system to partially validate these findings. We thank the volunteers who suggested search targets and inspected candidate images. We acknowledge public data from NASA's Nancy Grace Roman Space Telescope (MAST/STScI), *Kepler*, TESS, Vera C. Rubin Observatory, WIS-TNS, and ESA *Gaia*.
 
 ### Image credits
 

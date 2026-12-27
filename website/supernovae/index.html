@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Type Ia supernovae | Roman Space Telescope | IlliniSky</title>
+  <meta name="description" content="Follow SN 2026anng and SN 2026anne through three epochs of Roman Space Telescope infrared imaging and the prism spectra that revealed their type.">
+  <meta property="og:image" content="https://illinisky.web.illinois.edu/supernovae/IlliniSky-PFAC.png">
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="stylesheet" href="../fonts/stylesheet.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../index.html"><img width="29" height="29" src="../assets/logo.png" alt="">IlliniSky</a>
+      <a href="#reports">Reports</a>
+      <a href="../IlliniSky_Dec11_2026_preprint.pdf#page=6">Paper</a>
+      <a class="download" href="IlliniSky-PFAC.png" download><span>Download </span>Image
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="mission">Roman Space Telescope <span>Wide Field Instrument</span></p>
+      <h1>Type Ia supernovae in the PFAC Deep Field</h1>
+      <p class="credit">Discovered by Ayan Mitra and Phuong Cao with IlliniSky</p>
+    </div>
+    <section class="viewer" aria-label="Roman Space Telescope observations" aria-roledescription="carousel">
+      <div class="fields">
+        <figure>
+          <figcaption>SN 2026anng <span>z = 0.577</span></figcaption>
+          <div class="pair">
+            <a class="field" href="2026anng-field.png">
+              <img width="400" height="400" src="2026anng-field.png" alt="October field around SN 2026anng. The white square marks the six arcseconds shown enlarged.">
+            </a>
+            <a class="frame" href="2026anng-dec.png" data-name="2026anng">
+              <img width="600" height="600" src="2026anng-dec.png" alt="SN 2026anng on December 1, above a bright galaxy.">
+              <span class="marks" aria-hidden="true"></span><span class="scale" aria-hidden="true">1″</span>
+            </a>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>SN 2026anne <span>z = 0.49</span></figcaption>
+          <div class="pair">
+            <a class="field" href="2026anne-field.png">
+              <img width="400" height="400" src="2026anne-field.png" alt="October field around SN 2026anne. The white square marks the six arcseconds shown enlarged.">
+            </a>
+            <a class="frame" href="2026anne-dec.png" data-name="2026anne">
+              <img width="600" height="600" src="2026anne-dec.png" alt="SN 2026anne on December 1, close to the galaxy center.">
+              <span class="marks" aria-hidden="true"></span><span class="scale" aria-hidden="true">1″</span>
+            </a>
+          </div>
+        </figure>
+      </div>
+      <div class="transport" hidden>
+        <div class="controls">
+          <button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg><span>Play sequence</span></button>
+          <button id="prev" aria-label="Previous frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button id="next" aria-label="Next frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="steps" role="group" aria-label="Choose a frame">
+          <button data-frame="oct">Oct. 3 &amp; 7</button>
+          <button data-frame="nov">Nov. 6</button>
+          <button data-frame="dec" aria-pressed="true">Dec. 1</button>
+          <button data-frame="diff">Difference</button>
+          <button data-frame="prism">Spectra</button>
+        </div>
+      </div>
+      <div class="story">
+        <p id="caption" aria-live="polite" aria-atomic="true">
+          <strong id="epoch">December 1, 2026.</strong>
+          <span id="detail">SN 2026anng appears just above a bright galaxy. SN 2026anne lies close to the center of a fainter galaxy. The white marks bracket each supernova.</span>
+        </p>
+        <p id="key">October fields, 20″ across. Close-ups, 6″ across. North is up and east is left.</p>
+      </div>
+    </section>
+    <noscript><p><a href="IlliniSky-PFAC.png">View the full image sequence</a> or see Figure 5 in the paper for both spectra.</p></noscript>
+    <section id="reports">
+      <h2>Discovery and classification</h2>
+      <p>The IlliniSky team reported both discoveries to the IAU Transient Name Server on December 16, 2026 UTC.<sup><a href="#certificates" aria-label="Discovery certificates, footnote 1">1</a></sup> Each classification used six December 6 prism exposures totaling 4,195 seconds.</p>
+      <div class="reports">
+        <article>
+          <h3><a href="https://www.wis-tns.org/object/2026anng">SN 2026anng</a></h3>
+          <p class="coord">D84_003 &nbsp; / &nbsp; Roman J173547.35+730236.5</p>
+          <p>At 03:24:32 UTC on November 6, the excess above the October reference measured 26.03 AB mag in F129.</p>
+          <p>R. Tata of Ohio University independently classified this object on December 25. After subtracting an October 17 prism reference, Tata identified a dip near 968 nm. The reported redshift of 0.577 ± 0.005 depends on identifying a nearby galaxy’s emission line as hydrogen alpha.</p>
+          <div class="links">
+            <a href="https://www.wis-tns.org/object/2026anng/discovery-cert">Discovery #337210</a>
+            <a href="https://www.wis-tns.org/object/2026anng/classification-cert">Classification #25671</a>
+          </div>
+        </article>
+        <article>
+          <h3><a href="https://www.wis-tns.org/object/2026anne">SN 2026anne</a></h3>
+          <p class="coord">D84_001 &nbsp; / &nbsp; Roman J173757.65+730910.8</p>
+          <p>At 03:13:48 UTC on November 6, the excess above the October reference measured 25.22 AB mag in F129.</p>
+          <p>IlliniSky co-author Ayan Mitra identified a dip near 915 nm and reported the classification on December 27 UTC (December 26 in Illinois). The redshift of 0.49 ± 0.015 comes from the supernova template alone. The report notes a poor light-curve fit and an unexplained excess near 867 nm.</p>
+          <div class="links">
+            <a href="https://www.wis-tns.org/object/2026anne/discovery-cert">Discovery #337208</a>
+            <a href="https://www.wis-tns.org/object/2026anne/classification-cert">Classification #25688</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <details>
+      <summary>Image processing, measurements and credits</summary>
+      <p>IlliniSky aligned public F129 exposures from the Roman Space Telescope’s Wide Field Instrument in Program 01084 (PI Thomas Barclay, STScI/MAST) at the WIS-TNS coordinates. The October, November and December views combine 24, 12 and 2 exposures per object. The wider fields use the October exposures. The close-ups share one intensity scale. Brighter shades of cyan and white show stronger infrared emission in a single filter.</p>
+      <p>The discovery magnitudes in <a href="https://ui.adsabs.harvard.edu/abs/2026TNSTR5231....1C">report 2026-5231</a> use three exposures each. The difference view subtracts the October stack from December for display. Residuals near bright galaxies can come from changes in the telescope’s response.</p>
+      <p>Prism spectra from <a href="https://www.wis-tns.org/system/files/uploaded/None/tns_2026anng_2026-12-06_22-09-28_Roman_WFI_None.ascii">R. Tata</a> and <a href="https://www.wis-tns.org/system/files/uploaded/None/tns_2026anne_2026-12-06_23-23-16_Roman_WFI_None.txt">Ayan Mitra</a> via WIS-TNS. The plots show 780 to 1,300 nm in the observer’s frame. Flux density is in 10<sup>−18</sup> erg s<sup>−1</sup> cm<sup>−2</sup> Å<sup>−1</sup>. Shading shows one standard error. Orange lines mark the reported absorption features.</p>
+    </details>
+    <p class="footnote" id="certificates" role="doc-footnote"><sup>1</sup> See the WIS-TNS discovery certificates for <a href="https://www.wis-tns.org/object/2026anng/discovery-cert">SN 2026anng (#337210)</a> and <a href="https://www.wis-tns.org/object/2026anne/discovery-cert">SN 2026anne (#337208)</a>.</p>
+    <p class="footnote">Images from NASA’s Nancy Grace Roman Space Telescope, STScI/MAST. Image processing by IlliniSky.</p>
+  </main>
+  <footer class="wrap"><a href="../index.html#supernovae">Back to IlliniSky</a><span>University of Illinois Urbana-Champaign</span></footer>
+</body>
+</html>

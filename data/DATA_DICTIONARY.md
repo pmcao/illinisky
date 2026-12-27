@@ -1,6 +1,6 @@
 # Data Dictionary: IlliniSky December 11, 2026 UTC Release
 
-All files under `data/` correspond to the December 11, 2026 UTC evaluation window (18:07Z-23:55Z; 5 h 48 min; 21 merged SkyDex PRs `#406`-`#551` across 18 public SkyDex pages).
+The [PFAC images and spectra](pfac/README.md) support the December 27 revision and Figure 5. All other files under `data/` correspond to the December 11, 2026 UTC evaluation window (18:07Z-23:55Z; 5 h 48 min; 21 merged SkyDex PRs `#406`-`#551` across 18 public SkyDex pages).
 
 ## Top-level data files
 

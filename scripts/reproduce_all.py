@@ -21,6 +21,7 @@ def main() -> None:
         [sys.executable, str(REPO_ROOT / "scripts" / "build_dec11_21prs.py"), "--out-dir", str(out_dir)],
         [sys.executable, str(REPO_ROOT / "scripts" / "make_fig1_top_panel.py"), "--out-dir", str(fig_dir)],
         [sys.executable, str(REPO_ROOT / "scripts" / "make_fig4_four_cutouts.py"), "--out-dir", str(fig_dir)],
+        [sys.executable, str(REPO_ROOT / "scripts" / "make_fig5_pfac.py"), "--out-dir", str(fig_dir)],
     ]
     for cmd in cmds:
         print("+ " + " ".join(cmd))

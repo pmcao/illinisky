@@ -46,6 +46,7 @@
 
 \begin{abstract}
 Public space-telescope archives produce far more outliers than small teams can inspect by hand. We present IlliniSky, an adversarially vetted multi-agent harness built for live astronomical discovery. IlliniSky separates batch analysis from a local sky validation gate, runs deterministic checks, records each update in a public pull-request (PR) ledger, and requires human review before indicating a finding. Motivated by the fresh Roman data release, we evaluate IlliniSky on December 11, 2026 UTC (18:07Z--23:55Z, \NumWindow{}). Across that window, the harness merged \NumPrTotal{} PRs on \NumPages{} SkyDex pages from Roman WFI, Kepler and TESS, and external cross-check feeds. After December 11, these PRs yielded \textbf{four certified IAU Transient Name Server (WIS-TNS) discoveries}: two possible supernovae (\texttt{AT 2026anms} and \texttt{AT 2026anyi}) and two other transients (\texttt{AT 2026anyj} and \texttt{AT 2026anym}).
+In a separate December~16 submission, IlliniSky reported two Roman PFAC Deep Field discoveries. Using WFI prism spectra, R.~Tata independently classified SN~2026anng at $z=0.577$ and A.~Mitra classified SN~2026anne at $z=0.49$, both as Type~Ia supernovae.
 \end{abstract}
 
 \keywords{Astroinformatics (78) --- Astronomical methods (1043) --- Transient sources (1851) --- Variable stars (1761) --- Large Magellanic Cloud (903) --- Catalogs (205)}
@@ -56,7 +57,7 @@ Public space-telescope archives produce far more outliers than small teams can i
 
 Public releases from the Nancy Grace Roman Space Telescope \citep{Spergel2015}, the Vera C. Rubin Observatory \citep{Ivezic2019}, and ESA Gaia \citep{GaiaCollaboration2023} expose imaging and time-series archives at a scale beyond manual triage. Brokers such as ALeRCE \citep{Forster2021} score transient streams for ZTF \citep{Bellm2019} and Rubin. Unbrokered Roman WFI fields and multi-archive cross-matches still need direct pixel vetting, duplicate checks against the IAU Transient Name Server (WIS-TNS) \citep{GalYam2021}, and public correction logs.
 
-\begin{figure*}[t]
+\begin{figure*}[p]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_lmc_combined_top.pdf}\\[2pt]
   \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
@@ -66,7 +67,7 @@ Public releases from the Nancy Grace Roman Space Telescope \citep{Spergel2015}, 
 
 Large-language-model (LLM) agents automate hypothesis loops on closed benchmarks and laboratory APIs \citep{Boiko2023,MBran2024,Lu2024,Yamada2025,Gottweis2025}. Beyond closed benchmarks, AI-inspired scientific discovery has also addressed open mathematical physics, as in our computer-assisted proof of Saari's conjecture for four equal masses in the plane \citep{Mitra2026_Saari}. Live sky archives extend this approach to noisy observations and introduce four hazards that static benchmarks conceal. Detector artifacts can mimic transients, and single-epoch coincidences lack confirming baseline images. External alert mirrors also hold already catalogued objects, while uncoordinated agents can obscure updates or repeat refuted searches.
 
-\textit{This paper presents IlliniSky, an adversarially vetted multi-agent harness motivated by the Roman data release and evaluated on the December 11, 2026 UTC public discovery run.} IlliniSky ingests three public data streams and relies on cross-archive linking across \NumPrTotal{} merged PRs (\#406--\#551): 19 PRs pair Roman WFI with external cross-checks (R+X), one pairs Kepler/TESS with cross-checks (K+X, \#502), and one uses Kepler/TESS alone (K, \#509). We treat follow-up null checks and public corrections as first-class ledger outputs alongside a pixel-audited variable-star case study (PR~\#540), while reserving spectroscopic follow-up for future runs.
+\textit{This paper presents IlliniSky, an adversarially vetted multi-agent harness motivated by the Roman data release and evaluated on the December 11, 2026 UTC public discovery run.} IlliniSky ingests three public data streams and relies on cross-archive linking across \NumPrTotal{} merged PRs (\#406--\#551): 19 PRs pair Roman WFI with external cross-checks (R+X), one pairs Kepler/TESS with cross-checks (K+X, \#502), and one uses Kepler/TESS alone (K, \#509). The ledger includes null checks, public corrections, and a pixel audit of variable stars (PR~\#540). Section~\ref{sec:pfac} reports spectroscopy of two discoveries outside the evaluation window.
 
 \noindent\textbf{Contributions.} This work delivers a reproducible single-day discovery record and three concrete artifacts:
 \begin{itemize}[leftmargin=1.1em,itemsep=1.0pt,topsep=1.5pt]
@@ -223,21 +224,38 @@ Three adversarial controls bound candidate purity (Figure~\ref{fig:controls}b). 
 
 Third, a random pixel audit of \NumLmcPixN{} stars (Figure~\ref{fig:arch}, top panels b--c) confirmed \NumLmcPixEightPct{} (\NumLmcPixEight/\NumLmcPixN; CI \NumLmcPixEightCi) on-star under our revised pixel criterion versus \NumLmcPixSevenPct{} (\NumLmcPixSeven/\NumLmcPixN; CI \NumLmcPixSevenCi) under the prior criterion (\NumLmcStripOk{}/\NumLmcStripN{}, \NumLmcStripPct{} across the full field). PR~\#540 discloses that the final criterion was updated after inspecting pixel cutouts. A companion 42-star shallow-eclipse follow-up (Figure~\ref{fig:arch}, top panel d) localized \NumLmcEclLoc{} on-target, \NumLmcEclProb{} probably-on-target (\NumLmcEclOnPct{} combined, CI \NumLmcEclOnCi), \NumLmcEclAmb{} ambiguous, and \NumLmcEclInc{} inconclusive.
 
+\section{Two Type Ia Supernovae in the PFAC Deep Field}
+\label{sec:pfac}
+
+Using IlliniSky, Ayan Mitra and Phuong Cao discovered two supernovae in public F129 images from Roman Space Telescope Program~01084 (Figure~\ref{fig:pfac}). WIS-TNS received the discovery reports on December~16, 2026 UTC (batch~301369, \citealt{Cao2026PFAC}).\footnote{WIS-TNS discovery certificates for \href{https://www.wis-tns.org/object/2026anng/discovery-cert}{SN~2026anng (337210)} and \href{https://www.wis-tns.org/object/2026anne/discovery-cert}{SN~2026anne (337208)}.} Both objects fall outside the December~11 ledger.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig5_pfac.pdf}
+  \caption{Two PFAC supernovae brighten between the white marks in Roman WFI F129 images (2026, north up, east left, $6''$ per side). Each row shows the October reference, the November detection, and the December follow-up. All six images use the same nonlinear intensity scale. At right, the December~6 prism spectra show the reported Si~II absorption features (dashed lines). Shading gives the reported $1\sigma$ errors. Flux density is in $10^{-18}\,\mathrm{erg\,s^{-1}\,cm^{-2}\,\mathring{A}^{-1}}$. Spectra from \citet{Tata2026anng} and \citet{Mitra2026anne}, respectively.}
+  \label{fig:pfac}
+\end{figure*}
+
+The discovery reports give the F129 excess on November~6 relative to October~3 and~7. For SN~2026anng (D84\_003), it was $140.0\pm13.7$\,nJy (26.03~AB mag). For SN~2026anne (D84\_001), it was $296.4\pm16.2$\,nJy (25.22~AB mag). Each measurement combines three exposures. For display, we registered the images at the reported coordinates, kept unflagged pixels and those flagged only for a ramp jump, subtracted the local sky, and took the pixelwise median of 24, 12, and 2 exposures per object in October, November, and December, respectively. We smoothed each stack with a Gaussian of $\sigma=0.07''$.
+
+Each classification used six WFI prism exposures on December~6 totaling 4,195\,s per object. On December~25, \href{https://www.wis-tns.org/object/2026anng/classification-cert}{R.~Tata (Ohio University)} independently classified SN~2026anng after subtracting an October~17 prism reference \citep{Tata2026anng}. The Type~Ia template fit gave $z=0.576$. The reported $z=0.577\pm0.005$ assumes that a line in the nearby galaxy is H$\alpha$, possibly blended with [N~II].
+
+On December~27 UTC, IlliniSky co-author Ayan Mitra classified SN~2026anne as Type~Ia \citep{Mitra2026anne}. The spectrum gives a template redshift of $z=0.49\pm0.015$ without a host line. The report notes an unexplained excess near 867\,nm and a poor light-curve fit. These cases cannot establish a confirmation rate for the December~11 sample.
+
 \begingroup
 \renewcommand{\baselinestretch}{0.87}\selectfont
-\vspace{-6pt}
 \section{Limitations and Toward Verified Discovery}
 \label{sec:disc}
 
-This paper has presented an evaluation of IlliniSky, motivated by the Roman data release, on the December 11, 2026 UTC run, where the harness ingests three public data streams and relies on cross-archive linking across \NumPrTotal{} merged PRs (19 R+X, 1 K+X, and 1 K). The analysis found i) same-day public auditing in \NumPrAuditPct{} (\NumPrAudit{}/\NumPrTotal{}) of PRs; ii) \NumPrXcPct{} (\NumPrXc{}/\NumPrTotal{}) overlay use of external cross-checks through a local sky validation gate; and iii) \NumLmcPixEightPct{} (\NumLmcPixEight/\NumLmcPixN) on-star pixel purity across the \NumLmcUncat{} LMC candidates in PR~\#540, alongside a \NumLmcShufFp{}-vs.-\NumLmcShufReal{} null-control benchmark.
+Of the \NumPrTotal{} PRs merged on December~11, \NumPrAudit{} (\NumPrAuditPct{}) recorded same-day audits and \NumPrXc{} (\NumPrXcPct{}) used external cross-checks. In PR~\#540, the revised criterion localized \NumLmcPixEight{} of \NumLmcPixN{} sampled signals (\NumLmcPixEightPct{}) on the target star.
 
-Three limitations bound these findings. First, the December 11, 2026 UTC run spans a \NumWindow{} window without multi-week drift estimates. Second, the \NumPrNew{} findings (including the \NumLmcUncat{} LMC variables in PR~\#540 and the nine transients) remain photometric or astrometric candidates without spectra; as a subsequent outcome after December 11, these \NumPrTotal{} PRs resulted in four certified WIS-TNS objects, including two possible supernovae (\texttt{AT 2026anms} from PR~\#450 and \texttt{AT 2026anyi} from PR~\#542) and two other transients (\texttt{AT 2026anyj} from PR~\#517 and \texttt{AT 2026anym} from PR~\#543). Third, the summary count of PR~\#502 differs from its page title (27 vs.\ 29 planets), and the PR~\#540 pixel criterion was updated post-inspection (reported alongside the prior result). Future runs will apply this PR-ledger schema across multi-week windows, reconcile summary and title counts automatically, and add spectroscopic follow-up queues while keeping human merge review.
+Three limitations bound these findings. First, the December 11, 2026 UTC run spans a \NumWindow{} window without multi-week drift estimates. Second, the \NumPrNew{} December~11 findings (including the \NumLmcUncat{} LMC variables in PR~\#540 and the nine transients) had only photometric or astrometric evidence at the time of evaluation. Subsequent WIS-TNS reports certified four objects from that run, including two possible supernovae (\texttt{AT 2026anms} from PR~\#450 and \texttt{AT 2026anyi} from PR~\#542) and two other transients (\texttt{AT 2026anyj} from PR~\#517 and \texttt{AT 2026anym} from PR~\#543). Third, the summary count of PR~\#502 differs from its page title (27 vs.\ 29 planets), and the PR~\#540 pixel criterion was updated post-inspection (reported alongside the prior result). Future runs will apply this PR-ledger schema across multi-week windows, reconcile summary and title counts automatically, and track spectroscopic classifications in the ledger while keeping human merge review.
 
 \setlength{\parskip}{0pt}
 \vspace{-8pt}
 \section*{Data and Code Availability}
 {\raggedright
-Summary tables and figure data are available upon request from the authors. All 18 public SkyDex pages corresponding to PRs~\#406--\#551 resolve under \url{https://skydex.org/}, including PR~\#540 cutouts at \url{https://skydex.org/roman-lmc-short-period-variable-candidates}. Mission images in Figure~\ref{fig:arch} show the Nancy Grace Roman Space Telescope (NASA artist concept, via NSS) and the \textit{Kepler} and TESS space telescopes (NASA/Ames/MIT, via Planet Hunters).\par}
+Summary tables, the F129 detector samples and exposure list, the WIS-TNS spectra, and figure scripts are in the \href{https://github.com/pmcao/illinisky}{IlliniSky repository}. All 18 public SkyDex pages corresponding to PRs~\#406--\#551 resolve under \url{https://skydex.org/}, including PR~\#540 cutouts at \url{https://skydex.org/roman-lmc-short-period-variable-candidates}. Mission images in Figure~\ref{fig:arch} show the Nancy Grace Roman Space Telescope (NASA artist concept, via NSS) and the \textit{Kepler} and TESS space telescopes (NASA/Ames/MIT, via Planet Hunters).\par}
 
 \vspace{-6pt}
 \begin{contribution}
@@ -246,12 +264,12 @@ Ayan Mitra and Phuong M. Cao contributed equally to conceptual design, adversari
 
 \vspace{-8pt}
 \begin{acknowledgments}
-We used NCSA's Lumen system to partially validate these findings. We thank Anna Cao and Alex Cao for specifying the target subsets (i.e., metallic asteroids, binary black holes, red stars, and dwarf planets) used as search seeds for subsequent WIS-TNS discoveries. We also appreciate their visual inspection of the findings, as their enthusiasm helped guide how we filtered and prioritized the candidates. We acknowledge public data from NASA's Nancy Grace Roman Space Telescope (MAST/STScI), \textit{Kepler}, TESS, Vera C. Rubin Observatory, WIS-TNS, and ESA \textit{Gaia}. 
+We used NCSA's Lumen system to partially validate these findings. We thank the volunteers who suggested search targets and inspected candidate images. We acknowledge public data from NASA's Nancy Grace Roman Space Telescope (MAST/STScI), \textit{Kepler}, TESS, Vera C. Rubin Observatory, WIS-TNS, and ESA \textit{Gaia}.
 \end{acknowledgments}
 
 \vspace{-6pt}
 \facilities{Roman (WFI), Kepler, TESS, Gaia, Rubin}
-\software{Python, NumPy, Matplotlib, PyMuPDF, LaTeX/TikZ}
+\software{Python, NumPy, SciPy, Matplotlib, PyMuPDF, LaTeX/TikZ}
 \endgroup
 
 \begingroup
