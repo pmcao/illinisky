@@ -18,9 +18,13 @@ TARGETS = {"2026anng": ("0.577", 968), "2026anne": ("0.49", 915)}
 DATES = {"oct": "Oct 3 + 7", "nov": "Nov 6", "dec": "Dec 1"}
 FOV = 6  # arcsec
 SAMPLES = 120
-SKY = LinearSegmentedColormap.from_list("WFI", [
+# Both palettes encode the same single-band intensity. Preserve the published Figure 5.
+PAPER_SKY = LinearSegmentedColormap.from_list("WFI", [
     "#000000", "#001220", "#003149", "#005b75", "#00889c",
     "#00b3bc", "#58d9d8", "#b8f3ef", "#ffffff"])
+WEB_SKY = LinearSegmentedColormap.from_list("F129 gold", [
+    "#000000", "#13110f", "#332d22", "#615236", "#927838",
+    "#c19f47", "#edcc65", "#ffeb9a", "#fffce9"])
 
 
 def project(flux, row):
@@ -65,8 +69,8 @@ def stretch(arr):
     return np.clip((np.arcsinh(arr / 2.0) + .18) / 5.25, 0, 1)
 
 
-def stamp(ax, arr, marks=True):
-    ax.imshow(stretch(arr), cmap=SKY, vmin=0, vmax=1, interpolation="bilinear",
+def stamp(ax, arr, cmap, marks=True):
+    ax.imshow(stretch(arr), cmap=cmap, vmin=0, vmax=1, interpolation="bilinear",
               extent=(-3, 3, -3, 3))
     ax.axis("off")
     if marks:
@@ -100,25 +104,26 @@ def spectrum(ax, name):
 
 def poster(series, output):
     """Guide the eye from each October field to the same 6 arcsec in all four views."""
-    fig = plt.figure(figsize=(15.6, 7.6), facecolor="black")
+    fig = plt.figure(figsize=(15.6, 7.6), facecolor="white")
     base = fig.add_axes([0, 0, 1, 1])
     base.set(xlim=(0, 1560), ylim=(0, 760))
     base.axis("off")
 
-    def label(x, y, text, size, color="white", bold=False, align="left"):
+    navy = "#13294b"
+
+    def label(x, y, text, size, color=navy, bold=False, align="left"):
         base.text(x, y, text, color=color, fontsize=size, ha=align,
                   va="center", weight="bold" if bold else "normal")
 
     def panel(x, y, w, h, img, extent):
-        base.imshow(img, cmap=SKY, vmin=0, vmax=1, interpolation="bilinear",
+        base.imshow(img, cmap=WEB_SKY, vmin=0, vmax=1, interpolation="bilinear",
                     extent=(x, x+w, y, y+h))
-        base.add_patch(plt.Rectangle((x, y), w, h, ec="#bfc5c7", lw=.6, fill=False))
         if extent:
             base.plot([x+19, x+19+w/extent], [y+17]*2, color="white", lw=1.15)
-            label(x+19+w/extent/2, y+32, '1″', 10, align="center")
+            label(x+19+w/extent/2, y+32, '1″', 10, "white", align="center")
 
     for j, title in enumerate(("Oct. 3 and 7", "Nov. 6", "Dec. 1", "Dec. 1 minus Oct.")):
-        label(555 + 278*j, 723, title, 15, bold=True, align="center")
+        label(555 + 278*j, 723, title, 17, bold=True, align="center")
     for i, (name, (z, _)) in enumerate(TARGETS.items()):
         y = 412 - i*292
         wide = field(name)
@@ -127,20 +132,23 @@ def poster(series, output):
         panel(30, y, 360, 270, wide[offset:offset+300], None)
         mid = y + (100+offset)*.9
         base.add_patch(plt.Rectangle((156, mid-54), 108, 108, fill=False, ec="white", lw=.75))
-        base.plot([264, 420], [mid, y+135], lw=.65, color="white")
+        # Switch contrast where the line leaves the field and crosses the white margin.
+        edge_y = np.interp(390, [264, 420], [mid, y+135])
+        base.plot([264, 390], [mid, edge_y], lw=.85, color="white")
+        base.plot([390, 420], [edge_y, y+135], lw=.85, color=navy)
         for j, arr in enumerate(series[name].values()):
             x = 420+278*j
             panel(x, y, 270, 270, stretch(arr), 6 if j == 0 else None)
             for sign in (-1, 1):
                 base.plot(x+135+sign*np.array([19,36]), [y+135]*2, lw=1.25, color="white")
-        label(712, y+21, ("26.03" if i == 0 else "25.22") + " AB mag", 12)
-        label(44, y+21, "SN "+name, 15, bold=True)
-        label(376, y+21, "z = "+z, 13, align="right")
-    label(210, 723, "October field", 15, bold=True, align="center")
+        label(712, y+21, ("26.03" if i == 0 else "25.22") + " AB mag", 13, "white")
+        label(44, y+21, "SN "+name, 15, "white", bold=True)
+        label(376, y+21, "z = "+z, 13, "white", align="right")
+    label(210, 723, "October field", 17, bold=True, align="center")
     label(30, 66, "Type Ia supernovae in the PFAC Deep Field", 21, bold=True)
     label(1530, 66, "Roman Space Telescope • WFI", 18, bold=True, align="right")
-    label(30, 29, "NASA, STScI / MAST, IlliniSky", 13, "#c4c7c9")
-    label(1530, 29, "Program 01084    F129    2026", 13, "#c4c7c9", align="right")
+    label(30, 29, "NASA, STScI / MAST, IlliniSky", 14, "#454f5f")
+    label(1530, 29, "Program 01084    F129 infrared (gold)    2026", 14, "#454f5f", align="right")
     fig.savefig(output, dpi=200)
     plt.close(fig)
 
@@ -174,18 +182,18 @@ def render(out):
     poster(series, web / "IlliniSky-PFAC.png")
     fig = plt.figure(figsize=(7.05, 3.74))
     for i, (name, (z, _)) in enumerate(TARGETS.items()):
-        plt.imsave(web / f"{name}-field.png", field(name), cmap=SKY, vmin=0, vmax=1)
+        plt.imsave(web / f"{name}-field.png", field(name), cmap=WEB_SKY, vmin=0, vmax=1)
         y = .615 - i * .5
         fig.text(.005, y + .355, f"SN {name}     /     z = {z}", color="#13294b",
                  size=8.5, weight="bold", va="center")
         for j, (date, arr) in enumerate(series[name].items()):
             if date in DATES:
                 ax = fig.add_axes([.005 + j * .18, y, .174, .328])
-                stamp(ax, arr)
+                stamp(ax, arr, PAPER_SKY)
                 ax.text(.95, .95, DATES[date], size=6.7, weight="bold", color="white",
                         transform=ax.transAxes, ha="right", va="top")
             tile = plt.figure(figsize=(2, 2))
-            stamp(tile.add_axes([0, 0, 1, 1]), arr, marks=False)
+            stamp(tile.add_axes([0, 0, 1, 1]), arr, WEB_SKY, marks=False)
             tile.savefig(web / f"{name}-{date}.png", dpi=300)
             plt.close(tile)
         paper_ax = fig.add_axes([.624, y + .008, .35, .314])

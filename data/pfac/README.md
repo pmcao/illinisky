@@ -15,7 +15,7 @@ Each object's NPZ contains a `flux` array of 38 detector cutouts (97 by 97 pixel
 
 The figure script subtracts the median sky outside a 36-pixel radius in each cutout. It projects by bilinear interpolation onto a north-up, east-left grid of 0.05 arcsec per sample and keeps at least 50% valid interpolation weight. It takes the median of 24 exposures on October 3 and 7, 12 on November 6 and two on December 1, then smooths each stack with a 0.07 arcsec Gaussian sigma. The 6 arcsec close-ups share one asinh display scale. The final image subtracts October from December before stretching. Changes in the point spread function can leave residuals near galaxy centers. Use the certificates for photometry.
 
-The `-ctx.npy` files contain the wider October medians on a 400 by 400 grid at the same sampling. They use a 291-pixel detector cutout, mask the DO_NOT_USE bit, and retain the full 20 arcsec field for orientation. The gallery uses a separate asinh stretch and a Gaussian sigma of 1.05 samples for these fields. The poster crops the height to 15 arcsec. Cyan encodes a single infrared filter.
+The `-ctx.npy` files contain the wider October medians on a 400 by 400 grid at the same sampling. They use a 291-pixel detector cutout, mask the DO_NOT_USE bit, and retain the full 20 arcsec field for orientation. The gallery uses a separate asinh stretch and a Gaussian sigma of 1.05 samples for these fields. The poster crops the height to 15 arcsec. The website uses gold and Figure 5 uses cyan to display brightness in the same F129 infrared band.
 
 ## Spectra
 
