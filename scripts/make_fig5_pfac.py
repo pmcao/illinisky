@@ -2,6 +2,7 @@
 import argparse
 import csv
 from pathlib import Path
+import re
 
 import matplotlib
 matplotlib.use("Agg")
@@ -75,17 +76,15 @@ def stamp(ax, arr, marks=True):
         ax.text(-2.15, -2.37, '1″', color="white", fontsize=6.5, ha="center")
 
 
-def spectrum(ax, name, dark=False):
+def spectrum(ax, name):
     wave, flux, err = np.loadtxt(DATA / f"{name}.txt", unpack=True)
     wave, flux, err = wave / 10, flux * 1e18, err * 1e18
     line = TARGETS[name][1]
-    fg = "#deedff" if dark else "#152c46"
-    trace = "#63e1e5" if dark else "#175385"
-    accent = "#ffa76b" if dark else "#b54400"
-    size = 12 if dark else 7
+    fg, trace, accent = "#152c46", "#175385", "#b54400"
+    size = 7
     ax.fill_between(wave, flux - err, flux + err, color=trace, alpha=.2, lw=0)
-    ax.plot(wave, flux, color=trace, lw=1.35 if dark else .72)
-    ax.axvline(line, color=accent, linestyle="--", linewidth=1 if dark else .7)
+    ax.plot(wave, flux, color=trace, lw=.72)
+    ax.axvline(line, color=accent, linestyle="--", linewidth=.7)
     ax.text(line + 12, .94, f"Si II  {line} nm", color=accent, va="top",
             transform=ax.get_xaxis_transform(), size=size, weight="bold")
     ax.set(xlim=(780, 1300), ylim=(-.17, 3.3 if name == "2026anne" else 1.65))
@@ -151,12 +150,26 @@ def field(name):
     return np.clip((np.arcsinh(gaussian_filter(sky, 1.05) / .9) + .24) / 7.7, 0, 1)
 
 
+def web_spectrum(paper_ax, name, output):
+    """Use Figure 5's plotting area and typography, with space for the axis labels."""
+    width, height = paper_ax.get_window_extent().size / paper_ax.figure.dpi
+    plot = plt.figure(figsize=(3.1, 1.68), facecolor="white")
+    w, h = plot.get_size_inches()
+    spectrum(plot.add_axes([.41 / w, .37 / h, width / w, height / h]), name)
+    title = f"SN {name} — flux density vs. observed wavelength (nm)"
+    plot.savefig(output, metadata={"Title": title, "Date": None})
+    plt.close(plot)
+    # Let the viewBox fill the browser window when a reader opens the SVG directly.
+    svg = re.sub(r' width="[\d.]+pt" height="[\d.]+pt"', '', output.read_text(), count=1)
+    output.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n")
+
+
 def render(out):
     out.mkdir(parents=True, exist_ok=True)
     web = out / "pfac"
     web.mkdir(exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42,
-                         "pdf.compression": 9, "svg.fonttype": "none", "svg.hashsalt": "IlliniSky-PFAC"})
+                         "pdf.compression": 9, "svg.fonttype": "path", "svg.hashsalt": "IlliniSky-PFAC"})
     series = {name: frames(name) for name in TARGETS}
     poster(series, web / "IlliniSky-PFAC.png")
     fig = plt.figure(figsize=(7.05, 3.74))
@@ -175,15 +188,9 @@ def render(out):
             stamp(tile.add_axes([0, 0, 1, 1]), arr, marks=False)
             tile.savefig(web / f"{name}-{date}.png", dpi=300)
             plt.close(tile)
-        spectrum(fig.add_axes([.624, y + .008, .35, .314]), name)
-        plot = plt.figure(figsize=(5, 3), facecolor="black")
-        spectrum(plot.add_axes([.13, .17, .82, .78], facecolor="black"), name, dark=True)
-        svg = web / f"{name}-prism.svg"
-        plot.savefig(svg, metadata={"Date": None})
-        # Keep chart labels legible on systems without Matplotlib's desktop font.
-        svg.write_text("\n".join(line.rstrip() for line in svg.read_text().replace(
-            "'DejaVu Sans'", "'DejaVu Sans', Helvetica, Arial, sans-serif").splitlines()) + "\n")
-        plt.close(plot)
+        paper_ax = fig.add_axes([.624, y + .008, .35, .314])
+        spectrum(paper_ax, name)
+        web_spectrum(paper_ax, name, web / f"{name}-prism.svg")
     fig.savefig(out / "fig5_pfac.pdf", dpi=300, metadata={"CreationDate": None})
     fig.savefig(out / "fig5_pfac.png", dpi=240)
     plt.close(fig)

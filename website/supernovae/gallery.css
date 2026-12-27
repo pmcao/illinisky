@@ -38,7 +38,7 @@ figcaption span { font-size: 16px; color: #d5d5d5; font-weight: normal; }
 .marks { width: 25%; height: 2px; top: 50%; left: 50%; transform: translate(-50%,-50%); background: linear-gradient(to right, white 24%, transparent 24% 76%, white 76%); filter: drop-shadow(0 1px 2px #000); }
 .scale { bottom: 6%; left: 6%; width: 16.6667%; color: white; border-bottom: 2px solid; font-size: 13px; text-align: center; }
 .spectra .pair { display: block; }
-.spectra .frame { height: 100%; }
+.spectra .frame { height: 100%; background: white; border-color: white; }
 .spectra :is(.field, .scale, .marks) { display: none; }
 .transport { margin-top: 20px; border-bottom: 1px solid var(--line); gap: 4%; }
 button { justify-content: center; color: var(--muted); background: none; border: 0; font: 16px/1.25 TeXGyreHeros, Helvetica, sans-serif; min-height: 48px; padding: 0; cursor: pointer; }
