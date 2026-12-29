@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://github.com/pmcao/illinisky/releases/latest"><img src="https://img.shields.io/badge/release-v2026.12.23-034E7B?logo=github" alt="Release v2026.12.23"></a>
   <a href="https://doi.org/10.6084/m9.figshare.35481283"><img src="https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35481283-00629B" alt="Figshare DOI"></a>
+  <a href="https://hub.valency.io/works/W_fmfgfcev"><img src="https://img.shields.io/badge/Valency%20Hub-W__fmfgfcev-5B3E96" alt="Valency Hub"></a>
   <a href="paper/IlliniSky_Dec11_2026_preprint.pdf"><img src="https://img.shields.io/badge/preprint-AAS%20v7%20(7%20pp.)-E84A27" alt="Preprint PDF"></a>
   <a href="https://skydex.org/"><img src="https://img.shields.io/badge/SkyDex-21%20PRs%20%7C%2018%20pages-13294B" alt="SkyDex Ledger"></a>
   <a href="#certified-wis-tns-discoveries"><img src="https://img.shields.io/badge/WIS--TNS-4%20certified%20transients-2E7D32" alt="WIS-TNS Discoveries"></a>
