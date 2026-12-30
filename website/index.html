@@ -515,6 +515,10 @@ h1 {
   scroll-margin-top: 80px;
 }
 #top, #key-points { scroll-margin-top: 80px; }
+.story-copy .footnote { font-size: 14px; line-height: 1.5; color: #505b69; }
+.fn-ref, .footnote sup { line-height: 0; }
+.fn-ref a { padding: 0 3px; text-decoration: none; }
+#fn-pfac, #fnref-pfac { scroll-margin-top: 100px; }
 
 /* Two-Column USWDS Layout */
 .cols { display: grid; grid-template-columns: minmax(0, 780px) 320px; gap: 48px; align-items: start; }
@@ -1469,7 +1473,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
       <section aria-labelledby="supernovae">
         <h2 id="supernovae">Type Ia supernovae in the PFAC Deep Field</h2>
-        <p>Two faint points brightened near galaxies in the PFAC Deep Field in November. Ayan Mitra and Phuong Cao discovered both with IlliniSky in public F129 images from Roman Space Telescope Program 01084. WIS-TNS received the discovery reports on December 16, 2026 UTC in batch #301369 (<a href="https://ui.adsabs.harvard.edu/abs/2026TNSTR5231....1C">TNS 2026-5231</a>), separate from the December 11 evaluation.</p>
+        <p>Two faint points brightened near galaxies in the PFAC Deep Field in November. Ayan Mitra and Phuong Cao discovered both with IlliniSky in public F129 images from Roman Space Telescope Program 01084.<sup class="fn-ref"><a id="fnref-pfac" href="#fn-pfac" aria-label="Footnote 1">1</a></sup></p>
         <figure class="pfac-preview">
           <a href="supernovae/index.html">
             <img src="supernovae/IlliniSky-PFAC.png" loading="lazy" width="3120" height="1520" alt="Roman Space Telescope F129 images of SN 2026anng and SN 2026anne in October, November and December. Each brightening leaves a compact point when the October image is subtracted.">
@@ -1492,6 +1496,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         </figure>
         <p><strong><a href="https://www.wis-tns.org/object/2026anng">SN 2026anng</a></strong> appeared at 26.03 AB mag in F129 on November 6 (<a href="https://www.wis-tns.org/object/2026anng/discovery-cert">discovery #337210</a>). R. Tata of Ohio University independently <a href="https://www.wis-tns.org/object/2026anng/classification-cert">classified it as Type Ia</a> at <i>z</i> = 0.577 on December 25.</p>
         <p><strong><a href="https://www.wis-tns.org/object/2026anne">SN 2026anne</a></strong> appeared at 25.22 AB mag in the same filter on November 6 (<a href="https://www.wis-tns.org/object/2026anne/discovery-cert">discovery #337208</a>). IlliniSky co-author Ayan Mitra <a href="https://www.wis-tns.org/object/2026anne/classification-cert">classified it as Type Ia</a> at <i>z</i> = 0.49 on December 27 UTC (December 26 in Illinois). The redshift comes from the supernova template alone. The report notes a poor light-curve fit and an unexplained excess near 867 nm.</p>
+        <p class="footnote" id="fn-pfac" role="doc-footnote"><sup>1</sup> WIS-TNS received the discovery reports on December 16, 2026 UTC in batch #301369 (<a href="https://ui.adsabs.harvard.edu/abs/2026TNSTR5231....1C">TNS 2026-5231</a>), separate from the December 11 evaluation. <a href="#fnref-pfac" aria-label="Back to text">↩</a></p>
       </section>
 
       <figure>
