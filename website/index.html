@@ -1435,23 +1435,23 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <div class="story">
     <h1>IlliniSky: Vetted AI Agents for Live Astronomical Discovery</h1>
     <p class="byline">Joint work by <strong><a class="author-link" href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra</a></strong> and <strong><a class="author-link" href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao</a></strong> (equal contribution)
-      <time datetime="2026-12-23">December 23, 2026 &middot; Updated December 27 &middot; University of Illinois Urbana-Champaign</time>
+      <time datetime="2026-12-23">December 23, 2026 &middot; Updated December 30 &middot; University of Illinois Urbana-Champaign</time>
     </p>
 
     <div class="badge-row" aria-label="Preprint, DOI, and discovery badges">
       <a class="pill-badge accent" href="IlliniSky_Dec11_2026_preprint.pdf">Preprint PDF (7 pp.)</a>
       <a class="pill-badge" href="https://doi.org/10.6084/m9.figshare.35481283" target="_blank" rel="noopener">DOI 10.6084/m9.figshare.35481283</a>
       <a class="pill-badge" href="https://hub.valency.io/works/W_fmfgfcev" target="_blank" rel="noopener">Valency Hub</a>
-      <a class="pill-badge orange" href="#supernovae">2 Type Ia supernovae in the PFAC field</a>
-      <a class="pill-badge green" href="#discoveries">4 WIS-TNS discoveries from Dec 11</a>
+      <a class="pill-badge orange" href="#supernovae">Type Ia supernovae in the PFAC field</a>
+      <a class="pill-badge green" href="#discoveries">WIS-TNS transients from Dec 11</a>
     </div>
 
     <section class="key-points" aria-labelledby="key-points">
       <h2 id="key-points">Key points</h2>
       <ul>
-        <li>IlliniSky discovered two supernovae, <a href="supernovae/index.html">SN&nbsp;2026anng and SN&nbsp;2026anne</a>, in images of the PFAC Deep Field from NASA&rsquo;s Nancy Grace Roman Space Telescope <a class="cite-ref" href="#ref-2">[2]</a>. R. Tata and Ayan Mitra used prism spectra to classify both as <strong>Type Ia</strong>.</li>
-        <li>Illinois researchers <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao</a> built <strong>IlliniSky</strong> to search millions of archived light curves and images. Its five-layer multi-agent system separates pixel analysis from sky validation and logs follow-ups and corrections in a public ledger. Each merge requires six automated checks and human review.</li>
-        <li>In a separate <strong>5&nbsp;h&nbsp;48&nbsp;min</strong> run on December&nbsp;11, 2026, IlliniSky merged <a href="#ledger">21 SkyDex pull requests</a> across 18 pages, including three same-day audits. It flagged <strong>16,978</strong> previously uncatalogued variable star candidates in the Large Magellanic Cloud. A <a href="#lmc-case-study">pixel audit</a> traced 92.8% of sampled signals to the target star. WIS-TNS later certified <a href="#discoveries">four discoveries from that run</a>.</li>
+        <li>Ayan Mitra and Phuong M. Cao used IlliniSky to discover two supernovae, <a href="supernovae/index.html">SN&nbsp;2026anng and SN&nbsp;2026anne</a>, in images of the PFAC Deep Field from NASA&rsquo;s Nancy Grace Roman Space Telescope <a class="cite-ref" href="#ref-2">[2]</a>. R. Tata and Ayan Mitra used prism spectra to classify both as <strong>Type Ia</strong>.</li>
+        <li>Illinois researchers <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao</a> built <strong>IlliniSky</strong> to search millions of archived light curves and images. Its five-layer multi-agent system separates pixel analysis from sky validation and logs follow-ups and corrections in a public ledger. Each merge requires six automated Go/No-Go checks and human review.</li>
+        <li>In a separate <strong>5&nbsp;h&nbsp;48&nbsp;min</strong> run on December&nbsp;11, 2026, IlliniSky merged <a href="#ledger">21 SkyDex pull requests</a> across 18 pages, including three same-day follow-up or correction requests. It flagged <strong>16,978</strong> previously uncatalogued variable star candidates in the Large Magellanic Cloud. A <a href="#lmc-case-study">pixel audit</a> placed 154 of 166 sampled signals (92.8%) on the target star, under a criterion that we revised after inspecting the images. The earlier criterion gave 150 of 166 (90.4%). WIS-TNS later registered <a href="#discoveries">four transients from that run</a>.</li>
       </ul>
     </section>
 
@@ -1463,12 +1463,12 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     </dl>
 
     <div class="story-copy">
-      <p>Public data releases from NASA&rsquo;s Nancy Grace Roman Space Telescope <a class="cite-ref" href="#ref-2">[2]</a>, the Vera&nbsp;C. Rubin Observatory <a class="cite-ref" href="#ref-3">[3]</a>, and ESA&rsquo;s <em>Gaia</em> mission <a class="cite-ref" href="#ref-4">[4]</a> deliver imaging and time-series data far faster than small teams can inspect by hand. Alert brokers such as ALeRCE <a class="cite-ref" href="#ref-5">[5]</a> classify nightly transient streams for ZTF <a class="cite-ref" href="#ref-6">[6]</a> and Rubin, yet unbrokered fields from the Roman Space Telescope’s Wide Field Instrument (WFI) and multi-decade archival proper-motion baselines still require direct pixel vetting, duplicate checks against the IAU Transient Name Server (WIS-TNS) <a class="cite-ref" href="#ref-7">[7]</a>, and transparent correction trails.</p>
+      <p>Space and ground telescopes release images far faster than small teams can inspect by hand. The data come from NASA&rsquo;s Nancy Grace Roman Space Telescope <a class="cite-ref" href="#ref-2">[2]</a>, the Vera&nbsp;C. Rubin Observatory <a class="cite-ref" href="#ref-3">[3]</a>, and ESA&rsquo;s <em>Gaia</em> mission <a class="cite-ref" href="#ref-4">[4]</a>. Alert brokers such as ALeRCE <a class="cite-ref" href="#ref-5">[5]</a> classify nightly transients from ZTF <a class="cite-ref" href="#ref-6">[6]</a> and Rubin. These brokers do not cover the fields that we search from the Roman Space Telescope&rsquo;s Wide Field Instrument (WFI). Candidates there still need pixel checks, a search for duplicates in the IAU Transient Name Server (WIS-TNS) <a class="cite-ref" href="#ref-7">[7]</a>, and a public record of corrections.</p>
 
-      <p><strong>IlliniSky</strong> addresses that gap by treating scientific discovery as an adversarially audited pipeline rather than an unconstrained LLM loop. Heavy cutout extraction, aperture/PSF photometry, and period searches run on a shared batch compute node with single-threaded scheduling, while lightweight external queries&mdash;against transient mirrors, Rubin alert feeds, Gaia, and infrared baselines&mdash;pass through a separate local sky validation gate. No agent holds unilateral merge authority: every candidate finding, null third-epoch search, and catalog correction is committed as an explicit pull request and reviewed by a human before it appears on <a href="https://skydex.org/" target="_blank" rel="noopener">SkyDex</a>.</p>
+      <p><strong>IlliniSky</strong> treats discovery as an audited pipeline. A shared compute node extracts cutouts, measures brightness, and searches for periods. A separate local step checks each candidate against transient mirrors, Rubin alerts, Gaia, and infrared data. No agent can merge on its own. A human reviews each finding, null result, and correction before it appears on <a href="https://skydex.org/" target="_blank" rel="noopener">SkyDex</a>.</p>
 
       <section aria-labelledby="supernovae">
-        <h2 id="supernovae">Two Type Ia supernovae discovered with the Roman Space Telescope</h2>
+        <h2 id="supernovae">Type Ia supernovae in the PFAC Deep Field</h2>
         <p>Two faint points brightened near galaxies in the PFAC Deep Field in November. Ayan Mitra and Phuong Cao discovered both with IlliniSky in public F129 images from Roman Space Telescope Program 01084. WIS-TNS received the discovery reports on December 16, 2026 UTC in batch #301369 (<a href="https://ui.adsabs.harvard.edu/abs/2026TNSTR5231....1C">TNS 2026-5231</a>), separate from the December 11 evaluation.</p>
         <figure class="pfac-preview">
           <a href="supernovae/index.html">
@@ -1491,23 +1491,23 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
           <figcaption id="prism-caption"><b>Roman Space Telescope prism spectra, December 6, 2026.</b> R. Tata and Ayan Mitra identified absorption by singly ionized silicon (Si II) near 968 and 915 nm, respectively. The dashed lines mark these features. Shading shows the reported 1σ uncertainty. Flux density is in 10<sup>−18</sup> erg s<sup>−1</sup> cm<sup>−2</sup> Å<sup>−1</sup>.</figcaption>
         </figure>
         <p><strong><a href="https://www.wis-tns.org/object/2026anng">SN 2026anng</a></strong> appeared at 26.03 AB mag in F129 on November 6 (<a href="https://www.wis-tns.org/object/2026anng/discovery-cert">discovery #337210</a>). R. Tata of Ohio University independently <a href="https://www.wis-tns.org/object/2026anng/classification-cert">classified it as Type Ia</a> at <i>z</i> = 0.577 on December 25.</p>
-        <p><strong><a href="https://www.wis-tns.org/object/2026anne">SN 2026anne</a></strong> appeared at 25.22 AB mag in the same filter on November 6 (<a href="https://www.wis-tns.org/object/2026anne/discovery-cert">discovery #337208</a>). IlliniSky co-author Ayan Mitra <a href="https://www.wis-tns.org/object/2026anne/classification-cert">classified it as Type Ia</a> at <i>z</i> = 0.49 on December 27 UTC (December 26 in Illinois).</p>
+        <p><strong><a href="https://www.wis-tns.org/object/2026anne">SN 2026anne</a></strong> appeared at 25.22 AB mag in the same filter on November 6 (<a href="https://www.wis-tns.org/object/2026anne/discovery-cert">discovery #337208</a>). IlliniSky co-author Ayan Mitra <a href="https://www.wis-tns.org/object/2026anne/classification-cert">classified it as Type Ia</a> at <i>z</i> = 0.49 on December 27 UTC (December 26 in Illinois). The redshift comes from the supernova template alone. The report notes a poor light-curve fit and an unexplained excess near 867 nm.</p>
       </section>
 
       <figure>
         <a href="assets/illinisky_3d_layers.svg?v=8" target="_blank" rel="noopener" title="Open full-size 3D layer stack SVG">
-          <img src="assets/illinisky_3d_layers.svg?v=8" width="900" height="562" loading="eager" alt="Isometric 3D five-layer physics-style heterostructure diagram showing candidate signals propagating upward from Data Sources (Layer 1) through Compute & Sky Validation Gate (Layer 2), Six Deterministic Go/No-Go Checks (Layer 3), Versioned PR Ledger (Layer 4), and Human Merge Review (Layer 5).">
+          <img src="assets/illinisky_3d_layers.svg?v=8" width="900" height="562" loading="eager" alt="Isometric 3D diagram of five stacked layers. Candidate signals move upward from data sources (Layer 1) through compute and local sky validation (Layer 2), Go/No-Go checks (Layer 3), Versioned PR Ledger (Layer 4), and Human Merge Review (Layer 5).">
         </a>
-        <figcaption><b>Five-layer verification heterostructure.</b> Raw survey streams enter at the bottom substrate (Layer&nbsp;1), separate across batch compute and the local sky validation gate (Layer&nbsp;2), pass through six internal deterministic Go/No-Go apertures that deflect artifacts (Layer&nbsp;3), record findings and same-day corrections in an append-only PR ledger with feedback to Layer&nbsp;3 (Layer&nbsp;4), and clear human merge review (Layer&nbsp;5) before WIS-TNS reporting.</figcaption>
+        <figcaption><b>IlliniSky layers (5).</b> Survey data enter at the bottom (Layer&nbsp;1). Batch compute and local sky validation run separately (Layer&nbsp;2). Six Go/No-Go checks reject artifacts (Layer&nbsp;3). A public ledger records findings and corrections, and feeds corrections back to Layer&nbsp;3 (Layer&nbsp;4). A human reviews each merge before any report to WIS-TNS (Layer&nbsp;5).</figcaption>
       </figure>
 
-      <h2 id="discoveries">Four certified WIS-TNS discoveries from December 11</h2>
+      <h2 id="discoveries">WIS-TNS transients from the December 11 run</h2>
 
-      <p>Photometric and astrometric candidates posted during the December&nbsp;11 window remained unconfirmed on the day of discovery. Subsequent vetting and external reporting to the International Astronomical Union Transient Name Server <a class="cite-ref" href="#ref-7">[7]</a> yielded four certified astronomical transients&mdash;two possible supernovae and two other extragalactic or disk transients&mdash;traced directly back to merged December&nbsp;11 pull requests:</p>
+      <p>WIS-TNS <a class="cite-ref" href="#ref-7">[7]</a> later registered four transients from the December&nbsp;11 pull requests. Two are possible supernovae, and two are other transients. All four carry the AT prefix, which marks a transient without a spectral classification. We posted them as unconfirmed candidates on the day of the run.</p>
 
       <figure class="blink-box" id="tns-blink">
         <div class="band">
-          <div class="seg" role="group" aria-label="Choose a certified WIS-TNS object">
+          <div class="seg" role="group" aria-label="Choose a WIS-TNS object">
             <button type="button" data-obj="2026anyi" aria-pressed="true">AT 2026anyi</button>
             <button type="button" data-obj="2026anms" aria-pressed="false">AT 2026anms</button>
             <button type="button" data-obj="2026anyj" aria-pressed="false">AT 2026anyj</button>
@@ -1546,11 +1546,11 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       </figure>
 
       <section class="story-close" aria-labelledby="takeaway">
-        <h2 id="takeaway">The takeaway</h2>
-        <p>Separating batch pixel extraction from external alert validation&mdash;and logging follow-up null checks and corrections in the same public PR ledger as new findings&mdash;keeps multi-agent discovery auditable at survey cadence. Across 5&nbsp;h&nbsp;48&nbsp;min on December&nbsp;11, 2026 UTC, IlliniSky produced 21 merged PRs across Roman Space Telescope WFI, Kepler, and TESS, documented three same-day public audits, and yielded four certified WIS-TNS discoveries. <a href="#limitations">Read limitations and next steps.</a></p>
+        <h2 id="takeaway">Toward auditable discovery</h2>
+        <p>One public ledger holds the findings, null results, and corrections, so a reader can trace how each claim changed. We will apply the same ledger to runs that last several weeks. <a href="#limitations">Read the limitations.</a></p>
 
         <h3>About the researchers</h3>
-        <p>At NCSA, Ayan Mitra studies observational cosmology, supernovae, and survey pipelines for Rubin LSST DESC. Phuong M. Cao leads the Cyber-physical Assurance &amp; Operations (CAO) lab studying trustworthy AI and scientific computing security. <a href="#researcher-profiles">Read full profiles.</a></p>
+        <p>At NCSA, Ayan Mitra studies observational cosmology, supernovae, and survey pipelines for Rubin LSST DESC. Phuong M. Cao leads the Cyber-physical Assurance &amp; Operations (CAO) lab, which studies trustworthy AI and scientific computing security. <a href="#researcher-profiles">Read full profiles.</a></p>
 
         <h3>Acknowledgments</h3>
         <p>This work used NCSA&rsquo;s Lumen system for partial validation and public data from NASA&rsquo;s Roman Space Telescope (MAST/STScI), Kepler, TESS, Vera&nbsp;C. Rubin Observatory, WIS-TNS, and ESA Gaia. <a href="#acknowledgments">Full acknowledgments.</a></p>
@@ -1562,10 +1562,10 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <article aria-labelledby="technical">
 
     <div class="stats" aria-label="December 11, 2026 evaluation headline statistics">
-      <div><b>21</b><span>Merged SkyDex PRs across 18 pages in <code>5h 48m</code> (18:07Z&ndash;23:55Z)</span></div>
-      <div><b>95.2%</b><span>Cross-check overlay rate (20/21 PRs via local sky validation gate)</span></div>
-      <div><b>92.8%</b><span>PR&nbsp;#540 revised pixel purity (154/166 on-star; 96.8% full-field)</span></div>
-      <div><b>4</b><span>Certified WIS-TNS transients originating from the Dec&nbsp;11 PRs</span></div>
+      <div><b>21</b><span>Merged SkyDex PRs across 18 pages in 5&nbsp;h&nbsp;48&nbsp;min (18:07Z&ndash;23:55Z)</span></div>
+      <div><b>95.2%</b><span>PRs that used external cross-checks (20/21)</span></div>
+      <div><b>92.8%</b><span>PR&nbsp;#540 signals on the target star (154/166, revised criterion; 90.4% under the earlier one)</span></div>
+      <div><b>4</b><span>Transients on WIS-TNS from the Dec&nbsp;11 PRs</span></div>
     </div>
 
     <div class="nsf-hero-banner">
@@ -1573,13 +1573,13 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         <a href="assets/fig1_overview.png" target="_blank" rel="noopener" title="Open Figure 1 at full resolution">
           <img src="assets/fig1_overview.png" width="1848" height="1830" alt="IlliniSky overview figure showing the PR #540 LMC period-magnitude diagram, Roman Space Telescope F146 cutouts, shallow-eclipse localization bar chart, and the five-layer discovery architecture diagram.">
         </a>
-        <figcaption><b>Figure 1. IlliniSky overview and PR&nbsp;#540 LMC case study.</b> <i>Top:</i> Period&ndash;magnitude distribution for 16,978 uncatalogued LMC variables observed with the Roman Space Telescope in F146 (a), real mean and variability amplitude cutouts for star <code>03-062925</code> (b&ndash;c), and shallow-eclipse pixel localization across 42 targets (d). <i>Bottom:</i> The five-layer harness routing Roman Space Telescope WFI, Kepler/TESS, and external cross-check feeds through separated batch compute, a local sky validation gate, six deterministic Go/No-Go checks, a public PR ledger, and human merge review. <i>Click image to open full size.</i></figcaption>
+        <figcaption><b>Figure 1. IlliniSky overview and PR&nbsp;#540 LMC case study.</b> <i>Top:</i> Period&ndash;magnitude distribution for 16,978 uncatalogued LMC variable star candidates in F146 (a). Mean and variability amplitude cutouts for star <code>03-062925</code> (b&ndash;c). Shallow-eclipse localization for 42 targets (d). <i>Bottom:</i> The five layers, from data sources to human review. <i>Click image to open full size.</i></figcaption>
       </figure>
     </div>
 
-    <h2 id="architecture">Formal objective and five-layer architecture</h2>
+    <h2 id="architecture">Problem Definition</h2>
 
-    <p>Let <i>S</i> = {<i>S</i><sub>1</sub>, <i>S</i><sub>2</sub>, <i>S</i><sub>3</sub>} denote the three public data streams and let <i>T</i> = [2026-12-11 18:07Z, 23:55Z] denote the observation window. Concurrent agents propose candidate PRs <i>p</i> = (<i>&theta;</i>, <b>x</b>, <b>e</b>) pairing sky coordinates <i>&theta;</i>, source measurements <b>x</b>, and provenance <b>e</b>. Because false claims pollute public astronomical records, IlliniSky maximizes verified yield subject to a public-correction constraint:</p>
+    <p>Let <i>S</i> = {<i>S</i><sub>1</sub>, <i>S</i><sub>2</sub>, <i>S</i><sub>3</sub>} denote the three public data streams and let <i>T</i> = [2026-12-11 18:07Z, 23:55Z] denote the observation window. Concurrent agents propose candidate PRs <i>p</i> = (<i>&theta;</i>, <b>x</b>, <b>e</b>) pairing sky coordinates <i>&theta;</i>, source measurements <b>x</b>, and provenance <b>e</b>. False claims pollute public astronomical records. We therefore state the goal as the most verified discoveries, under the constraint that corrections stay public:</p>
 
     <div class="eq-box" role="region" aria-label="Equation 1: Verified discovery objective">
       <div class="eq-math">
@@ -1590,7 +1590,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <div class="eq-num">(Eq. 1)</div>
     </div>
 
-    <p>Here <i>D</i><sub><i>T</i></sub>(<i>&pi;</i>) is the merged PR ledger inside window <i>T</i>, and <i>A</i><sub><i>T</i></sub>(<i>p</i>) records every follow-up null check or correction issued for claim <i>p</i>. Enforcing <i>A</i><sub><i>T</i></sub>(<i>p</i>) &sube; <i>D</i><sub><i>T</i></sub>(<i>&pi;</i>) keeps unconfirmed or revised candidates visible inside the same versioned ledger rather than silently overwritten.</p>
+    <p>Here <i>&pi;</i> is the policy for proposing and merging candidates. <i>D</i><sub><i>T</i></sub>(<i>&pi;</i>) is the merged PR ledger inside window <i>T</i>, and <i>A</i><sub><i>T</i></sub>(<i>p</i>) records each follow-up null check or correction issued for claim <i>p</i>. Enforcing <i>A</i><sub><i>T</i></sub>(<i>p</i>) &sube; <i>D</i><sub><i>T</i></sub>(<i>&pi;</i>) keeps unconfirmed and revised candidates visible in the same ledger.</p>
 
     <figure>
       <a href="assets/fig2_dec11_timeline.png" target="_blank" rel="noopener">
@@ -1601,37 +1601,37 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
     <h2 id="comparison">Comparison against brokers, agents, and manual audits</h2>
 
-    <p>Survey brokers <a class="cite-ref" href="#ref-5">[5]</a> score nightly alert streams without direct archival pixel audits, autonomous scientific agents <a class="cite-ref" href="#ref-8">[8]</a>&ndash;<a class="cite-ref" href="#ref-12">[12]</a> operate primarily on closed benchmarks or unmerged drafts, and catalog validation studies <a class="cite-ref" href="#ref-13">[13]</a>, <a class="cite-ref" href="#ref-14">[14]</a> publish static snapshots. IlliniSky pairs live multi-archive pixel vetting with an append-only public correction ledger and required human merge review:</p>
+    <p>IlliniSky combines pixel checks across several archives, a public correction ledger, and required human review. Survey brokers <a class="cite-ref" href="#ref-5">[5]</a> score nightly alerts without checking archival pixels. Autonomous scientific agents <a class="cite-ref" href="#ref-8">[8]</a>&ndash;<a class="cite-ref" href="#ref-12">[12]</a> work mainly on closed benchmarks or unmerged drafts. Catalog validation studies <a class="cite-ref" href="#ref-13">[13]</a> publish static snapshots.</p>
 
     <figure id="positioning-map">
       <a href="assets/illinisky_landscape.svg?v=1" target="_blank" rel="noopener" title="Open full-resolution 2D positioning map SVG">
         <img src="assets/illinisky_landscape.svg?v=1" width="960" height="612" loading="lazy" alt="2D positioning map comparing IlliniSky against ALeRCE, Coscientist, AI Scientist v1 and v2, AI Co-Scientist, and Gaia Catalog Audits along Verification Rigor and Public Correction Memory versus Live Archival Pixel Grounding. IlliniSky occupies the top-right Audited Live Discovery Frontier.">
       </a>
-      <figcaption><b>Positioning map against brokers, autonomous agents, and manual audits.</b> Comparing IlliniSky&nbsp;<a class="cite-ref" href="#ref-1">[1]</a> against ALeRCE&nbsp;<a class="cite-ref" href="#ref-5">[5]</a>, Coscientist&nbsp;<a class="cite-ref" href="#ref-8">[8]</a>, <a class="cite-ref" href="#ref-9">[9]</a>, AI Scientist v1/v2&nbsp;<a class="cite-ref" href="#ref-10">[10]</a>, <a class="cite-ref" href="#ref-11">[11]</a>, AI Co-Scientist&nbsp;<a class="cite-ref" href="#ref-12">[12]</a>, and Gaia catalog validation audits&nbsp;<a class="cite-ref" href="#ref-13">[13]</a>, <a class="cite-ref" href="#ref-14">[14]</a> across live multi-archive pixel grounding (vertical axis) and verification rigor with public correction memory (horizontal axis).</figcaption>
+      <figcaption><b>Positioning map of brokers, autonomous agents, and manual audits.</b> The vertical axis shows how directly each system checks live archival pixels. The horizontal axis shows verification rigor and public memory of corrections. The map places IlliniSky&nbsp;<a class="cite-ref" href="#ref-1">[1]</a>, ALeRCE&nbsp;<a class="cite-ref" href="#ref-5">[5]</a>, Coscientist&nbsp;<a class="cite-ref" href="#ref-8">[8]</a>, <a class="cite-ref" href="#ref-9">[9]</a>, AI Scientist v1/v2&nbsp;<a class="cite-ref" href="#ref-10">[10]</a>, <a class="cite-ref" href="#ref-11">[11]</a>, AI Co-Scientist&nbsp;<a class="cite-ref" href="#ref-12">[12]</a>, and Gaia catalog audits&nbsp;<a class="cite-ref" href="#ref-13">[13]</a>.</figcaption>
     </figure>
 
-    <p>Unlike positive-only alert streams, IlliniSky logs calibrated null results under the same review workflow. On December&nbsp;11, Source&nbsp;2 archival searches of <em>Kepler</em> and TESS light curves published explicit upper limits for Clarke exobelts (PR&nbsp;#502) and exomoons/Trojans (PR&nbsp;#509):</p>
+    <p>IlliniSky also logs null results under the same review. On December&nbsp;11, we searched archival <em>Kepler</em> and TESS light curves and published upper limits for Clarke exobelts (PR&nbsp;#502) and exomoons/Trojans (PR&nbsp;#509):</p>
 
     <figure>
       <a href="assets/skydex_kepler_tess_nulls.png" target="_blank" rel="noopener" title="Open full-resolution Kepler and TESS null-limit plots">
         <img src="assets/skydex_kepler_tess_nulls.png" width="1836" height="693" loading="lazy" alt="Two archival null-limit plots from SkyDex PR #502 (Clarke exobelt opacity upper limits from Kepler and TESS) and PR #509 (TESS exomoon injection-recovery radius limits).">
       </a>
-      <figcaption><b>Archival <em>Kepler</em> and TESS null-limit controls (Source&nbsp;2: PRs <code>#502</code> and <code>#509</code>).</b> <i>Left:</i> 95% upper limits on face-on Clarke-exobelt opacity versus orbital radius across transiting planets in <em>Kepler</em> short-cadence and TESS 2-minute light curves (PR&nbsp;#502). <i>Right:</i> Per-planet exomoon radius injection-recovery limits across TESS planets (PR&nbsp;#509), illustrating how IlliniSky publishes calibrated null limits alongside positive detections.</figcaption>
+      <figcaption><b>Archival <em>Kepler</em> and TESS null-limit controls (Source&nbsp;2: PRs <code>#502</code> and <code>#509</code>).</b> <i>Left:</i> 95% upper limits on face-on Clarke-exobelt opacity versus orbital radius across transiting planets in <em>Kepler</em> short-cadence and TESS 2-minute light curves (PR&nbsp;#502). <i>Right:</i> Per-planet exomoon radius injection-recovery limits across TESS planets (PR&nbsp;#509).</figcaption>
     </figure>
 
-    <h2 id="evaluation">December 11, 2026 evaluation and same-day audit trail</h2>
+    <h2 id="evaluation">December 11, 2026 evaluation and same-day corrections</h2>
 
-    <p>Across the 5&nbsp;h&nbsp;48&nbsp;min evaluation window on December&nbsp;11, 2026 UTC, IlliniSky merged 21 PRs across 18 SkyDex pages, peaking at 10 merges in the <code>23Z</code> hour. Nine of the 18 new findings are transients or multi-year brightenings, three are distant outer Solar System moving-object candidates (at ~36&nbsp;au and ~52&nbsp;au), three are archival proper-motion or pulsating white-dwarf candidates, two are Kepler/TESS exoplanet-system null limits, and one is the PR&nbsp;#540 LMC variable star catalog.</p>
+    <p>The run produced 18 new findings, one null follow-up, and two corrections. Merges peaked at 10 in the <code>23Z</code> hour. Nine of the 18 findings are transients or multi-year brightenings. Three are candidate moving objects in the outer Solar System, at ~36 to ~52&nbsp;au. Three are proper-motion or pulsating white-dwarf candidates. Two are null limits on Kepler and TESS exoplanet systems. The last is the PR&nbsp;#540 catalog of LMC variable star candidates.</p>
 
     <figure>
       <a href="assets/fig3_vetting_controls.png" target="_blank" rel="noopener">
         <img src="assets/fig3_vetting_controls.png" width="1624" height="450" loading="lazy" alt="Two-panel dot-and-error-bar plot with Wilson 95 percent confidence intervals for December 11 PR composition and PR #540 LMC case-study audit controls.">
       </a>
-      <figcaption><b>Figure 3. Source shares, public audit rates, and PR&nbsp;#540 controls (Wilson 95% CIs).</b> (a) Share of Roman Space Telescope WFI primary PRs (90.5%), external cross-check invocations (95.2%), new findings (85.7%), and same-day public audit actions (14.3%). (b) Verified fractions across all five quantitative PR&nbsp;#540 LMC controls.</figcaption>
+      <figcaption><b>Figure 3. Source shares, correction rates, and PR&nbsp;#540 controls (Wilson 95% CIs).</b> (a) Share of Roman Space Telescope WFI primary PRs (90.5%), external cross-check invocations (95.2%), new findings (85.7%), and same-day follow-up or correction PRs (14.3%). (b) Verified fractions across all five quantitative PR&nbsp;#540 LMC controls.</figcaption>
     </figure>
 
-    <h3>Roman Space Telescope WFI cutouts behind the audited December 11 findings</h3>
-    <p>Real multi-epoch and difference cutouts below illustrate three non-supernova domains from the same afternoon&mdash;the Galactic-bulge microlensing rise and fall of <code>S00200</code> (PRs&nbsp;<code>#435</code>/<code>#451</code>), the 26-day displacement of distant mover <code>CT1</code> (PRs&nbsp;<code>#406</code>/<code>#441</code>), and the 10.2% flat-topped 1&nbsp;h LMC flare <code>J052226</code> (PR&nbsp;<code>#457</code>):</p>
+    <h3>Roman Space Telescope WFI cutouts behind the December 11 findings</h3>
+    <p>The cutouts below show findings beyond supernovae from the same afternoon. <code>S00200</code> is a Galactic-bulge microlensing candidate that rose and fell (PRs&nbsp;<code>#435</code>, <code>#451</code>). <code>CT1</code> is a distant object that had left its position 26 days later (PRs&nbsp;<code>#406</code>, <code>#441</code>). <code>J052226</code> is a red star toward the LMC that brightened by 10.2% for about 1&nbsp;h (PR&nbsp;<code>#457</code>).</p>
 
     <figure id="skydex-gallery">
       <a href="assets/skydex_multidomain_gallery.png" target="_blank" rel="noopener" title="Open full-resolution multi-domain SkyDex cutout gallery">
@@ -1641,15 +1641,15 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     </figure>
 
     <h2 id="ledger">Interactive December 11 PR ledger</h2>
-    <p>Filter or search all 21 merged SkyDex PRs (<code>#406</code>&ndash;<code>#551</code>) from the December&nbsp;11, 2026 UTC evaluation window. Every row links directly to its live public SkyDex page and matches <a href="https://github.com/pmcao/illinisky/blob/main/data/dec11_21prs_ledger.csv" target="_blank" rel="noopener"><code>data/dec11_21prs_ledger.csv</code></a>.</p>
+    <p>Filter or search all 21 merged SkyDex PRs (<code>#406</code>&ndash;<code>#551</code>) from the December&nbsp;11, 2026 UTC evaluation window. Each row links to its public SkyDex page and matches <a href="https://github.com/pmcao/illinisky/blob/main/data/dec11_21prs_ledger.csv" target="_blank" rel="noopener"><code>data/dec11_21prs_ledger.csv</code></a>.</p>
 
     <div class="ledger-shell" aria-label="Interactive December 11 PR ledger">
       <div class="ledger-toolbar">
         <div class="ledger-filters" role="group" aria-label="Filter pull requests">
           <button type="button" class="filter-btn active" data-filter="all">All (21)</button>
           <button type="button" class="filter-btn" data-filter="new">New findings (18)</button>
-          <button type="button" class="filter-btn" data-filter="audit">Audits &amp; corrections (3)</button>
-          <button type="button" class="filter-btn" data-filter="tns">WIS-TNS certified (4)</button>
+          <button type="button" class="filter-btn" data-filter="audit">Follow-up &amp; corrections (3)</button>
+          <button type="button" class="filter-btn" data-filter="tns">On WIS-TNS (4)</button>
           <button type="button" class="filter-btn" data-filter="kt">Kepler &amp; TESS (2)</button>
         </div>
         <input type="search" id="ledgerSearch" class="ledger-search" placeholder="Search PR, object, or program..." aria-label="Search pull requests">
@@ -1676,13 +1676,13 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
     <h2 id="lmc-case-study">Case study: PR #540 short-period variables in the LMC</h2>
 
-    <p>Merged at <code>23:32Z</code> (<code>17:32 CST</code>) from Roman Space Telescope Program&nbsp;1018, <a href="https://skydex.org/roman-lmc-short-period-variable-candidates" target="_blank" rel="noopener">PR&nbsp;#540</a> exercises IlliniSky&rsquo;s end-to-end adversarial vetting on a large time-series catalog. Searching <strong>1,462,535</strong> stars from one night of F146 imaging yielded <strong>17,468</strong> periodic variables (periods 5&nbsp;min&ndash;19&nbsp;h, median 2.7&nbsp;h, median amplitude 1.3%, F146 AB 16&ndash;24). Removing 490 catalogued variables via Source&nbsp;3 left <strong>16,978 uncatalogued candidates</strong> across six photometric classes with ~94% label agreement against archival variable catalogs.</p>
+    <p>Merged at <code>23:32Z</code> (<code>17:32 CST</code>) from Roman Space Telescope Program&nbsp;1018, <a href="https://skydex.org/roman-lmc-short-period-variable-candidates" target="_blank" rel="noopener">PR&nbsp;#540</a> tests IlliniSky on a large time-series catalog. We searched <strong>1,462,535</strong> stars from one night of F146 imaging and found <strong>17,468</strong> periodic variables (periods 5&nbsp;min&ndash;19&nbsp;h, median 2.7&nbsp;h, median amplitude 1.3%, F146 AB 16&ndash;24). Removing 490 catalogued variables left <strong>16,978 uncatalogued candidates</strong> in six photometric classes. Class labels agreed with archival catalogs for ~94%.</p>
 
     <figure class="cutout-fig">
       <a href="assets/fig4_lmc_four_cutouts.png" target="_blank" rel="noopener">
-        <img src="assets/fig4_lmc_four_cutouts.png" width="1224" height="686" loading="lazy" alt="Two-by-four grid of real Roman Space Telescope WFI F146 mean images and variability amplitude maps for four highlighted PR #540 LMC variable stars.">
+        <img src="assets/fig4_lmc_four_cutouts.png" width="1224" height="686" loading="lazy" alt="Two-by-four grid of Roman Space Telescope WFI F146 mean images and variability amplitude maps for four highlighted PR #540 LMC variable stars.">
       </a>
-      <figcaption><b>Figure 4. Real Roman Space Telescope WFI F146 cutouts for four highlighted PR&nbsp;#540 candidates.</b> Each box spans <code>0.5&Prime;</code> (<code>4.5 px</code>): <code>03-062925</code> (&delta;&nbsp;Scuti-like, 1.34&nbsp;h), <code>09-051071</code> (contact binary, 9.22&nbsp;h), <code>16-014835</code> (rotation/ellipsoidal, 7.31&nbsp;h), and <code>17-017797</code> (unclassified, 8.40&nbsp;h). Top row: mean F146 image; bottom row: variability amplitude map peaking on the central target star.</figcaption>
+      <figcaption><b>Figure 4. Roman Space Telescope WFI F146 cutouts for four highlighted PR&nbsp;#540 candidates.</b> Each box spans <code>0.5&Prime;</code> (<code>4.5 px</code>): <code>03-062925</code> (&delta;&nbsp;Scuti-like, 1.34&nbsp;h), <code>09-051071</code> (contact binary, 9.22&nbsp;h), <code>16-014835</code> (rotation/ellipsoidal, 7.31&nbsp;h), and <code>17-017797</code> (unclassified, 8.40&nbsp;h). Top row: mean F146 image; bottom row: variability amplitude map peaking on the central target star.</figcaption>
     </figure>
 
     <div class="compare-wrap">
@@ -1701,7 +1701,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
           <tr><td>Detached eclipsing</td><td class="num">771</td><td class="num">4.5%</td></tr>
           <tr><td>RR&nbsp;Lyrae-like</td><td class="num">5</td><td class="num">&lt;0.1%</td></tr>
           <tr><td>Unclassified</td><td class="num">2,087</td><td class="num">12.3%</td></tr>
-          <tr><td>Null-control benchmark (false vs. real)</td><td class="num">5 / 18,496</td><td>Low false-alarm floor</td></tr>
+          <tr><td>Null-control test (false detections vs. real detections)</td><td class="num">5 vs. 18,496</td><td>Counts, no interval</td></tr>
           <tr><td>Second-epoch confirmation (measurable stars)</td><td class="num">7,028 / 11,932</td><td class="num">58.9% (4,904 unconf.; 5,046 unmeas.)</td></tr>
           <tr class="row-ours"><td>Random pixel audit (revised criterion)</td><td class="num">154 / 166</td><td class="num">92.8% [87.8, 95.8]%</td></tr>
           <tr><td>Random pixel audit (prior criterion, disclosed)</td><td class="num">150 / 166</td><td class="num">90.4% [84.9, 94.0]%</td></tr>
@@ -1713,10 +1713,10 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
     <h2 id="limitations">Limitations, verification note, and reproducibility</h2>
 
-    <p>Three explicit limitations bound the December&nbsp;11 study. First, the evaluation spans a single <code>5&nbsp;h&nbsp;48&nbsp;min</code> UTC window without multi-week drift estimates. Second, the 18 new findings&mdash;including the 16,978 LMC variables and the nine transients&mdash;had only photometric or astrometric evidence during the evaluation (four were subsequently certified on WIS-TNS). Third, the summary count of PR&nbsp;#502 differs from its page title (27 vs.&nbsp;29 planets), and PR&nbsp;#540 updated its pixel-localization criterion after cutout inspection; both disclosures are preserved alongside the prior counts.</p>
+    <p>The December&nbsp;11 study has three limitations. First, it covers one window of 5&nbsp;h&nbsp;48&nbsp;min, so we cannot estimate drift over several weeks. Second, all 18 findings had only photometric or astrometric evidence at the time, including the LMC candidates and the nine transients. Third, two records changed or disagree. PR&nbsp;#502 lists 27 planets in its summary and 29 in its page title. We updated the PR&nbsp;#540 pixel criterion after inspecting cutouts, and we report both results.</p>
 
     <div class="verification-note" id="reproduce">
-      <p><em>Note on artifacts and reproducibility.</em> The companion repository (<a href="https://github.com/pmcao/illinisky" target="_blank" rel="noopener"><code>github.com/pmcao/illinisky</code></a>, release <a href="https://github.com/pmcao/illinisky/releases/tag/v2026.12.23" target="_blank" rel="noopener"><code>v2026.12.23</code></a>) ships the frozen 6-page AAS Journals v7 preprint PDF (SHA-256 <code>d72ac63d4d9ff4ee...</code>), complete LaTeX source, curated December&nbsp;11 CSV/JSON datasets, Roman Space Telescope F146 cutout assets, and portable Python scripts that reproduce Figures&nbsp;1&ndash;4, <code>numbers.tex</code>, and <code>dec11_21prs_stats.json</code> cleanly into <code>build/</code> without modifying frozen paper files. Internal vetting check thresholds remain private as stated in Section&nbsp;2 of the manuscript.</p>
+      <p><em>Artifacts.</em> The <a href="https://github.com/pmcao/illinisky" target="_blank" rel="noopener">repository</a> holds the revised 7-page preprint, its LaTeX source, the December&nbsp;11 datasets, and the scripts that reproduce the figures. Release <a href="https://github.com/pmcao/illinisky/releases/tag/v2026.12.23" target="_blank" rel="noopener"><code>v2026.12.23</code></a> preserves the original 6-page preprint (SHA-256 <code>d72ac63d4d9ff4ee...</code>). Thresholds for the internal checks remain private, as stated in Section&nbsp;2 of the preprint.</p>
       <p>The December 27 revision adds the separate PFAC search in Section 5. Figure 5 pairs the Roman Space Telescope images with the two classification spectra. Run <code>scripts/make_fig5_pfac.py</code> on the revised source tree to reproduce the figure and montage frames.</p>
       <details class="verify-details">
         <summary>Reproduce figures, summary tables, and SHA-256 checksums locally</summary>
@@ -1775,12 +1775,12 @@ python scripts/reproduce_all.py</pre>
 
       <div class="boiler-block" id="researcher-profiles">
         <h3>About <a class="author-link" href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra, Ph.D.</a></h3>
-        <p><a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra, Ph.D.</a>, is an astrophysicist and computational scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, where he is a Pipeline Scientist and recognized Builder for the NSF/DOE Vera&nbsp;C. Rubin Observatory Legacy Survey of Space and Time Dark Energy Science Collaboration (LSST DESC) and a CAPS Fellow at the Center for AstroPhysical Surveys (CAPS). He holds a Ph.D. in Physics and Cosmology from Sorbonne University (Universit&eacute; Paris VI / UPMC), and his research spans observational cosmology, Type&nbsp;Ia supernovae, scientific machine learning, uncertainty quantification, and AI-assisted astrophysics.</p>
+        <p><a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra, Ph.D.</a>, is an astrophysicist and computational scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign. He is a Pipeline Scientist and recognized Builder for the NSF/DOE Vera&nbsp;C. Rubin Observatory Legacy Survey of Space and Time Dark Energy Science Collaboration (LSST DESC) and a CAPS Fellow at the Center for AstroPhysical Surveys (CAPS). He holds a Ph.D. in Physics and Cosmology from Sorbonne University (Universit&eacute; Paris VI / UPMC). His research spans observational cosmology, Type&nbsp;Ia supernovae, scientific machine learning, uncertainty quantification, and AI-assisted astrophysics.</p>
       </div>
 
       <div class="boiler-block">
         <h3>About <a class="author-link" href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao, Ph.D.</a></h3>
-        <p><a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao, Ph.D.</a>, is a Cybersecurity Research Specialist and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, where he leads the <a href="https://www.linkedin.com/company/cyber-physical-assurance-operations" target="_blank" rel="noopener">Cyber-physical Assurance &amp; Operations (CAO)</a> lab. He is affiliated with the Coordinated Science Laboratory (CSL) and the Joint Laboratory for Extreme Scale Computing (JLESC), and is an NSF Trusted CI Fellow. His research focuses on securing scientific networks, artificial intelligence, and large-scale supercomputing infrastructure.</p>
+        <p><a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao, Ph.D.</a>, is a Cybersecurity Research Specialist and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign. He leads the <a href="https://www.linkedin.com/company/cyber-physical-assurance-operations" target="_blank" rel="noopener">Cyber-physical Assurance &amp; Operations (CAO)</a> lab. He is affiliated with the Coordinated Science Laboratory (CSL) and the Joint Laboratory for Extreme Scale Computing (JLESC), and is an NSF Trusted CI Fellow. His research focuses on securing scientific networks, artificial intelligence, and large-scale supercomputing infrastructure.</p>
       </div>
 
       <div class="boiler-block" id="acknowledgments">
@@ -1836,10 +1836,10 @@ python scripts/reproduce_all.py</pre>
       <dd>Roman Space Telescope WFI commissioning archive (<code>19/21</code>), Kepler/TESS light curves (<code>2/21</code>), external cross-check feeds (<code>20/21</code>).</dd>
       <dt>PFAC discoveries reported Dec 16</dt>
       <dd>SN 2026anng and SN 2026anne, both Type Ia.</dd>
-      <dt>Certified discoveries from the Dec 11 run</dt>
+      <dt>WIS-TNS transients from the Dec 11 run</dt>
       <dd>Four WIS-TNS objects after Dec&nbsp;11: <code>AT 2026anms</code>, <code>AT 2026anyi</code>, <code>AT 2026anyj</code>, and <code>AT 2026anym</code>.</dd>
       <dt>PR #540 LMC audit</dt>
-      <dd>16,978 uncatalogued variables; <code>5 / 18,496</code> null-control; <code>154/166</code> (<code>92.8%</code>) revised on-star pixel purity; <code>539/557</code> (<code>96.8%</code>) full-field.</dd>
+      <dd>16,978 uncatalogued candidates. The null control gave 5 false detections against 18,496 real ones. The revised pixel audit placed <code>154/166</code> (<code>92.8%</code>) on the target star, and the full-field check <code>539/557</code> (<code>96.8%</code>).</dd>
     </dl>
   </aside>
 </div>
@@ -1848,7 +1848,7 @@ python scripts/reproduce_all.py</pre>
 <div class="nsf-footer-meta">
   <ul>
     <li><strong>Release date:</strong> <time datetime="2026-12-23">December 23, 2026</time></li>
-    <li><strong>Last updated:</strong> <time datetime="2026-12-27">December 27, 2026</time></li>
+    <li><strong>Last updated:</strong> <time datetime="2026-12-30">December 30, 2026</time></li>
     <li><strong>DOI:</strong> <a href="https://doi.org/10.6084/m9.figshare.35481283" target="_blank" rel="noopener">10.6084/m9.figshare.35481283</a> &middot; <a href="https://github.com/pmcao/illinisky/releases/tag/v2026.12.23" target="_blank" rel="noopener">v2026.12.23</a></li>
   </ul>
 </div>
@@ -2083,7 +2083,7 @@ const PRS = [
       before: "October 24, 2026", after: "November 1, 2026", filter: "F062",
       change: "Not detected on the first date. A faint point of light eight days later.",
       where: "0.9 arcseconds from a compact galaxy.",
-      open: "The signal is weak. It rests on one night of images, with two exposures in each filter."
+      open: "The signal is weak. It depends on one night of images, with two exposures in each filter."
     }
   };
   const box = document.getElementById("tns-blink");

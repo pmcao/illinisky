@@ -14,23 +14,23 @@
   <a href="https://hub.valency.io/works/W_fmfgfcev"><img src="https://img.shields.io/badge/Valency%20Hub-W__fmfgfcev-5B3E96" alt="Valency Hub"></a>
   <a href="paper/IlliniSky_Dec11_2026_preprint.pdf"><img src="https://img.shields.io/badge/preprint-AAS%20v7%20(7%20pp.)-E84A27" alt="Preprint PDF"></a>
   <a href="https://skydex.org/"><img src="https://img.shields.io/badge/SkyDex-21%20PRs%20%7C%2018%20pages-13294B" alt="SkyDex Ledger"></a>
-  <a href="#certified-wis-tns-discoveries"><img src="https://img.shields.io/badge/WIS--TNS-4%20certified%20transients-2E7D32" alt="WIS-TNS Discoveries"></a>
+  <a href="#wis-tns-transients"><img src="https://img.shields.io/badge/WIS--TNS-4%20transients-2E7D32" alt="WIS-TNS Transients"></a>
 </p>
 
 <p align="center">
   <a href="https://illinisky.web.illinois.edu/">Technical Blog</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#december-11-2026-evaluation">Dec 11 Results</a> ·
-  <a href="#certified-wis-tns-discoveries">WIS-TNS Discoveries</a> ·
+  <a href="#wis-tns-transients">WIS-TNS Transients</a> ·
   <a href="#case-study-pr-540-roman-lmc-variables">LMC Case Study</a> ·
   <a href="#reproducing-figures-and-tables">Reproduce</a> ·
   <a href="data/DATA_DICTIONARY.md">Data Dictionary</a> ·
   <a href="paper/IlliniSky_Dec11_2026_preprint.pdf">Preprint PDF</a>
 </p>
 
-**IlliniSky** is an adversarially vetted multi-agent harness for live astronomical discovery across public space- and ground-based survey archives. Built at the [University of Illinois Urbana-Champaign](https://illinois.edu/) ([NCSA](https://www.ncsa.illinois.edu/), Center for AstroPhysical Surveys, Department of Astronomy, and Coordinated Science Laboratory), it separates batch archive analysis from a local sky validation gate, applies six deterministic Go/No-Go checks, records every finding and correction in a public pull-request (PR) ledger, and requires human merge review.
+**IlliniSky** is an adversarially vetted multi-agent harness for live astronomical discovery across public space- and ground-based survey archives. Built at the [University of Illinois Urbana-Champaign](https://illinois.edu/) ([NCSA](https://www.ncsa.illinois.edu/), Center for AstroPhysical Surveys, Department of Astronomy, and Coordinated Science Laboratory), it separates batch archive analysis from local sky validation and applies six deterministic Go/No-Go checks. We record each finding and correction in a public pull-request (PR) ledger, and a human reviews each merge.
 
-Motivated by the fresh Nancy Grace Roman Space Telescope commissioning release, we evaluated IlliniSky during a **5 h 48 min** window on **December 11, 2026 UTC** (`18:07Z`–`23:55Z`). Across that run, the harness merged **21 PRs** (`#406`–`#551`) across **18 public SkyDex pages**, logged **3 same-day public follow-up or correction PRs** (`#441`, `#451`, `#453`), and subsequently yielded **4 certified IAU Transient Name Server (WIS-TNS) discoveries** (`AT 2026anms`, `AT 2026anyi`, `AT 2026anyj`, `AT 2026anym`).
+Motivated by the fresh Nancy Grace Roman Space Telescope commissioning release, we evaluated IlliniSky during a **5 h 48 min** window on **December 11, 2026 UTC** (`18:07Z`–`23:55Z`). Across that run, the harness merged **21 PRs** (`#406`–`#551`) across **18 public SkyDex pages** and logged **3 same-day follow-up or correction PRs** (`#441`, `#451`, `#453`). The IAU Transient Name Server (WIS-TNS) later registered **4 transients** from the run (`AT 2026anms`, `AT 2026anyi`, `AT 2026anyj`, `AT 2026anym`).
 
 The December 27 revision adds a separate search of the PFAC Deep Field with the Roman Space Telescope. IlliniSky reported [SN 2026anng](https://www.wis-tns.org/object/2026anng/discovery-cert) and [SN 2026anne](https://www.wis-tns.org/object/2026anne/discovery-cert) on December 16. [R. Tata](https://www.wis-tns.org/object/2026anng/classification-cert) and [Ayan Mitra](https://www.wis-tns.org/object/2026anne/classification-cert) classified them as Type Ia at redshifts 0.577 and 0.49, respectively. [View the poster](website/supernovae/IlliniSky-PFAC.png) or [inspect the images and spectra in Figure 5](paper/figures/fig5_pfac.pdf).
 
@@ -38,7 +38,7 @@ The December 27 revision adds a separate search of the PFAC Deep Field with the 
 
 [![IlliniSky overview: PR #540 LMC period-magnitude diagram, Roman F146 cutouts, shallow-eclipse localization, and five-layer discovery architecture](assets/fig1_overview.png)](paper/figures/fig1_architecture.pdf)
 
-> **Figure 1.** *Top:* PR `#540` Large Magellanic Cloud (LMC) variable-star case study (`16,978` uncatalogued candidates from Roman Program 1018 F146 imaging), including period–magnitude distribution, Roman WFI F146 mean/amplitude cutouts, and shallow-eclipse localization (`25/42`, `59.5%` on-target). *Bottom:* IlliniSky's five-layer discovery architecture across Roman WFI, Kepler/TESS, and external cross-check feeds. Click to open the vector PDF.
+> **Figure 1.** *Top:* PR `#540` Large Magellanic Cloud (LMC) variable-star case study with `16,978` uncatalogued candidates from Roman Program 1018. The panels show the period–magnitude distribution, F146 mean and amplitude cutouts, and shallow-eclipse localization (`25/42`, `59.5%` on or probably on target). *Bottom:* IlliniSky's five-layer discovery architecture across Roman WFI, Kepler/TESS, and external cross-check feeds. Click to open the vector PDF.
 
 ---
 
@@ -47,10 +47,10 @@ The December 27 revision adds a separate search of the PFAC Deep Field with the 
 IlliniSky pairs unbrokered multi-archive pixel vetting with an append-only public correction trail across five decoupled layers:
 
 <p align="center">
-  <a href="assets/illinisky_3d_layers.svg"><img src="assets/illinisky_3d_layers.svg" width="840" alt="Five-layer isometric 3D verification heterostructure of the IlliniSky harness"></a>
+  <a href="assets/illinisky_3d_layers.svg"><img src="assets/illinisky_3d_layers.svg" width="840" alt="Isometric 3D diagram of the five IlliniSky layers"></a>
 </p>
 
-> **Five-layer verification heterostructure.** Candidate signals propagate upward from archival sky streams (**Layer 1**), through decoupled batch sky-tile processing and a local sky validation gate (**Layer 2**), six internal deterministic Go/No-Go checks run by AI agents (**Layer 3**), an append-only SkyDex PR ledger with audit feedback (**Layer 4**), and human scientist merge review (**Layer 5**) before WIS-TNS reporting. Click to open full-size SVG.
+> **IlliniSky layers (5).** Survey data enter at the bottom (**Layer 1**). Batch compute and local sky validation run separately (**Layer 2**). Six Go/No-Go checks reject artifacts (**Layer 3**). A public ledger records findings and corrections, and feeds corrections back to Layer 3 (**Layer 4**). A human reviews each merge before any report to WIS-TNS (**Layer 5**). Click to open the full-size SVG.
 
 <details>
 <summary><strong>Layer-by-layer specification and December 11 evidence</strong></summary>
@@ -58,10 +58,10 @@ IlliniSky pairs unbrokered multi-archive pixel vetting with an append-only publi
 | Layer | Role | December 11, 2026 Evidence |
 |---|---|---|
 | **1. Data Sources** | Ingests Roman WFI commissioning imaging/time series (`Source 1`), Kepler & TESS photometry (`Source 2`), and external alert/catalog cross-check feeds (`Source 3`). | `19/21` Roman WFI, `2/21` Kepler/TESS, `20/21` cross-check overlay |
-| **2. Compute & Validation Gate** | Separates heavy batch sky-tile cutouts, photometry, and light-curve scans from a lightweight local sky validation gate that avoids mirroring raw archives. | Single-threaded batch scheduling; isolated merge authority |
-| **3. Six Deterministic Go/No-Go Checks** | AI agents evaluate imaging quality, multi-epoch/multi-band consistency, null-control benchmarks, archive/WIS-TNS status, alert cross-checks, and on-star pixel localization. | Pass/fail verdicts logged per PR; internal thresholds remain private (Sec. 2) |
-| **4. Versioned PR Ledger** | Records every new finding, null follow-up, and catalog correction as an explicit merged PR instead of silent overwrites. | `18` new findings, `1` follow-up (`#441`), `2` corrections (`#451`, `#453`) |
-| **5. Human Review** | Scientists hold sole merge authority and conduct visual pixel-cutout inspection before external WIS-TNS reporting. | `21` merged SkyDex PRs → `4` certified WIS-TNS transients |
+| **2. Compute & Local Validation** | Separates heavy batch sky-tile cutouts, photometry, and light-curve scans from a lightweight local sky validation step that avoids mirroring raw archives. | Single-threaded batch scheduling; isolated merge authority |
+| **3. Go/No-Go Checks (6)** | AI agents evaluate imaging quality, multi-epoch/multi-band consistency, null-control benchmarks, archive/WIS-TNS status, alert cross-checks, and on-star pixel localization. | Pass/fail verdicts logged per PR; internal thresholds remain private (Sec. 2) |
+| **4. Versioned PR Ledger** | Records each new finding, null follow-up, and catalog correction as a merged PR. | `18` new findings, `1` follow-up (`#441`), `2` corrections (`#451`, `#453`) |
+| **5. Human Review** | Scientists hold sole merge authority and conduct visual pixel-cutout inspection before external WIS-TNS reporting. | `21` merged SkyDex PRs → `4` WIS-TNS transients |
 
 </details>
 
@@ -69,7 +69,7 @@ IlliniSky pairs unbrokered multi-archive pixel vetting with an append-only publi
 
 ## December 11, 2026 Evaluation
 
-During the 5 h 48 min window (`18:07Z`–`23:55Z`), IlliniSky merged 21 verified PRs (peaking at 10 merges in the `23Z` hour) spanning transients and brightenings (`9/18`), outer Solar System movers (`3/18`), proper-motion stars and white dwarfs (`3/18`), exoplanet null limits (`2/18`), and the LMC variable catalog (`1/18`).
+IlliniSky merged 21 PRs in the window, with a peak of 10 merges in the `23Z` hour. The 18 new findings comprise transients and brightenings (`9/18`), outer Solar System movers (`3/18`), proper-motion stars and white dwarfs (`3/18`), exoplanet null limits (`2/18`), and the LMC variable catalog (`1/18`).
 
 [![IlliniSky December 11, 2026 merge timeline, data source breakdown, and science-domain mix](assets/fig2_dec11_timeline.png)](paper/figures/fig2_dec11_timeline.pdf)
 
@@ -77,11 +77,11 @@ During the 5 h 48 min window (`18:07Z`–`23:55Z`), IlliniSky merged 21 verified
 
 [![IlliniSky source and audit rates alongside PR #540 LMC case-study controls with Wilson 95% confidence intervals](assets/fig3_vetting_controls.png)](paper/figures/fig3_vetting_controls.pdf)
 
-> **Figure 3.** Source and same-day public audit shares across all 21 PRs (a) and adversarial control verification rates for PR `#540` with Wilson 95% confidence intervals (b). Click to open the vector PDF.
+> **Figure 3.** Source and same-day follow-up or correction shares across all 21 PRs (a) and adversarial control verification rates for PR `#540` with Wilson 95% confidence intervals (b). Click to open the vector PDF.
 
-### Certified WIS-TNS Discoveries
+### WIS-TNS Transients
 
-Subsequent IAU Transient Name Server reporting from the December 11 SkyDex PRs yielded four certified astronomical discoveries:
+WIS-TNS later registered four transients from the December 11 PRs. All four carry the AT prefix, which marks a transient without a spectral classification.
 
 | WIS-TNS Designation | Source PR | Survey / Program | Discovery Summary |
 |---|---|---|---|
@@ -125,21 +125,20 @@ Machine-readable ledger: [`data/dec11_21prs_ledger.csv`](data/dec11_21prs_ledger
 
 ## Case Study: PR #540 Roman LMC Variables
 
-Searching `1,462,535` stars from one night of Roman WFI Program 1018 F146 imaging yielded `17,468` periodic variables (periods 5 min–19 h, median 2.7 h, F146 AB 16–24). Removing `490` catalogued variables left **`16,978` uncatalogued candidates** across six photometric classes, audited by four independent adversarial controls:
+We searched `1,462,535` stars from one night of Roman WFI Program 1018 F146 imaging and found `17,468` periodic variables (periods 5 min–19 h, median 2.7 h, F146 AB 16–24). Removing `490` catalogued variables left **`16,978` uncatalogued candidates** in six photometric classes. A null-control test gave `5` false detections against `18,496` real ones. The controls below checked the candidates. We revised the pixel criterion after inspecting cutouts, and we report both results.
 
 | Adversarial Control | Verified / Total | Rate |
 |---|---|---|
-| Null-control test (false vs. real) | `5` / `18,496` | Low false-alarm floor |
 | Second-epoch confirmation (measurable) | `7,028` / `11,932` | `58.9%` |
 | **Random pixel audit (revised criterion)** | **`154` / `166`** | **`92.8%`** (prior: `150/166`, `90.4%`) |
 | Full-field pixel localization check | `539` / `557` | `96.8%` |
 | Shallow-eclipse follow-up (on-target + probable) | `25` / `42` | `59.5%` |
 
 <p align="center">
-  <a href="paper/figures/fig4_lmc_four_cutouts.pdf"><img src="assets/fig4_lmc_four_cutouts.png" width="660" alt="Real Roman WFI F146 mean and amplitude-map cutouts for four highlighted PR #540 LMC variable stars"></a>
+  <a href="paper/figures/fig4_lmc_four_cutouts.pdf"><img src="assets/fig4_lmc_four_cutouts.png" width="660" alt="Roman WFI F146 mean and amplitude-map cutouts for four highlighted PR #540 LMC variable stars"></a>
 </p>
 
-> **Figure 4.** Real Roman WFI F146 cutouts (`0.5"`, `4.5 px` per box) for four highlighted PR `#540` candidates spanning four photometric classes: `03-062925` ($\delta$ Scuti-like), `09-051071` (contact binary), `16-014835` (rotation/ellipsoidal), and `17-017797` (unclassified). Top: mean F146 image; bottom: variability amplitude map peaking on the central star.
+> **Figure 4.** Roman WFI F146 cutouts (`0.5"`, `4.5 px` per box) for four highlighted PR `#540` candidates spanning four photometric classes: `03-062925` ($\delta$ Scuti-like), `09-051071` (contact binary), `16-014835` (rotation/ellipsoidal), and `17-017797` (unclassified). Top: mean F146 image; bottom: variability amplitude map peaking on the central star.
 
 ---
 
@@ -223,8 +222,8 @@ illinisky/
 
 ### Authors
 
-- **Ayan Mitra** ([ORCID 0000-0002-9436-8871](https://orcid.org/0000-0002-9436-8871)) — Center for AstroPhysical Surveys at NCSA and Department of Astronomy, University of Illinois Urbana-Champaign *(equal contribution)*
-- **Phuong M. Cao** ([ORCID 0000-0001-6028-0583](https://orcid.org/0000-0001-6028-0583)) — National Center for Supercomputing Applications (NCSA) and Coordinated Science Laboratory, University of Illinois Urbana-Champaign *(equal contribution)*
+- **Ayan Mitra** ([ORCID 0000-0002-9436-8871](https://orcid.org/0000-0002-9436-8871)), Center for AstroPhysical Surveys at NCSA and Department of Astronomy, University of Illinois Urbana-Champaign *(equal contribution)*
+- **Phuong M. Cao** ([ORCID 0000-0001-6028-0583](https://orcid.org/0000-0001-6028-0583)), National Center for Supercomputing Applications (NCSA) and Coordinated Science Laboratory, University of Illinois Urbana-Champaign *(equal contribution)*
 
 ### How to cite
 
