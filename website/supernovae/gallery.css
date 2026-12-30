@@ -44,9 +44,12 @@ figcaption span { font-size: 16px; color: var(--muted); font-weight: normal; }
 .field::after { content: ""; height: 1px; left: 65%; top: 50%; right: -8.3333%; background: linear-gradient(to right, white 80.77%, var(--navy) 80.77%); }
 .marks { width: 25%; height: 2px; top: 50%; left: 50%; transform: translate(-50%,-50%); background: linear-gradient(to right, white 24%, transparent 24% 76%, white 76%); filter: drop-shadow(0 1px 2px #000); }
 .scale { bottom: 6%; left: 6%; width: 16.6667%; color: white; border-bottom: 2px solid; font-size: 13px; text-align: center; }
-.spectra .pair { display: block; }
-.spectra .frame { height: 100%; }
-.spectra :is(.field, .scale, .marks) { display: none; }
+.prism { padding: 28px 0 36px; border-top: 1px solid var(--line); }
+.prism a { display: block; cursor: zoom-in; }
+.prism img { display: block; width: 100%; height: auto; }
+.prism p { max-width: 98ch; margin-top: 16px; }
+.prism .note { margin-top: 9px; color: var(--muted); font-size: 14px; }
+.prism sup { line-height: 0; }
 .transport { margin-top: 20px; border-bottom: 1px solid var(--line); gap: 4%; }
 button { justify-content: center; color: var(--muted); background: none; border: 0; font: 16px/1.25 TeXGyreHeros, Helvetica, sans-serif; min-height: 48px; padding: 0; cursor: pointer; }
 button:hover { color: var(--link); }
@@ -58,7 +61,7 @@ button:hover { color: var(--link); }
 .steps { flex: 1; justify-content: space-between; }
 .steps button { border-bottom: 3px solid transparent; padding: 4px 10px 8px; min-height: 56px; }
 .steps [aria-pressed=true] { border-color: #e84a00; color: var(--navy); font-weight: bold; }
-.story { padding-block: 22px 36px; min-height: 158px; }
+.story { padding-block: 22px 24px; min-height: 146px; }
 #caption { max-width: 98ch; font-size: 18px; }
 #epoch { color: var(--navy); }
 #key, .coord, .footnote { margin-top: 9px; color: var(--muted); font-size: 14px; }

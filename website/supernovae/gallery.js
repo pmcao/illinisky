@@ -19,33 +19,25 @@
       date: "December 1 minus October.",
       detail: "Subtracting October’s light leaves a bright point between each pair of marks. Small patches around the galaxies can be artifacts of the subtraction.",
       alt: ["A compact positive residual with a smaller patch to the south.", "A compact positive residual at the reported position."]
-    },
-    prism: {
-      date: "December 6, 2026.",
-      detail: "The dips near 968 and 915 nm are signatures of singly ionized silicon. R. Tata and Ayan Mitra used the spectra to classify these two supernovae as Type Ia.",
-      alt: ["R. Tata’s spectrum shows the silicon absorption near 968 nm.", "Ayan Mitra’s spectrum shows the silicon absorption near 915 nm."]
     }
   };
   const viewer = document.querySelector(".viewer");
   const frames = [...viewer.querySelectorAll(".frame")];
   const steps = [...viewer.querySelectorAll("[data-frame]")];
   const play = document.getElementById("play");
-  const key = document.getElementById("key");
-  const scale = key.textContent;
   const duration = 5500;
   let current = steps.findIndex(button => button.getAttribute("aria-pressed") === "true");
   let timer;
   let resume = false;
 
   function url(frame, id) {
-    return frame.dataset.name + "-" + id + (id === "prism" ? ".svg" : ".png");
+    return frame.dataset.name + "-" + id + ".png";
   }
 
   function show(index) {
     current = (index + steps.length) % steps.length;
     const id = steps[current].dataset.frame;
     const stage = stages[id];
-    viewer.classList.toggle("spectra", id === "prism");
     steps.forEach((button, i) => button.setAttribute("aria-pressed", String(i === current)));
     frames.forEach((frame, i) => {
       const img = frame.querySelector("img");
@@ -54,7 +46,6 @@
     });
     document.getElementById("epoch").textContent = stage.date;
     document.getElementById("detail").textContent = stage.detail;
-    key.textContent = id === "prism" ? "Flux in 10⁻¹⁸ erg s⁻¹ cm⁻² Å⁻¹ · Shading ±1σ" : scale;
   }
 
   function pause(canResume = false) {

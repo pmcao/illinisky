@@ -10,8 +10,8 @@
   <meta property="og:image" content="https://illinisky.web.illinois.edu/supernovae/IlliniSky-PFAC.png">
   <link rel="icon" href="../assets/logo.png">
   <link rel="stylesheet" href="../fonts/stylesheet.css">
-  <link rel="stylesheet" href="gallery.css">
-  <script defer src="gallery.js"></script>
+  <link rel="stylesheet" href="gallery.css?v=2">
+  <script defer src="gallery.js?v=2"></script>
 </head>
 <body>
   <header>
@@ -68,7 +68,6 @@
           <button data-frame="nov">Nov. 6</button>
           <button data-frame="dec" aria-pressed="true">Dec. 1</button>
           <button data-frame="diff">Difference</button>
-          <button data-frame="prism">Spectra</button>
         </div>
       </div>
       <div class="story">
@@ -79,7 +78,21 @@
         <p id="key">Gold shows F129 infrared brightness. October fields, 20″ across. Close-ups, 6″ across. North is up and east is left.</p>
       </div>
     </section>
-    <noscript><p><a href="IlliniSky-PFAC.png">View the full image sequence</a> or see Figure 5 in the paper for both spectra.</p></noscript>
+    <section class="prism" aria-label="Prism spectra">
+      <div class="fields">
+        <figure>
+          <figcaption>SN 2026anng spectrum <span>December 6, 2026</span></figcaption>
+          <a href="2026anng-prism.svg"><img width="620" height="336" src="2026anng-prism.svg" alt="R. Tata’s spectrum of SN 2026anng. The orange line marks silicon absorption near 968 nm."></a>
+        </figure>
+        <figure>
+          <figcaption>SN 2026anne spectrum <span>December 6, 2026</span></figcaption>
+          <a href="2026anne-prism.svg"><img width="620" height="336" src="2026anne-prism.svg" alt="Ayan Mitra’s spectrum of SN 2026anne. The orange line marks silicon absorption near 915 nm."></a>
+        </figure>
+      </div>
+      <p>The dips near 968 and 915 nm are signatures of singly ionized silicon. R. Tata and Ayan Mitra used the spectra to classify these two supernovae as Type Ia.</p>
+      <p class="note">Flux density is in 10<sup>−18</sup> erg s<sup>−1</sup> cm<sup>−2</sup> Å<sup>−1</sup>. Shading shows ±1σ.</p>
+    </section>
+    <noscript><p><a href="IlliniSky-PFAC.png">View the full image sequence</a>.</p></noscript>
     <section id="reports">
       <h2>Discovery and classification</h2>
       <p>The IlliniSky team reported both discoveries to the IAU Transient Name Server on December 16, 2026 UTC.<sup><a href="#certificates" aria-label="Discovery certificates, footnote 1">1</a></sup> Each classification used six December 6 prism exposures totaling 4,195 seconds.</p>
