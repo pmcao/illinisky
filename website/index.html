@@ -8,7 +8,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="University of Illinois Urbana-Champaign">
 <meta property="og:title" content="IlliniSky | Astronomical Discovery through an Adversarially Vetted Multi-Agent Harness">
-<meta property="og:description" content="Explore two IlliniSky Type Ia supernova discoveries in the PFAC Deep Field with the Roman Space Telescope and the separate December 11 evaluation of 21 SkyDex pull requests.">
+<meta property="og:description" content="Explore four Type Ia supernovae classified with NASA Roman Space Telescope prism and grism spectra (SN 2026anng, SN 2026anne, SN 2026aphl, and SN 2026appe) and the December 11 IlliniSky evaluation of 21 SkyDex pull requests.">
 <link rel="canonical" href="https://illinisky.web.illinois.edu/">
 <meta property="og:url" content="https://illinisky.web.illinois.edu/">
 <meta property="og:image" content="https://illinisky.web.illinois.edu/assets/fig1_overview.png">
@@ -1446,7 +1446,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <a class="pill-badge accent" href="IlliniSky_Dec11_2026_preprint.pdf">Preprint PDF (7 pp.)</a>
       <a class="pill-badge" href="https://doi.org/10.6084/m9.figshare.35481283" target="_blank" rel="noopener">DOI 10.6084/m9.figshare.35481283</a>
       <a class="pill-badge" href="https://hub.valency.io/works/W_fmfgfcev" target="_blank" rel="noopener">Valency Hub</a>
-      <a class="pill-badge orange" href="#supernovae">Type Ia supernovae in the PFAC field</a>
+      <a class="pill-badge orange" href="#supernovae">Roman Type Ia supernovae (4)</a>
       <a class="pill-badge green" href="#discoveries">WIS-TNS transients from Dec 11</a>
     </div>
 
@@ -1454,7 +1454,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <h2 id="key-points">Key points</h2>
       <ul>
         <li><a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong Cao</a> and <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra</a> built a new multi-agent harness, <strong>IlliniSky</strong>, to search millions of archived light curves and images. Its five layers separate pixel analysis from sky validation and log follow-ups and corrections in a public ledger. Each merge requires six automated Go/No-Go checks and human review.</li>
-        <li>The Cao-Mitra team used IlliniSky to discover <a href="#supernovae">two supernovae, SN&nbsp;2026anng and SN&nbsp;2026anne</a>, in images of the PFAC Deep Field from NASA&rsquo;s Nancy Grace Roman Space Telescope <a class="cite-ref" href="#ref-2">[2]</a>. R.&nbsp;Tata independently classified SN&nbsp;2026anng as <strong>Type Ia</strong> on December&nbsp;25, 2026, and Ayan Mitra then classified SN&nbsp;2026anne as <strong>Type Ia</strong>. These were the first two WIS-TNS reports to classify Roman-discovered supernovae from Roman spectra.</li>
+        <li>The Cao-Mitra team used IlliniSky to discover <a href="#supernovae">three Type&nbsp;Ia supernovae (SN&nbsp;2026anng, SN&nbsp;2026anne, and SN&nbsp;2026aphl)</a> in public images from NASA&rsquo;s Nancy Grace Roman Space Telescope <a class="cite-ref" href="#ref-2">[2]</a>. On December&nbsp;25 and 27, R.&nbsp;Tata and Ayan Mitra classified SN&nbsp;2026anng (<i>z</i>&nbsp;=&nbsp;0.577) and SN&nbsp;2026anne (<i>z</i>&nbsp;=&nbsp;0.49) from Roman prism spectra, marking the first two WIS-TNS classifications of Roman-discovered supernovae from Roman spectra. On December&nbsp;31, Ayan Mitra, Anna Cao, Alex Cao, and Phuong Cao added two further classifications: <strong>SN&nbsp;2026aphl</strong> (<i>z</i>&nbsp;=&nbsp;0.795, prism) and <strong>SN&nbsp;2026appe</strong> (<i>z</i>&nbsp;=&nbsp;0.125, host-subtracted grism, discovered by David Barkman).</li>
         <li>Type&nbsp;Ia supernovae help astronomers <strong>measure how the universe expands</strong>, a main goal of the Roman mission. Variable stars show <strong>how stars pulsate and orbit each other</strong>. A separate December&nbsp;11 run flagged about 17,000 uncatalogued <a href="#lmc-case-study">variable star candidates</a> in the Large Magellanic Cloud, a neighboring galaxy, and <a href="#discoveries">four transients</a> that WIS-TNS later registered.</li>
       </ul>
     </section>
@@ -1472,8 +1472,8 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <p><strong>IlliniSky</strong> treats discovery as an audited pipeline. A shared compute node extracts cutouts, measures brightness, and searches for periods. A separate local step checks each candidate against transient mirrors, Rubin alerts, Gaia, and infrared data. No agent can merge on its own. A human reviews each finding, null result, and correction before it appears on <a href="https://skydex.org/" target="_blank" rel="noopener">SkyDex</a>.</p>
 
       <section aria-labelledby="supernovae">
-        <h2 id="supernovae">Type Ia supernovae in the PFAC Deep Field</h2>
-        <p>Two faint points brightened near galaxies in the PFAC Deep Field in November. The Cao-Mitra team discovered both with IlliniSky in public F129 images from Roman Space Telescope Program 01084.<sup class="fn-ref"><a id="fnref-pfac" href="#fn-pfac" aria-label="Footnote 1">1</a></sup> Astronomers use Type&nbsp;Ia supernovae to measure how the universe expands, a main goal of the Roman mission.</p>
+        <h2 id="supernovae">Type Ia supernovae with the Roman Space Telescope</h2>
+        <p>Four Type&nbsp;Ia supernovae now carry official WIS-TNS spectroscopic classifications from NASA&rsquo;s Roman Space Telescope prism and grism observations.<sup class="fn-ref"><a id="fnref-pfac" href="#fn-pfac" aria-label="Footnote 1">1</a></sup> The Cao-Mitra team discovered SN&nbsp;2026anng and SN&nbsp;2026anne in November PFAC Deep Field images (Program 01084) and SN&nbsp;2026aphl in Program 1042, and on December&nbsp;31 classified both SN&nbsp;2026aphl (prism) and David Barkman&rsquo;s discovery SN&nbsp;2026appe (grism). Astronomers use Type&nbsp;Ia supernovae to measure how the universe expands, a main goal of the Roman mission.</p>
         <figure class="pfac-preview">
           <a href="supernovae/index.html">
             <img src="supernovae/IlliniSky-PFAC.png" loading="lazy" width="3120" height="1520" alt="Roman Space Telescope F129 images of SN 2026anng and SN 2026anne in October, November and December. Each brightening leaves a compact point when the October image is subtracted.">
@@ -1484,20 +1484,30 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         <figure class="pfac-spectra" aria-labelledby="prism-caption">
           <div class="prism-pair">
             <a href="supernovae/2026anng-prism.svg">
-              <span>SN 2026anng <small>z = 0.577</small></span>
-              <img src="supernovae/2026anng-prism.svg" loading="lazy" width="620" height="336" alt="R. Tata’s December 6 spectrum of SN 2026anng. The dip near 968 nm marks absorption by singly ionized silicon.">
+              <span>SN 2026anng <small>z = 0.577, prism</small></span>
+              <img src="supernovae/2026anng-prism.svg" loading="lazy" width="620" height="336" alt="R. Tata’s December 6 prism spectrum of SN 2026anng. The dip near 968 nm marks absorption by singly ionized silicon.">
             </a>
             <a href="supernovae/2026anne-prism.svg">
-              <span>SN 2026anne <small>z = 0.49</small></span>
-              <img src="supernovae/2026anne-prism.svg" loading="lazy" width="620" height="336" alt="Ayan Mitra’s December 6 spectrum of SN 2026anne. The dip near 915 nm marks absorption by singly ionized silicon.">
+              <span>SN 2026anne <small>z = 0.49, prism</small></span>
+              <img src="supernovae/2026anne-prism.svg" loading="lazy" width="620" height="336" alt="Ayan Mitra’s December 6 prism spectrum of SN 2026anne. The dip near 915 nm marks absorption by singly ionized silicon.">
+            </a>
+            <a href="supernovae/2026aphl-prism.svg">
+              <span>SN 2026aphl <small>z = 0.795, prism</small></span>
+              <img src="supernovae/2026aphl-prism.svg" loading="lazy" width="620" height="336" alt="Roman WFI prism spectrum of SN 2026aphl stacked from 42 exposures. The dip near 1,098 nm marks absorption by singly ionized silicon.">
+            </a>
+            <a href="supernovae/2026appe-grism.svg">
+              <span>SN 2026appe <small>z = 0.125, grism</small></span>
+              <img src="supernovae/2026appe-grism.svg" loading="lazy" width="620" height="336" alt="Host-subtracted Roman WFI grism spectrum of SN 2026appe. The dip near 1,150 nm marks near-infrared magnesium absorption.">
             </a>
           </div>
-          <figcaption id="prism-caption"><b>Roman Space Telescope prism spectra, December 6, 2026.</b> R. Tata and Ayan Mitra identified absorption by singly ionized silicon (Si II) near 968 and 915 nm, respectively. The dashed lines mark these features. Shading shows the reported 1σ uncertainty. Flux density is in 10<sup>−18</sup> erg s<sup>−1</sup> cm<sup>−2</sup> Å<sup>−1</sup>.</figcaption>
+          <figcaption id="prism-caption"><b>Roman Space Telescope prism and grism spectra (4).</b> Singly ionized silicon (Si II) absorption appears near 968 nm in SN 2026anng, 915 nm in SN 2026anne, and 1,098 nm in SN 2026aphl. The host-subtracted grism spectrum of SN 2026appe shows Mg II absorption near 1,150 nm across 1,006 to 1,900 nm (binned in 15 nm steps for display). Dashed lines mark these features, and shading shows the 1σ uncertainty. Flux density is in 10<sup>−18</sup> erg s<sup>−1</sup> cm<sup>−2</sup> Å<sup>−1</sup>.</figcaption>
         </figure>
         <p><strong><a href="https://www.wis-tns.org/object/2026anng">SN 2026anng</a></strong> appeared at 26.03 AB mag in F129 on November 6 (<a href="https://www.wis-tns.org/object/2026anng/discovery-cert">discovery #337210</a>). R. Tata of Ohio University independently <a href="https://www.wis-tns.org/object/2026anng/classification-cert">classified it as Type Ia</a> at <i>z</i> = 0.577 on December 25. As of December 30, 2026, this is the earliest report on WIS-TNS that classifies a Roman-discovered supernova from a Roman spectrum. Roman observed <a href="https://www.wis-tns.org/object/2026arey">SN 2026arey</a>, a Type Ib/c supernova, earlier, but its discovery and classification were reported on December 27. An earlier Roman classification, of <a href="https://www.wis-tns.org/object/2026wpy">SN 2026wpy</a> on December 11, was for a supernova discovered from the ground.</p>
         <p><strong><a href="https://www.wis-tns.org/object/2026anne">SN 2026anne</a></strong> appeared at 25.22 AB mag in the same filter on November 6 (<a href="https://www.wis-tns.org/object/2026anne/discovery-cert">discovery #337208</a>). IlliniSky co-author Ayan Mitra <a href="https://www.wis-tns.org/object/2026anne/classification-cert">classified it as Type Ia</a> at <i>z</i> = 0.49 on December 27 UTC (December 26 in Illinois). The redshift comes from the supernova template alone. The report notes a poor light-curve fit and an unexplained excess near 867 nm. Our later <a href="supernovae/#light-curve-check">SNANA fit</a>, which includes the uncertainty of the model, is acceptable (<i>p</i> = 0.14).</p>
+        <p><strong><a href="https://www.wis-tns.org/object/2026aphl">SN 2026aphl</a></strong> appeared at 24.30 AB mag in F146 on October 24 in Program 1042 (<a href="https://www.wis-tns.org/object/2026aphl/discovery-cert">discovery #338939</a>, reported December 22). Ayan Mitra, Anna Cao, Alex Cao, and Phuong Cao stacked 42 peak-epoch prism exposures totaling 12,524 seconds and <a href="https://www.wis-tns.org/object/2026aphl/classification-cert">classified it as Type Ia</a> at <i>z</i> = 0.795 ± 0.015 on December 31 (bulk #305387). Over the clean 780 to 1,580 nm window (total S/N = 94.5), a pre-maximum Hsiao Type Ia template matches Si II at 1,098 nm, S II at 980 nm, Fe II/Mg II at 890 nm, and Ca II at 1,470 nm, rejecting all five core-collapse classes by Δχ² ≥ 23.2. As of December 31, 2026, SN 2026aphl is the highest-redshift Roman WFI Type Ia supernova classified on WIS-TNS.</p>
+        <p><strong><a href="https://www.wis-tns.org/object/2026appe">SN 2026appe</a></strong> (GG26p) was discovered by David Barkman (GalacticGuide_Bot1) on December 7 at 23.29 AB mag in F158 (<a href="https://www.wis-tns.org/object/2026appe/discovery-cert">TNS 2026-5426</a>). On December 31, Ayan Mitra, Anna Cao, Alex Cao, and Phuong Cao <a href="https://www.wis-tns.org/object/2026appe/classification-cert">classified it as Type Ia</a> at <i>z</i> = 0.125 ± 0.015 (bulk #305388) from three host-subtracted Roman WFI grism exposures totaling 1,804.5 seconds (December 22, Program 01084). Combined with coeval Roman photometry (F062 = 19.40, F087 = 20.38, F158 = 21.34 AB mag), the 1,006 to 1,900 nm grism spectrum matches near-maximum Hsiao (<i>z</i> = 0.12) and SALT3-NIR (<i>z</i> = 0.13) Type Ia templates, marking the first Roman WFI grism Type Ia classification on WIS-TNS.</p>
         <p>Most supernovae found by the Rubin Observatory are expected to have no spectrum. Using simulated Rubin data, Ayan Mitra and colleagues tested how well images can replace spectra for classifying Type Ia supernovae and estimating their redshifts <a class="cite-ref" href="#ref-16">[16]</a>.</p>
-        <p class="footnote" id="fn-pfac" role="doc-footnote"><sup>1</sup> WIS-TNS received the discovery reports on December 16, 2026 UTC in batch #301369 (<a href="https://ui.adsabs.harvard.edu/abs/2026TNSTR5231....1C">TNS 2026-5231</a>), separate from the December 11 evaluation. <a href="#fnref-pfac" aria-label="Back to text">↩</a></p>
+        <p class="footnote" id="fn-pfac" role="doc-footnote"><sup>1</sup> WIS-TNS received the discovery reports for SN 2026anng and SN 2026anne on December 16, 2026 UTC in batch #301369 (<a href="https://ui.adsabs.harvard.edu/abs/2026TNSTR5231....1C">TNS 2026-5231</a>) and for SN 2026aphl on December 22 in batch #302121 (#338939), separate from the December 11 evaluation. Classification reports for SN 2026aphl (#305387) and SN 2026appe (#305388) were submitted on December 31, 2026 UTC. <a href="#fnref-pfac" aria-label="Back to text">↩</a></p>
       </section>
 
       <figure>
