@@ -12,7 +12,7 @@
   <a href="https://github.com/pmcao/illinisky/releases/latest"><img src="https://img.shields.io/badge/release-v2026.12.23-034E7B?logo=github" alt="Release v2026.12.23"></a>
   <a href="https://doi.org/10.6084/m9.figshare.35481283"><img src="https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35481283-00629B" alt="Figshare DOI"></a>
   <a href="https://hub.valency.io/works/W_fmfgfcev"><img src="https://img.shields.io/badge/Valency%20Hub-W__fmfgfcev-5B3E96" alt="Valency Hub"></a>
-  <a href="paper/IlliniSky_Dec11_2026_preprint.pdf"><img src="https://img.shields.io/badge/preprint-AAS%20v7%20(7%20pp.)-E84A27" alt="Preprint PDF"></a>
+  <a href="paper/IlliniSky_Dec11_2026_preprint.pdf"><img src="https://img.shields.io/badge/preprint-AAS%20v7%20(8%20pp.)-E84A27" alt="Preprint PDF"></a>
   <a href="https://skydex.org/"><img src="https://img.shields.io/badge/SkyDex-21%20PRs%20%7C%2018%20pages-13294B" alt="SkyDex Ledger"></a>
   <a href="#wis-tns-transients"><img src="https://img.shields.io/badge/WIS--TNS-4%20transients-2E7D32" alt="WIS-TNS Transients"></a>
 </p>
@@ -34,7 +34,9 @@ Motivated by the fresh Nancy Grace Roman Space Telescope commissioning release, 
 
 The December 27 revision adds a separate search of the PFAC Deep Field with the Roman Space Telescope. IlliniSky reported [SN 2026anng](https://www.wis-tns.org/object/2026anng/discovery-cert) and [SN 2026anne](https://www.wis-tns.org/object/2026anne/discovery-cert) on December 16. [R. Tata](https://www.wis-tns.org/object/2026anng/classification-cert) and [Ayan Mitra](https://www.wis-tns.org/object/2026anne/classification-cert) classified them as Type Ia at redshifts 0.577 and 0.49, respectively. [View the poster](website/supernovae/IlliniSky-PFAC.png) or [inspect the images and spectra in Figure 5](paper/figures/fig5_pfac.pdf).
 
-**[Read the Technical Blog (illinois.edu)](https://illinisky.web.illinois.edu/)** · **[Read the Preprint PDF (7 pages, AAS Journals v7)](paper/IlliniSky_Dec11_2026_preprint.pdf)** · **[Download Release v2026.12.23](https://github.com/pmcao/illinisky/releases/latest)**
+The December 31 revision adds two more Type Ia supernovae. IlliniSky discovered [SN 2026aphl](https://www.wis-tns.org/object/2026aphl/discovery-cert) at redshift 0.795, and David Barkman discovered [SN 2026appe](https://www.wis-tns.org/object/2026appe/discovery-cert) at redshift 0.125. Our team classified both from Roman spectra. The revision also corrects the discovery credit to match the WIS-TNS certificates.
+
+**[Read the Technical Blog (illinois.edu)](https://illinisky.web.illinois.edu/)** · **[Read the Preprint PDF (8 pages, AAS Journals v7)](paper/IlliniSky_Dec11_2026_preprint.pdf)** · **[Download Release v2026.12.23](https://github.com/pmcao/illinisky/releases/latest)**
 
 [![IlliniSky overview: PR #540 LMC period-magnitude diagram, Roman F146 cutouts, shallow-eclipse localization, and five-layer discovery architecture](assets/fig1_overview.png)](paper/figures/fig1_architecture.pdf)
 
@@ -186,7 +188,7 @@ illinisky/
 │   ├── fig4_lmc_four_cutouts.png
 │   └── fig5_pfac.png
 ├── paper/
-│   ├── IlliniSky_Dec11_2026_preprint.pdf   # Revised 2026-12-27 preprint PDF (7 pp.)
+│   ├── IlliniSky_Dec11_2026_preprint.pdf   # Revised 2026-12-31 preprint PDF (8 pp.)
 │   ├── main.tex                            # AAS Journals v7 LaTeX source
 │   ├── refs.bib                            # BibTeX bibliography
 │   ├── numbers.tex                         # LaTeX count and Wilson CI macros
