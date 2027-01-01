@@ -33,7 +33,7 @@ p { color: var(--text); text-wrap: pretty; }
 .mission span::before { content: "•"; margin-inline: 8px 12px; }
 .credit { margin-top: 12px; font-size: 16px; }
 .credit sup { line-height: 0; margin-left: 3px; }
-.fields, .reports { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3.4%; }
+.fields, .reports { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 3.4%; }
 figcaption { justify-content: space-between; font-weight: bold; font-size: clamp(18px,1.55vw,24px); padding-bottom: 9px; }
 figcaption span { font-size: 16px; color: var(--muted); font-weight: normal; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; aspect-ratio: 2 / .96; }

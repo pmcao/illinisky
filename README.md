@@ -36,6 +36,8 @@ The December 27 revision adds a separate search of the PFAC Deep Field with the 
 
 The December 31 revision adds two more Type Ia supernovae. IlliniSky discovered [SN 2026aphl](https://www.wis-tns.org/object/2026aphl/discovery-cert) at redshift 0.795, and David Barkman discovered [SN 2026appe](https://www.wis-tns.org/object/2026appe/discovery-cert) at redshift 0.125. Our team classified both from Roman spectra. The revision also corrects the discovery credit to match the WIS-TNS certificates.
 
+After that revision, our team classified a fifth Type Ia supernova, [SN 2026anre](https://www.wis-tns.org/object/2026anre/classification-cert), at redshift 0.66 from Roman prism spectra. Daniel Yoo discovered it. The preprint does not include it.
+
 **[Read the Technical Blog (illinois.edu)](https://illinisky.web.illinois.edu/)** · **[Read the Preprint PDF (8 pages, AAS Journals v7)](paper/IlliniSky_Dec11_2026_preprint.pdf)** · **[Download Release v2026.12.23](https://github.com/pmcao/illinisky/releases/latest)**
 
 [![IlliniSky overview: PR #540 LMC period-magnitude diagram, Roman F146 cutouts, shallow-eclipse localization, and five-layer discovery architecture](assets/fig1_overview.png)](paper/figures/fig1_architecture.pdf)
